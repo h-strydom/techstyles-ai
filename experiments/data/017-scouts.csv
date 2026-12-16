@@ -1,0 +1,21 @@
+map,version,enemy villagers killed,enemy soldiers killed,own villagers lost,own soldiers lost,own soldiers lost under a town centre,seconds villagers worked next to raiders,own villager idle seconds
+archers-v-scouts-2004,before,0,2,0,10,0,0,113
+archers-v-scouts-2004,after,0,1,0,9,0,0,111
+archers-v-scouts-2005,before,0,5,0,10,0,0,106
+archers-v-scouts-2005,after,0,2,0,9,0,0,106
+archers-v-scouts-2006,before,0,6,0,12,0,0,121
+archers-v-scouts-2006,after,0,4,0,11,0,3,116
+archers-v-scouts-2007,before,0,5,0,12,0,15,112
+archers-v-scouts-2007,after,0,3,1,11,0,22,116
+archers-v-scouts-2008,before,0,5,0,12,0,0,104
+archers-v-scouts-2008,after,0,4,0,10,0,0,105
+archers-v-scouts-2009,before,0,5,0,12,0,0,109
+archers-v-scouts-2009,after,0,1,0,9,0,7,109
+archers-v-scouts-2010,before,0,4,0,11,0,1,118
+archers-v-scouts-2010,after,0,4,0,9,0,0,107
+archers-v-scouts-2011,before,0,2,0,10,0,10,115
+archers-v-scouts-2011,after,0,1,1,8,0,7,116
+archers-v-scouts-2012,before,0,7,0,9,0,0,108
+archers-v-scouts-2012,after,0,1,0,8,0,4,107
+archers-v-scouts-2013,before,0,1,2,8,0,21,105
+archers-v-scouts-2013,after,0,2,5,9,0,24,109

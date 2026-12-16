@@ -1,4 +1,5 @@
-; Kiting: archers step back while they reload and stand only to shoot, against everyone who has to get close to hit.
+; Kiting: archers step back while they reload and stand only to shoot. Only against soldiers on foot: from
+; riders nobody gets away, and every step is a lost shot (experiment 17).
 ; It looks at the first three of them. The arrow leaves a moment after the attack starts, so nobody moves right away.
 ; >>> both parties
 (defrule
@@ -16,8 +17,6 @@
 	(up-set-target-point group-x)
 	(up-filter-distance c: -1 c: 10)
 	(up-find-remote c: infantry-class c: 40)
-	(up-find-remote c: cavalry-class c: 40)
-	(up-find-remote c: scout-class c: 40)
 	(up-set-target-point group-x)
 	(up-clean-search search-remote object-data-distance search-order-asc)
 	(up-remove-objects search-remote object-data-index >= 3)
@@ -79,8 +78,6 @@
 	(up-set-target-point home-x)
 	(up-filter-distance c: -1 c: home-radius)
 	(up-find-remote c: infantry-class c: 40)
-	(up-find-remote c: cavalry-class c: 40)
-	(up-find-remote c: scout-class c: 40)
 	(up-set-target-point home-x)
 	(up-clean-search search-remote object-data-distance search-order-asc)
 	(up-remove-objects search-remote object-data-index >= 3)

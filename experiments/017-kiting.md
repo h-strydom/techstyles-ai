@@ -19,3 +19,26 @@ Whoever can shoot, shoots.
 - not worse against scouts, beyond luck
 
 ## Result
+
+Version `41b08e0`, 2 minutes per drill, batches `20261217-010348`, `-010718`, `-011051`, `-011423`
+([spearmen](data/017-spears.csv), [scouts](data/017-scouts.csv)).
+
+| Ten maps each | Standing | Kiting | Difference, 95% range | Better / worse / same |
+|---|---|---|---|---|
+| 8 spearmen: enemies killed | 12.6 | 12.3 | -1.0 to +0.4 | 4 / 5 / 1 |
+| 8 spearmen: own soldiers lost | 0.3 | 0.3 | -0.5 to +0.5 | 3 / 3 / 4 |
+| 8 scouts: enemies killed | 4.2 | 2.3 | **-3.2 to -0.8** | 1 / 8 / 1 |
+| 8 scouts: own soldiers lost | 10.6 | 9.3 | **-1.9 to -0.6** | 9 / 1 / 0 |
+
+**Verdict: didn't hold.** Against scouts it costs almost half the kills: they're faster, so every step back is a lost shot.
+Against spearmen nothing changes, because the archers win that without losses either way. That drill was too easy to show
+anything.
+
+**Also confirmed:** 8 scouts beat 8 archers, and clearly. The user said so beforehand. So Poseidon should look for that fight
+when there are no spearmen, and Artemis shouldn't leave home with as many archers as they have scouts.
+
+**Part two, written before it's played:** kiting only against soldiers on foot, in a harder drill: 8 archers against 8
+men-at-arms. Pass mark: more enemies killed or fewer archers lost, beyond luck, and neither of them worse beyond luck. If it
+fails, kiting is switched off.
+
+## Result of part two
