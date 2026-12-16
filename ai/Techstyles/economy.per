@@ -43,6 +43,26 @@
 	(up-modify-goal stone-wanted g:= villagers)
 	(up-modify-goal stone-wanted g:* share-stone)
 	(up-modify-goal stone-wanted c:/ 100))
+; More in the bank than she can spend: those people go to food, which everything needs.
+(defrule
+	(goal tick 1)
+	(goal phase 3)
+	(goal saving 1)
+	(gold-amount >= 300)
+=>
+	(up-modify-goal gold-wanted c:min 1))
+(defrule
+	(goal tick 1)
+	(up-compare-goal phase >= 3)
+	(gold-amount >= 700)
+=>
+	(up-modify-goal gold-wanted c:/ 2))
+(defrule
+	(goal tick 1)
+	(up-compare-goal phase >= 3)
+	(wood-amount >= 500)
+=>
+	(up-modify-goal wood-wanted c:/ 2))
 (defrule
 	(goal tick 1)
 	(up-compare-goal villagers >= 1)

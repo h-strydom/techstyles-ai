@@ -51,7 +51,8 @@
 	(set-strategic-number sn-placement-zone-size 20))
 (defrule
 	(building-type-count-total stable g:< want-stables)
-	(goal saving 0)
+(or	(goal saving 0)
+	(wood-amount >= 235))
 	(can-build stable)
 =>
 	(set-strategic-number sn-placement-zone-size 6)
@@ -60,7 +61,8 @@
 	(set-strategic-number sn-placement-zone-size 20))
 (defrule
 	(building-type-count-total archery-range g:< want-ranges)
-	(goal saving 0)
+(or	(goal saving 0)
+	(wood-amount >= 235))
 	(can-build archery-range)
 =>
 	(set-strategic-number sn-placement-zone-size 6)
