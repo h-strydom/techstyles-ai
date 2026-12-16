@@ -17,14 +17,27 @@
 	(up-get-search-state local-total)
 	(up-modify-goal spearmen g:= remote-total)
 	(up-reset-search 0 0 1 1)
+	(up-find-remote c: archery-class c: 40)
+	(up-get-search-state local-total)
+	(up-modify-goal foe-archers g:= remote-total)
+	(up-modify-goal foe-archers g:- skirmishers)
+	(up-reset-search 0 0 1 1)
 	(up-filter-include cmdid-military -1 -1 -1)
 	(up-find-remote c: all-units-class c: 40)
 	(up-get-search-state local-total)
-	(up-modify-goal foes g:= remote-total)
+	(up-modify-goal foes g:= remote-total))
+(defrule
+	(goal tick 1)
+	(up-compare-goal front-size >= 1)
+=>
 	(up-modify-goal foe-power g:= foes)
 	(up-modify-goal foe-power g:- skirmishers)
 	(up-modify-goal foe-power g:- spearmen)
+	(up-modify-goal foe-power g:- foe-archers)
 	(up-modify-goal foe-power c:* 100)
+	(up-modify-goal sum g:= foe-archers)
+	(up-modify-goal sum g:* archer-weight)
+	(up-modify-goal foe-power g:+ sum)
 	(up-modify-goal skirmishers g:* skirm-weight)
 	(up-modify-goal foe-power g:+ skirmishers)
 	(up-modify-goal spearmen g:* spear-weight)
@@ -41,6 +54,15 @@
 	(disable-timer retreat-timer)
 	(enable-timer retreat-timer retreat-seconds)
 	(up-chat-data-to-self "front: pull back from power %d" g: foe-power))
+
+; Raiders don't come back to the same place: there are villagers elsewhere.
+(defrule
+	(goal tick 1)
+	(goal raiding 1)
+	(up-timer-status retreat-timer == timer-running)
+	(up-timer-status camp-timer == timer-running)
+=>
+	(disable-timer camp-timer))
 
 ; --- In under the town centre? It shoots one arrow, plus one for everyone inside. A big group kills the villagers there
 ; faster than an empty town centre kills archers, but only then, and not for long. -------------------------------------
@@ -97,6 +119,36 @@
 	(up-compare-goal foes >= 1)
 	(up-timer-status retreat-timer != timer-running)
 =>
+	(up-set-target-point enemy-x)
+	(up-remove-objects search-remote object-data-distance g:< target-min)
+	(up-get-search-state local-total)
+	(up-modify-goal targets g:= remote-total)
+	(up-modify-goal engaged g:= targets))
+; Raiders do take archers who can't hide behind a spearman, if they clearly win that: otherwise those shoot them down while
+; they chase villagers.
+(defrule
+	(goal tick 1)
+	(goal raiding 1)
+	(up-compare-goal foe-archers >= 1)
+	(up-compare-goal spearmen <= 0)
+	(up-timer-status retreat-timer != timer-running)
+=>
+	(up-modify-goal sum g:= foe-power)
+	(up-modify-goal sum c:* 3)
+	(up-modify-goal sum c:/ 2))
+(defrule
+	(goal tick 1)
+	(goal raiding 1)
+	(up-compare-goal foe-archers >= 1)
+	(up-compare-goal spearmen <= 0)
+	(up-compare-goal my-power g:>= sum)
+	(up-timer-status retreat-timer != timer-running)
+=>
+	(up-reset-search 0 0 1 1)
+	(up-reset-filters)
+	(up-set-target-point group-x)
+	(up-filter-distance c: -1 g: threat-radius)
+	(up-find-remote c: archery-class c: 40)
 	(up-set-target-point enemy-x)
 	(up-remove-objects search-remote object-data-distance g:< target-min)
 	(up-get-search-state local-total)
