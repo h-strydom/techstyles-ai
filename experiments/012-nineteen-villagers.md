@@ -36,5 +36,6 @@ switched off at a time.
 | Batch | Version | Seen |
 |---|---|---|
 | `20261216-233437`, 2 matches | `4edce06` | Clicks at 8:03, 8:12, 8:15 and 8:35, no villager lost. Two houses: yes. Sheep home: yes, all killed within 2 tiles. Lure with 7: yes. Helpers came too late, at 3 tiles: the rule skipped everyone working on sheep or wood, because the game calls that hunting too. Hurt villagers came out again with the boar still alive. In every opening the town centre had no food for about a minute around 3:00, because a hunter only walks back with 35. All three were changed. |
+| `20261216-233827`, 2 matches | `27a9904` | Clicks at 8:19, 8:41, 8:29 and 7:51, no villager lost. Helpers leave at 8 tiles and arrive before the boar does: good. A hurt villager still comes out early, cause unknown, but goes to the sheep and not to the boar. The town centre works without a break until Loom is done at about 7:10, then waits 40 to 90 s for the 500 food. The second boar came on time only in the opening that clicked at 7:51; in the others at 6:48 or later. So now we order the second lure ourselves, with 12 villagers: one hit, then straight into the town centre. |
 
 ## Result

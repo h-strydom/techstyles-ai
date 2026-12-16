@@ -184,6 +184,7 @@
 	(up-remove-objects search-local object-data-hitpoints <= hide-health-later)
 	(up-remove-objects search-local object-data-index >= 8)
 	(up-remove-objects search-local object-data-target-id g:== boar-id)
+	(up-remove-objects search-local object-data-id g:== lurer)
 	(up-remove-objects search-local object-data-action == actionid-enter)
 	(up-get-search-state local-total))
 (defrule
@@ -192,6 +193,119 @@
 	(up-compare-goal local-total >= 1)
 =>
 	(up-target-objects 1 action-default -1 -1))
+
+; The second boar. Left to the game it comes minutes late, so we lure it ourselves: the nearest healthy villager hits it
+; once, then walks straight into the town centre, and the helpers above kill it.
+(defrule
+	(goal tick 1)
+	(current-age == dark-age)
+	(goal lurer -1)
+	(unit-type-count villager >= second-boar)
+	(up-compare-goal boar-near != 1)
+=>
+	(set-goal lure-boar -1)
+	(up-full-reset-search)
+	(set-strategic-number sn-focus-player-number 0)
+	(up-set-target-point home-x)
+	(up-filter-distance c: 8 c: 32)
+	(up-find-remote c: boar-class c: 10)
+	(up-modify-sn sn-focus-player-number g:= enemy-number)
+	(up-remove-objects search-remote object-data-hitpoints < boar-health)
+	(up-clean-search search-remote object-data-distance search-order-asc)
+	(up-get-search-state local-total))
+(defrule
+	(goal tick 1)
+	(current-age == dark-age)
+	(goal lurer -1)
+	(unit-type-count villager >= second-boar)
+	(up-compare-goal boar-near != 1)
+	(up-compare-goal remote-total >= 1)
+	(up-set-target-object search-remote c: 0)
+=>
+	(up-get-object-data object-data-id lure-boar)
+	(up-get-point position-object boar-x)
+	(up-reset-filters)
+	(up-find-local c: villager-class c: 40)
+	(up-remove-objects search-local object-data-target-id g:!= lure-boar)
+	(up-get-search-state local-total))
+; Somebody is on their way to it already.
+(defrule
+	(goal tick 1)
+	(goal lurer -1)
+	(up-compare-goal lure-boar >= 0)
+	(up-compare-goal local-total >= 1)
+=>
+	(set-goal lure-boar -1))
+(defrule
+	(goal tick 1)
+	(goal lurer -1)
+	(up-compare-goal lure-boar >= 0)
+=>
+	(up-full-reset-search)
+	(up-set-target-point home-x)
+	(up-filter-distance c: -1 c: 10)
+	(up-find-local c: villager-class c: 40)
+	(up-remove-objects search-local object-data-hitpoints < 25)
+	(up-remove-objects search-local object-data-action == actionid-build)
+	(up-set-target-point boar-x)
+	(up-clean-search search-local object-data-distance search-order-asc)
+	(up-remove-objects search-local object-data-index >= 1)
+	(up-get-search-state local-total))
+(defrule
+	(goal tick 1)
+	(goal lurer -1)
+	(up-compare-goal lure-boar >= 0)
+	(up-compare-goal local-total >= 1)
+	(up-set-target-object search-local c: 0)
+=>
+	(up-get-object-data object-data-id lurer))
+(defrule
+	(goal tick 1)
+	(up-compare-goal lurer >= 0)
+	(up-compare-goal lure-boar >= 0)
+	(up-timer-status lure-timer != timer-running)
+	(up-set-target-by-id g: lure-boar)
+=>
+	(up-target-objects 1 action-default -1 -1)
+	(disable-timer lure-timer)
+	(enable-timer lure-timer lure-seconds)
+	(up-chat-data-to-self "lure: %d goes to the second boar" g: lurer))
+(defrule
+	(goal tick 1)
+=>
+	(set-goal lure-prey -1))
+(defrule
+	(goal tick 1)
+	(up-compare-goal lurer >= 0)
+	(up-set-target-by-id g: lure-boar)
+=>
+	(up-get-object-data object-data-target-id lure-prey)
+	(up-full-reset-search)
+	(up-add-object-by-id search-local g: lurer)
+	(up-remove-objects search-local object-data-action == actionid-enter)
+	(up-get-search-state local-total))
+(defrule
+	(goal tick 1)
+	(up-compare-goal lurer >= 0)
+	(up-compare-goal lure-prey g:== lurer)
+=>
+	(disable-timer hide-timer)
+	(enable-timer hide-timer 3))
+(defrule
+	(goal tick 1)
+	(up-compare-goal lurer >= 0)
+	(up-compare-goal lure-prey g:== lurer)
+	(up-compare-goal local-total >= 1)
+	(up-set-target-by-id g: home-tc-id)
+=>
+	(up-target-objects 1 action-garrison -1 -1)
+	(up-chat-data-to-self "lure: the boar is after %d, home" g: lurer))
+; Done, or it didn't work: the next try can start.
+(defrule
+	(timer-triggered lure-timer)
+=>
+	(disable-timer lure-timer)
+	(set-goal lurer -1))
 
 ; Whoever the boar is after goes inside once they're hurt. A boar whose target is gone lets go, and they live.
 ; The one who lured it goes in after a single hit. After that only those who'd die soon do, or too few are left to kill it.
@@ -237,6 +351,7 @@
 	(timer-triggered hide-timer)
 =>
 	(up-ungarrison c: town-center)
+	(up-chat-data-to-self "boar: out again, boar near: %d" g: boar-near)
 	(disable-timer hide-timer))
 (defrule
 	(goal tick 1)
