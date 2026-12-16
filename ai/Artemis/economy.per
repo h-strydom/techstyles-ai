@@ -1,0 +1,195 @@
+; A plain archer opening: 22 villagers, Feudal Age, two ranges, archers without a break, Castle Age behind it.
+
+; --- Who gathers what, in percent -------------------------------------------------------------------------------------
+(defrule
+	(current-age == dark-age)
+	(unit-type-count villager < 8)
+=>
+	(set-strategic-number sn-food-gatherer-percentage 100)
+	(set-strategic-number sn-wood-gatherer-percentage 0)
+	(set-strategic-number sn-gold-gatherer-percentage 0)
+	(set-strategic-number sn-stone-gatherer-percentage 0))
+(defrule
+	(current-age == dark-age)
+	(unit-type-count villager >= 8)
+	(unit-type-count villager < 19)
+=>
+	(set-strategic-number sn-food-gatherer-percentage 65)
+	(set-strategic-number sn-wood-gatherer-percentage 35)
+	(set-strategic-number sn-gold-gatherer-percentage 0)
+	(set-strategic-number sn-stone-gatherer-percentage 0))
+(defrule
+	(current-age == dark-age)
+	(unit-type-count villager >= 19)
+=>
+	(set-strategic-number sn-food-gatherer-percentage 50)
+	(set-strategic-number sn-wood-gatherer-percentage 38)
+	(set-strategic-number sn-gold-gatherer-percentage 12)
+	(set-strategic-number sn-stone-gatherer-percentage 0))
+(defrule
+	(current-age >= feudal-age)
+=>
+	(set-strategic-number sn-food-gatherer-percentage 40)
+	(set-strategic-number sn-wood-gatherer-percentage 34)
+	(set-strategic-number sn-gold-gatherer-percentage 26)
+	(set-strategic-number sn-stone-gatherer-percentage 0))
+; Plenty of wood and gold: more hands on food, for the next age.
+(defrule
+	(current-age == feudal-age)
+	(unit-type-count villager >= 32)
+=>
+	(set-strategic-number sn-food-gatherer-percentage 50)
+	(set-strategic-number sn-wood-gatherer-percentage 27)
+	(set-strategic-number sn-gold-gatherer-percentage 23))
+
+; --- Villagers and ages -----------------------------------------------------------------------------------------------
+(defrule
+	(unit-type-count-total villager < 60)
+	(can-train villager)
+=>
+	(train villager))
+(defrule
+	(current-age == dark-age)
+	(unit-type-count-total villager >= 22)
+	(can-research feudal-age)
+=>
+	(research feudal-age))
+(defrule
+	(current-age == feudal-age)
+	(unit-type-count villager >= 34)
+	(can-research castle-age)
+=>
+	(research castle-age))
+(defrule
+	(unit-type-count villager >= 14)
+	(can-research ri-loom)
+=>
+	(research ri-loom))
+
+; --- Buildings --------------------------------------------------------------------------------------------------------
+(defrule
+	(housing-headroom < 5)
+	(population-headroom > 0)
+	(up-pending-objects c: house <= 0)
+	(can-build house)
+=>
+	(build house))
+(defrule
+	(resource-found wood)
+	(unit-type-count villager >= 7)
+	(dropsite-min-distance wood > 3)
+	(dropsite-min-distance wood < 60)
+	(up-pending-objects c: lumber-camp <= 0)
+	(building-type-count-total lumber-camp < 4)
+	(can-build lumber-camp)
+=>
+	(build lumber-camp))
+(defrule
+	(resource-found food)
+	(unit-type-count villager >= 9)
+	(building-type-count-total mill < 1)
+	(can-build mill)
+=>
+	(build mill))
+(defrule
+	(resource-found gold)
+	(strategic-number sn-gold-gatherer-percentage > 0)
+	(dropsite-min-distance gold > 3)
+	(dropsite-min-distance gold < 60)
+	(up-pending-objects c: mining-camp <= 0)
+	(building-type-count-total mining-camp < 3)
+	(can-build mining-camp)
+=>
+	(build mining-camp))
+(defrule
+	(current-age == dark-age)
+	(unit-type-count villager >= 19)
+	(building-type-count-total barracks < 1)
+	(can-build barracks)
+=>
+	(build barracks))
+(defrule
+	(current-age >= feudal-age)
+	(building-type-count-total archery-range < 2)
+	(can-build archery-range)
+=>
+	(build archery-range))
+(defrule
+	(current-age >= feudal-age)
+	(building-type-count archery-range >= 2)
+	(building-type-count-total blacksmith < 1)
+	(can-build blacksmith)
+=>
+	(build blacksmith))
+(defrule
+	(current-age >= feudal-age)
+	(unit-type-count villager >= 32)
+	(building-type-count-total market < 1)
+	(building-type-count-total stable < 1)
+	(can-build stable)
+=>
+	(build stable))
+(defrule
+	(unit-type-count villager >= 14)
+	(idle-farm-count < 1)
+	(up-pending-objects c: farm < 3)
+	(building-type-count-total farm < 6)
+	(can-build farm)
+=>
+	(build farm))
+(defrule
+	(current-age >= feudal-age)
+	(idle-farm-count < 1)
+	(up-pending-objects c: farm < 3)
+	(building-type-count-total farm < 22)
+	(can-build farm)
+=>
+	(build farm))
+
+; --- Soldiers: a few spearmen for the villagers, archers all the time --------------------------------------------------
+(defrule
+	(current-age >= feudal-age)
+	(unit-type-count-total spearman-line < 3)
+	(up-compare-goal raiders >= 1)
+	(can-train spearman-line)
+=>
+	(train spearman-line))
+(defrule
+	(current-age >= feudal-age)
+	(can-train archer-line)
+=>
+	(train archer-line))
+
+; --- Technologies -----------------------------------------------------------------------------------------------------
+(defrule
+	(current-age >= feudal-age)
+	(can-research ri-double-bit-axe)
+=>
+	(research ri-double-bit-axe))
+(defrule
+	(current-age >= feudal-age)
+	(unit-type-count archer-line >= 4)
+	(can-research ri-fletching)
+=>
+	(research ri-fletching))
+(defrule
+	(building-type-count farm >= 3)
+	(can-research ri-horse-collar)
+=>
+	(research ri-horse-collar))
+(defrule
+	(current-age >= feudal-age)
+	(unit-type-count villager >= 30)
+	(can-research ri-wheel-barrow)
+=>
+	(research ri-wheel-barrow))
+(defrule
+	(current-age >= castle-age)
+	(can-research ri-crossbow)
+=>
+	(research ri-crossbow))
+(defrule
+	(current-age >= castle-age)
+	(can-research ri-bodkin-arrow)
+=>
+	(research ri-bodkin-arrow))

@@ -1,0 +1,36 @@
+; What everything else needs to know: the time, the enemy, and where both town centres are.
+(defrule
+	(true)
+=>
+	(up-get-fact game-time 0 now)
+	(up-find-player enemy find-closest enemy-number)
+	(up-modify-sn sn-target-player-number g:= enemy-number)
+	(up-modify-sn sn-focus-player-number g:= enemy-number)
+	(up-get-point position-self home-x)
+	(set-goal tick 0))
+(defrule
+	(up-compare-goal now g:!= last-tick)
+=>
+	(up-modify-goal last-tick g:= now)
+	(set-goal tick 1)
+	(set-goal home-tc-id -1)
+	(up-full-reset-search)
+	(up-find-local c: town-center c: 1)
+	(up-find-remote c: town-center c: 1))
+(defrule
+	(goal tick 1)
+	(up-set-target-object search-local c: 0)
+=>
+	(up-get-object-data object-data-id home-tc-id))
+(defrule
+	(goal tick 1)
+	(up-set-target-object search-remote c: 0)
+=>
+	(up-get-point position-object enemy-x)
+	(set-goal enemy-tc-seen 1))
+; Until it's seen, guess the far side of the map.
+(defrule
+	(goal tick 1)
+	(goal enemy-tc-seen 0)
+=>
+	(up-get-point position-opposite enemy-x))

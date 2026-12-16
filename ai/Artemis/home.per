@@ -1,0 +1,126 @@
+; Defending: villagers in reach of raiders run inside, the soldiers at home go for the raiders.
+(defrule
+	(goal tick 1)
+=>
+	(set-goal raiders 0)
+	(up-full-reset-search)
+	(up-set-target-point home-x)
+	(up-filter-distance c: -1 c: home-radius)
+	(up-filter-include cmdid-military -1 -1 -1)
+	(up-find-remote c: all-units-class c: 40)
+	(up-clean-search search-remote object-data-distance search-order-asc)
+	(up-get-search-state local-total)
+	(up-modify-goal raiders g:= remote-total))
+
+; Soldiers at home who aren't fighting yet. Those in the front group stay out of it.
+(defrule
+	(goal tick 1)
+	(up-compare-goal raiders >= 1)
+=>
+	(up-find-local c: all-units-class c: 40)
+	(up-remove-objects search-local object-data-group-flag == front-group)
+	(up-remove-objects search-local object-data-action == actionid-attack)
+	(up-get-search-state local-total))
+(defrule
+	(goal tick 1)
+	(up-compare-goal raiders >= 1)
+	(up-compare-goal local-total >= 1)
+=>
+	(up-target-objects 0 action-default -1 stance-aggressive))
+
+; Villagers near the raiders closest to the town centre. One lone scout is left to the soldiers.
+(defrule
+	(goal tick 1)
+	(up-compare-goal raiders >= 2)
+=>
+	(up-reset-search 1 1 0 0))
+(defrule
+	(goal tick 1)
+	(up-compare-goal raiders >= 2)
+	(up-set-target-object search-remote c: 0)
+=>
+	(up-get-point position-object raid-x)
+	(up-set-target-point raid-x)
+	(up-reset-filters)
+	(up-filter-distance c: -1 c: flee-radius)
+	(up-find-local c: villager-class c: 40))
+(defrule
+	(goal tick 1)
+	(up-compare-goal raiders >= 2)
+	(up-set-target-object search-remote c: 1)
+=>
+	(up-get-point position-object raid-x)
+	(up-set-target-point raid-x)
+	(up-reset-filters)
+	(up-filter-distance c: -1 c: flee-radius)
+	(up-find-local c: villager-class c: 40))
+(defrule
+	(goal tick 1)
+	(up-compare-goal raiders >= 3)
+	(up-set-target-object search-remote c: 2)
+=>
+	(up-get-point position-object raid-x)
+	(up-set-target-point raid-x)
+	(up-reset-filters)
+	(up-filter-distance c: -1 c: flee-radius)
+	(up-find-local c: villager-class c: 40))
+(defrule
+	(goal tick 1)
+	(up-compare-goal raiders >= 4)
+	(up-set-target-object search-remote c: 3)
+=>
+	(up-get-point position-object raid-x)
+	(up-set-target-point raid-x)
+	(up-reset-filters)
+	(up-filter-distance c: -1 c: flee-radius)
+	(up-find-local c: villager-class c: 40))
+(defrule
+	(goal tick 1)
+	(up-compare-goal raiders >= 5)
+	(up-set-target-object search-remote c: 4)
+=>
+	(up-get-point position-object raid-x)
+	(up-set-target-point raid-x)
+	(up-reset-filters)
+	(up-filter-distance c: -1 c: flee-radius)
+	(up-find-local c: villager-class c: 40))
+(defrule
+	(goal tick 1)
+	(up-compare-goal raiders >= 2)
+=>
+	(up-remove-objects search-local object-data-action == actionid-enter)
+	(up-get-search-state local-total))
+(defrule
+	(goal tick 1)
+	(up-compare-goal raiders >= 2)
+	(up-compare-goal local-total >= 1)
+	(up-set-target-by-id g: home-tc-id)
+=>
+	(up-target-objects 1 action-garrison -1 -1)
+	(disable-timer flee-timer)
+	(enable-timer flee-timer flee-seconds))
+
+; Out again: when the raid is over, or when the raiders have left the town centre's surroundings.
+(defrule
+	(goal tick 1)
+	(up-compare-goal raiders >= 1)
+=>
+	(up-full-reset-search)
+	(up-set-target-point home-x)
+	(up-filter-distance c: -1 c: 11)
+	(up-filter-include cmdid-military -1 -1 -1)
+	(up-find-remote c: all-units-class c: 10)
+	(up-get-search-state local-total)
+	(up-modify-goal raiders-at-tc g:= remote-total))
+(defrule
+	(timer-triggered flee-timer)
+	(up-compare-goal raiders-at-tc >= 1)
+	(up-compare-goal raiders >= 1)
+=>
+	(disable-timer flee-timer)
+	(enable-timer flee-timer 3))
+(defrule
+	(timer-triggered flee-timer)
+=>
+	(up-ungarrison c: town-center)
+	(disable-timer flee-timer))

@@ -1,0 +1,101 @@
+; ---------------------------------------------------------------------------------------------------------------------
+; Things to tune. Distances are in tiles, times in game seconds.
+; ---------------------------------------------------------------------------------------------------------------------
+(defconst launch-size 8)            ; archers at home before they leave as a group
+(defconst shots-per-kill 7)         ; archers sent at one target; 7 kill a villager in one volley
+(defconst party-radius 12)          ; archers this close to the middle of the group fight with it
+(defconst look-radius 14)           ; how far from the group it looks for targets
+(defconst town-center-reach 10)     ; nobody stays this close to the enemy's town centre
+(defconst target-min-from-tc 7)     ; targets closer than this to their town centre are left alone
+(defconst ring-radius 14)           ; how far from their town centre the group walks around it
+(defconst ring-step 10)             ; tiles per step around the ring
+(defconst home-radius 30)           ; enemies this close to our town centre are raiding us
+(defconst flee-radius 6)            ; villagers this close to a raider run inside
+(defconst flee-seconds 10)          ; they come out again after this long, if it's clear
+(defconst skirmisher-weight 180)    ; how many percent of an archer an enemy skirmisher counts for
+(defconst retreat-seconds 12)
+
+; ---------------------------------------------------------------------------------------------------------------------
+; Goals. Pairs are points: x, then y.
+; ---------------------------------------------------------------------------------------------------------------------
+(defconst now 41)
+(defconst last-tick 42)
+(defconst tick 43)                  ; 1 on the first pass of a game second; soldiers get orders only then
+(defconst enemy-number 44)
+(defconst enemy-tc-seen 45)
+(defconst home-tc-id 46)
+(defconst front-size 47)
+(defconst party-size 48)
+(defconst half 49)
+(defconst foes 50)
+(defconst foe-power 51)
+(defconst my-power 52)
+(defconst targets 53)
+(defconst distance-to-enemy 54)
+(defconst raiders 55)
+(defconst waiting-archers 56)
+(defconst max-targets 57)
+(defconst moved 58)
+(defconst step 59)
+(defconst engaged 60)               ; 1 when the group has a target this second
+(defconst refresh 61)               ; 1 every few seconds: archers already shooting also get a new target
+(defconst skirmishers 62)
+(defconst raiders-at-tc 63)
+
+(defconst home-x 70)
+(defconst home-y 71)
+(defconst enemy-x 72)
+(defconst enemy-y 73)
+(defconst group-x 74)
+(defconst group-y 75)
+(defconst ring-x 76)
+(defconst ring-y 77)
+(defconst safe-x 78)
+(defconst safe-y 79)
+(defconst raid-x 80)
+(defconst raid-y 81)
+(defconst old-x 82)
+(defconst old-y 83)
+
+(defconst local-total 90)           ; up-get-search-state fills these four
+(defconst local-last 91)
+(defconst remote-total 92)
+(defconst remote-last 93)
+
+; Timers
+(defconst retreat-timer 1)
+(defconst flee-timer 2)
+(defconst walk-timer 3)
+(defconst refresh-timer 4)
+(defconst report-timer 5)
+
+; Group flags, kept on the units themselves
+(defconst front-group 1)
+
+; ---------------------------------------------------------------------------------------------------------------------
+; The game's own ids
+; ---------------------------------------------------------------------------------------------------------------------
+(defconst archery-class 900)
+(defconst villager-class 904)
+(defconst all-units-class -1)
+(defconst cmdid-military 4)
+(defconst actionid-attack 600)
+(defconst actionid-enter 617)
+(defconst search-local 1)
+(defconst search-remote 2)
+(defconst search-order-asc 1)
+(defconst find-closest 2)
+(defconst object-data-index -1)
+(defconst object-data-id 0)
+(defconst object-data-action 5)
+(defconst object-data-distance 44)
+(defconst object-data-group-flag 73)
+(defconst position-opposite 1)
+(defconst position-self 9)
+(defconst position-object 12)
+(defconst action-default 0)
+(defconst action-move 1)
+(defconst action-garrison 7)
+(defconst stance-aggressive 0)
+(defconst stance-defensive 1)
+(defconst timer-running 2)
