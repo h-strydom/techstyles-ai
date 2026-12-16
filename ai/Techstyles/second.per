@@ -42,6 +42,7 @@
 	(goal tick 1)
 	(up-compare-goal front-size-2 >= 1)
 	(up-compare-goal distance-to-enemy-2 >= ring-radius)
+	(up-compare-goal tower-distance-2 >= 11)
 	(up-timer-status trail-timer-2 != timer-running)
 	(up-timer-status retreat-timer-2 != timer-running)
 =>
@@ -59,6 +60,32 @@
 	(enable-timer refresh-timer-2 4))
 
 ; engage.per
+(defrule
+	(goal tick 1)
+=>
+	(set-goal towers-2 0)
+	(set-goal tower-x-2 0)
+	(set-goal tower-y-2 0)
+	(set-goal tower-distance-2 99))
+(defrule
+	(goal tick 1)
+	(up-compare-goal front-size-2 >= 1)
+=>
+	(up-reset-search 0 0 1 1)
+	(up-reset-filters)
+	(up-set-target-point group-x-2)
+	(up-find-remote c: tower-class c: 40)
+	(up-clean-search search-remote object-data-distance search-order-asc)
+	(up-get-search-state local-total)
+	(up-modify-goal towers-2 g:= remote-total))
+(defrule
+	(goal tick 1)
+	(up-compare-goal front-size-2 >= 1)
+	(up-compare-goal towers-2 >= 1)
+	(up-set-target-object search-remote c: 0)
+=>
+	(up-get-point position-object tower-x-2)
+	(up-get-point-distance group-x-2 tower-x-2 tower-distance-2))
 (defrule
 	(goal tick 1)
 	(up-compare-goal front-size-2 >= 1)
@@ -174,12 +201,21 @@
 	(up-modify-goal target-min-2 g:= min-from-tc))
 (defrule
 	(goal tick 1)
+	(goal fighters 1)
+	(up-compare-goal foes-2 g:> skirmishers-2)
+=>
+	(up-remove-objects search-remote object-data-type == skirmisher-type)
+	(up-remove-objects search-remote object-data-type == elite-skirmisher-type))
+(defrule
+	(goal tick 1)
 	(goal raiding 0)
 	(up-compare-goal foes-2 >= 1)
 	(up-timer-status retreat-timer-2 != timer-running)
 =>
 	(up-set-target-point enemy-x)
 	(up-remove-objects search-remote object-data-distance g:< target-min-2)
+	(up-set-target-point tower-x-2)
+	(up-remove-objects search-remote object-data-distance < tower-reach)
 	(up-get-search-state local-total)
 	(up-modify-goal targets-2 g:= remote-total)
 	(up-modify-goal engaged-2 g:= targets-2))
@@ -208,6 +244,8 @@
 	(up-find-remote c: archery-class c: 40)
 	(up-set-target-point enemy-x)
 	(up-remove-objects search-remote object-data-distance g:< target-min-2)
+	(up-set-target-point tower-x-2)
+	(up-remove-objects search-remote object-data-distance < tower-reach)
 	(up-get-search-state local-total)
 	(up-modify-goal targets-2 g:= remote-total)
 	(up-modify-goal engaged-2 g:= targets-2))
@@ -224,6 +262,8 @@
 	(up-find-remote c: villager-class c: 40)
 	(up-set-target-point enemy-x)
 	(up-remove-objects search-remote object-data-distance g:< target-min-2)
+	(up-set-target-point tower-x-2)
+	(up-remove-objects search-remote object-data-distance < tower-reach)
 	(up-get-search-state local-total)
 	(up-modify-goal targets-2 g:= remote-total)
 	(up-modify-goal engaged-2 g:= targets-2))
@@ -242,6 +282,8 @@
 	(up-find-remote c: all-units-class c: 40)
 	(up-set-target-point enemy-x)
 	(up-remove-objects search-remote object-data-distance g:< target-min-2)
+	(up-set-target-point tower-x-2)
+	(up-remove-objects search-remote object-data-distance < tower-reach)
 	(up-get-search-state local-total)
 	(up-modify-goal targets-2 g:= remote-total)
 	(up-modify-goal engaged-2 g:= targets-2))
@@ -330,6 +372,8 @@
 	(up-set-target-point enemy-x)
 	(up-remove-objects search-remote object-data-distance g:< min-from-tc)
 	(up-remove-objects search-remote object-data-distance > 35)
+	(up-set-target-point tower-x-2)
+	(up-remove-objects search-remote object-data-distance < tower-reach)
 	(up-clean-search search-remote object-data-id search-order-asc)
 	(up-get-search-state local-total)
 	(up-modify-goal camps-2 g:= remote-total))
@@ -418,6 +462,27 @@
 	(up-modify-goal ring-x-2 g:= enemy-x)
 	(up-modify-goal ring-y-2 g:= enemy-y)
 	(up-lerp-tiles ring-x-2 half-way-x-2 c: ring-radius))
+(defrule
+	(goal targets-2 -1)
+	(up-compare-goal towers-2 >= 1)
+	(up-compare-goal tower-distance-2 <= 16)
+=>
+	(up-get-point-distance group-x-2 ring-x-2 half-way-distance-2)
+	(up-get-point-distance tower-x-2 ring-x-2 camp-tower-2))
+(defrule
+	(goal targets-2 -1)
+	(up-compare-goal towers-2 >= 1)
+	(up-compare-goal tower-distance-2 <= 16)
+	(up-compare-goal camp-tower-2 g:< half-way-distance-2)
+=>
+	(up-modify-goal ring-x-2 g:= group-x-2)
+	(up-modify-goal ring-y-2 g:= group-y-2)
+	(up-cross-tiles ring-x-2 tower-x-2 g: step-2)
+	(up-modify-goal safe-x-2 g:= tower-x-2)
+	(up-modify-goal safe-y-2 g:= tower-y-2)
+	(up-lerp-tiles safe-x-2 ring-x-2 c: 13)
+	(up-modify-goal ring-x-2 g:= safe-x-2)
+	(up-modify-goal ring-y-2 g:= safe-y-2))
 (defrule
 	(goal targets-2 -1)
 =>
@@ -538,6 +603,38 @@
 	(up-compare-goal local-total >= 1)
 =>
 	(up-target-point trail-x-2 action-move -1 stance-defensive))
+(defrule
+	(goal tick 1)
+	(goal diving-2 0)
+	(up-compare-goal front-size-2 >= 1)
+	(up-compare-goal towers-2 >= 1)
+	(up-compare-goal tower-distance-2 <= 20)
+=>
+	(up-full-reset-search)
+	(up-set-target-point tower-x-2)
+	(up-filter-distance c: -1 c: tower-reach)
+	(up-find-local g: front-a c: 120)
+	(up-find-local g: front-b c: 120)
+	(up-remove-objects search-local object-data-group-flag != front-group-2)
+	(up-get-search-state local-total))
+(defrule
+	(goal tick 1)
+	(goal diving-2 0)
+	(up-compare-goal front-size-2 >= 1)
+	(up-compare-goal towers-2 >= 1)
+	(up-compare-goal tower-distance-2 <= 20)
+	(up-compare-goal local-total >= 1)
+=>
+	(up-target-point trail-x-2 action-move -1 stance-defensive))
+(defrule
+	(goal tick 1)
+	(goal diving-2 0)
+	(up-compare-goal front-size-2 >= 1)
+	(up-compare-goal towers-2 >= 1)
+	(up-compare-goal tower-distance-2 <= 20)
+	(up-compare-goal local-total >= 3)
+=>
+	(up-modify-goal stuck-2 c:+ 2))
 (defrule
 	(goal tick 1)
 	(goal enemy-tc-seen 1)

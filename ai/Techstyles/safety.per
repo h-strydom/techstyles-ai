@@ -49,6 +49,39 @@
 =>
 	(up-target-point trail-x action-move -1 stance-defensive))
 
+; The same for a tower. Both count below.
+(defrule
+	(goal tick 1)
+	(goal diving 0)
+	(up-compare-goal front-size >= 1)
+	(up-compare-goal towers >= 1)
+	(up-compare-goal tower-distance <= 20)
+=>
+	(up-full-reset-search)
+	(up-set-target-point tower-x)
+	(up-filter-distance c: -1 c: tower-reach)
+	(up-find-local g: front-a c: 120)
+	(up-find-local g: front-b c: 120)
+	(up-remove-objects search-local object-data-group-flag != front-group)
+	(up-get-search-state local-total))
+(defrule
+	(goal tick 1)
+	(goal diving 0)
+	(up-compare-goal front-size >= 1)
+	(up-compare-goal towers >= 1)
+	(up-compare-goal tower-distance <= 20)
+	(up-compare-goal local-total >= 1)
+=>
+	(up-target-point trail-x action-move -1 stance-defensive))
+(defrule
+	(goal tick 1)
+	(goal diving 0)
+	(up-compare-goal front-size >= 1)
+	(up-compare-goal towers >= 1)
+	(up-compare-goal tower-distance <= 20)
+	(up-compare-goal local-total >= 3)
+=>
+	(up-modify-goal stuck c:+ 2))
 ; Sent out again and again: there's no way round on this side. Back off, and try another camp or the other direction.
 (defrule
 	(goal tick 1)

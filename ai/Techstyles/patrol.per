@@ -53,6 +53,8 @@
 	(up-set-target-point enemy-x)
 	(up-remove-objects search-remote object-data-distance g:< min-from-tc)
 	(up-remove-objects search-remote object-data-distance > 35)
+	(up-set-target-point tower-x)
+	(up-remove-objects search-remote object-data-distance < tower-reach)
 	(up-clean-search search-remote object-data-id search-order-asc)
 	(up-get-search-state local-total)
 	(up-modify-goal camps g:= remote-total))
@@ -144,6 +146,28 @@
 	(up-modify-goal ring-x g:= enemy-x)
 	(up-modify-goal ring-y g:= enemy-y)
 	(up-lerp-tiles ring-x half-way-x c: ring-radius))
+; A tower on the way: around it, on the side we're going round anyway.
+(defrule
+	(goal targets -1)
+	(up-compare-goal towers >= 1)
+	(up-compare-goal tower-distance <= 16)
+=>
+	(up-get-point-distance group-x ring-x half-way-distance)
+	(up-get-point-distance tower-x ring-x camp-tower))
+(defrule
+	(goal targets -1)
+	(up-compare-goal towers >= 1)
+	(up-compare-goal tower-distance <= 16)
+	(up-compare-goal camp-tower g:< half-way-distance)
+=>
+	(up-modify-goal ring-x g:= group-x)
+	(up-modify-goal ring-y g:= group-y)
+	(up-cross-tiles ring-x tower-x g: step)
+	(up-modify-goal safe-x g:= tower-x)
+	(up-modify-goal safe-y g:= tower-y)
+	(up-lerp-tiles safe-x ring-x c: 13)
+	(up-modify-goal ring-x g:= safe-x)
+	(up-modify-goal ring-y g:= safe-y))
 (defrule
 	(goal targets -1)
 =>
