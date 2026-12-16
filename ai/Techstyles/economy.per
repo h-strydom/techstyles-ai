@@ -194,8 +194,14 @@
 =>
 	(up-target-objects 1 action-default -1 -1))
 
-; The second boar. Left to the game it comes minutes late, so we lure it ourselves: the nearest healthy villager hits it
-; once, then walks straight into the town centre, and the helpers above kill it.
+; The second boar. Left to the game it comes minutes late, so we send the nearest healthy villager ourselves. From the
+; first hit on, the game walks them home by itself, as with the first boar; orders of ours would only get in its way.
+; The last lure is done, or it didn't work: the next try can start.
+(defrule
+	(timer-triggered lure-timer)
+=>
+	(disable-timer lure-timer)
+	(set-goal lurer -1))
 (defrule
 	(goal tick 1)
 	(current-age == dark-age)
@@ -207,7 +213,7 @@
 	(up-full-reset-search)
 	(set-strategic-number sn-focus-player-number 0)
 	(up-set-target-point home-x)
-	(up-filter-distance c: 8 c: 32)
+	(up-filter-distance c: 8 c: 26)
 	(up-find-remote c: boar-class c: 10)
 	(up-modify-sn sn-focus-player-number g:= enemy-number)
 	(up-remove-objects search-remote object-data-hitpoints < boar-health)
@@ -270,42 +276,6 @@
 	(disable-timer lure-timer)
 	(enable-timer lure-timer lure-seconds)
 	(up-chat-data-to-self "lure: %d goes to the second boar" g: lurer))
-(defrule
-	(goal tick 1)
-=>
-	(set-goal lure-prey -1))
-(defrule
-	(goal tick 1)
-	(up-compare-goal lurer >= 0)
-	(up-set-target-by-id g: lure-boar)
-=>
-	(up-get-object-data object-data-target-id lure-prey)
-	(up-full-reset-search)
-	(up-add-object-by-id search-local g: lurer)
-	(up-remove-objects search-local object-data-action == actionid-enter)
-	(up-get-search-state local-total))
-(defrule
-	(goal tick 1)
-	(up-compare-goal lurer >= 0)
-	(up-compare-goal lure-prey g:== lurer)
-=>
-	(disable-timer hide-timer)
-	(enable-timer hide-timer 3))
-(defrule
-	(goal tick 1)
-	(up-compare-goal lurer >= 0)
-	(up-compare-goal lure-prey g:== lurer)
-	(up-compare-goal local-total >= 1)
-	(up-set-target-by-id g: home-tc-id)
-=>
-	(up-target-objects 1 action-garrison -1 -1)
-	(up-chat-data-to-self "lure: the boar is after %d, home" g: lurer))
-; Done, or it didn't work: the next try can start.
-(defrule
-	(timer-triggered lure-timer)
-=>
-	(disable-timer lure-timer)
-	(set-goal lurer -1))
 
 ; Whoever the boar is after goes inside once they're hurt. A boar whose target is gone lets go, and they live.
 ; The one who lured it goes in after a single hit. After that only those who'd die soon do, or too few are left to kill it.

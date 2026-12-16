@@ -1,0 +1,148 @@
+; The scout first finds our own sheep: one circle close to the town centre, one further out, and only then off to the enemy.
+; Every player has four sheep 7 to 12 tiles away and two pairs at 21 to 24.
+(defrule
+	(true)
+=>
+	(set-goal scout-step 0)
+	(set-goal scout-goes 1)
+	(disable-self))
+(defrule
+	(goal scout-home 1)
+	(up-compare-goal scout-step < 16)
+=>
+	(set-strategic-number sn-number-explore-groups 0)
+	(set-strategic-number sn-total-number-explorers 0))
+(defrule
+	(goal scout-home 1)
+	(up-compare-goal scout-step >= 16)
+=>
+	(set-strategic-number sn-number-explore-groups 1)
+	(set-strategic-number sn-total-number-explorers 1)
+	(up-chat-data-to-self "scout: done at home after %d seconds" g: now)
+	(set-goal scout-home 0))
+; There, or it can't get there: on to the next point. Sixteen points: eight close by, eight further out.
+(defrule
+	(goal tick 1)
+	(goal scout-home 1)
+=>
+	(up-full-reset-search)
+	(up-filter-include cmdid-military -1 -1 -1)
+	(up-find-local c: all-units-class c: 1)
+	(up-get-search-state local-total))
+(defrule
+	(goal tick 1)
+	(goal scout-home 1)
+	(goal scout-goes 0)
+	(up-compare-goal local-total >= 1)
+	(up-set-target-object search-local c: 0)
+=>
+	(up-get-point position-object scout-at-x)
+	(up-get-object-data object-data-idling scout-idle)
+	(up-get-point-distance scout-at-x scout-x scout-left))
+(defrule
+	(goal tick 1)
+	(goal scout-home 1)
+	(goal scout-goes 0)
+	(up-compare-goal local-total >= 1)
+(or	(up-compare-goal scout-left <= 3)
+(or	(goal scout-idle 1)
+	(timer-triggered scout-timer)))
+=>
+	(up-modify-goal scout-step c:+ 1)
+	(set-goal scout-goes 1))
+(defrule
+	(goal tick 1)
+	(goal scout-goes 1)
+(or	(goal scout-step 0)
+	(goal scout-step 8))
+=>
+	(set-goal scout-x 10)
+	(set-goal scout-y 0))
+(defrule
+	(goal tick 1)
+	(goal scout-goes 1)
+(or	(goal scout-step 1)
+	(goal scout-step 9))
+=>
+	(set-goal scout-x 7)
+	(set-goal scout-y 7))
+(defrule
+	(goal tick 1)
+	(goal scout-goes 1)
+(or	(goal scout-step 2)
+	(goal scout-step 10))
+=>
+	(set-goal scout-x 0)
+	(set-goal scout-y 10))
+(defrule
+	(goal tick 1)
+	(goal scout-goes 1)
+(or	(goal scout-step 3)
+	(goal scout-step 11))
+=>
+	(set-goal scout-x -7)
+	(set-goal scout-y 7))
+(defrule
+	(goal tick 1)
+	(goal scout-goes 1)
+(or	(goal scout-step 4)
+	(goal scout-step 12))
+=>
+	(set-goal scout-x -10)
+	(set-goal scout-y 0))
+(defrule
+	(goal tick 1)
+	(goal scout-goes 1)
+(or	(goal scout-step 5)
+	(goal scout-step 13))
+=>
+	(set-goal scout-x -7)
+	(set-goal scout-y -7))
+(defrule
+	(goal tick 1)
+	(goal scout-goes 1)
+(or	(goal scout-step 6)
+	(goal scout-step 14))
+=>
+	(set-goal scout-x 0)
+	(set-goal scout-y -10))
+(defrule
+	(goal tick 1)
+	(goal scout-goes 1)
+(or	(goal scout-step 7)
+	(goal scout-step 15))
+=>
+	(set-goal scout-x 7)
+	(set-goal scout-y -7))
+(defrule
+	(goal tick 1)
+	(goal scout-home 1)
+	(goal scout-goes 1)
+	(up-compare-goal scout-step < 8)
+=>
+	(up-modify-goal scout-x c:* near-ring)
+	(up-modify-goal scout-y c:* near-ring))
+(defrule
+	(goal tick 1)
+	(goal scout-home 1)
+	(goal scout-goes 1)
+	(up-compare-goal scout-step >= 8)
+=>
+	(up-modify-goal scout-x c:* far-ring)
+	(up-modify-goal scout-y c:* far-ring))
+(defrule
+	(goal tick 1)
+	(goal scout-home 1)
+	(goal scout-goes 1)
+	(up-compare-goal scout-step < 16)
+	(up-compare-goal local-total >= 1)
+=>
+	(up-modify-goal scout-x c:/ 10)
+	(up-modify-goal scout-y c:/ 10)
+	(up-modify-goal scout-x g:+ home-x)
+	(up-modify-goal scout-y g:+ home-y)
+	(up-bound-point scout-x scout-x)
+	(up-target-point scout-x action-move -1 -1)
+	(disable-timer scout-timer)
+	(enable-timer scout-timer 20)
+	(set-goal scout-goes 0))

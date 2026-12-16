@@ -64,9 +64,17 @@
 (defconst half-way-distance 88)
 (defconst helpers-wait 106)         ; 1: help only with a boar that is really at the town centre
 (defconst boar-id 107)
+(defconst scout-home 116)           ; 1: the scout is still looking for our own sheep
+(defconst scout-step 117)           ; the point it's on its way to, 0 to 15
+(defconst scout-goes 118)           ; 1: it needs an order to the next point
+(defconst scout-x 119)
+(defconst scout-y 120)
+(defconst scout-at-x 121)
+(defconst scout-at-y 122)
+(defconst scout-left 123)           ; tiles to go
+(defconst scout-idle 124)
 (defconst lurer 109)                ; the villager sent to the second boar, or -1
 (defconst lure-boar 114)            ; that boar
-(defconst lure-prey 115)            ; and whom it's after
 (defconst hide-limit 108)           ; this much health or less, and whoever the boar is after goes inside
 (defconst boar-prey 105)            ; the villager the boar is after
 (defconst boar-x 98)
@@ -91,6 +99,7 @@
 (defconst hide-timer 9)
 (defconst drop-timer 10)
 (defconst lure-timer 11)
+(defconst scout-timer 12)
 
 ; Group flags, kept on the units themselves
 (defconst front-group 1)
