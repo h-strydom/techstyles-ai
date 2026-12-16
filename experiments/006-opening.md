@@ -40,3 +40,32 @@ matches here use the 21-villager one, so they're scored against the marks above 
 8:20 on average and never after 9:00. They remain the baseline for experiments 8 to 11, which compare like with like.
 
 ## Result
+
+Batches `20261216-220700` and `20261216-222315`, both at version `3d5664f`, 20 openings each
+([first](data/006-first.csv), [again](data/006-again.csv)).
+
+| Average per opening | First | Again | Pass mark | |
+|---|---|---|---|---|
+| Feudal click | 9:15 | 9:27 | 8:20 | failed |
+| Latest Feudal click | 9:52 | 10:21 | 9:00 | failed |
+| Town centre standing still | 75.9 s | 82.0 s | 15 s | failed |
+| No room for a villager | 4.3 s | 4.1 s | 0 s | failed |
+| Boars not brought in | 0.3 | 0.4 | 0 | failed |
+| Villagers lost | 0.2 | 0.5 | 0 | failed |
+| Idle seconds per villager | 1.1 | 1.2 | 5 | passed |
+| Furthest camp from its resource | 0.7 tiles | 0.6 tiles | 2 tiles | passed |
+| Most unspent of one resource at the click | 134 | 137 | 100 | failed |
+
+**Verdict: the hypothesis held.** The town centre stands still for 76 to 82 seconds. Waiting for food is the largest part
+in the first batch, about 39 seconds, and 30 of those fall between 1:30 and 3:00: the starting food is spent, and the
+first boar hunt has taken villagers off the sheep. Another 33 seconds are short pauses, 1 or 2 seconds after nearly every
+villager.
+
+**How much results move by themselves.** The two batches are the same in everything, and still the click differed by 12
+seconds on average, with a 95% range of +0.1 to +25.7. Our own test would have called that a real change. So from here on:
+
+- A change is compared with both batches together.
+- Besides being beyond luck, it has to be bigger than what identical batches differ by: 13 seconds for the click and 8
+  seconds for the town centre standing still.
+
+This was decided before any result of experiments 8, 9 and 11 was seen.

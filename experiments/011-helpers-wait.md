@@ -11,7 +11,7 @@ killed at the town centre.
 
 **Change:** `boar-helpers-wait=1`: look for a live boar within 8 tiles of the town centre, and only then send help.
 
-**How it's played:** like [experiment 6](006-opening.md), against its first batch.
+**How it's played:** like [experiment 6](006-opening.md), against both its batches.
 
 **Pass mark, set before the matches:**
 

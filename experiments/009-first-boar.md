@@ -11,7 +11,7 @@ faster and nobody is lost. Sheep feed the town centre until then, so waiting cos
 **Change:** the first boar waits for a number of villagers. Two versions: `first-boar=7` and `first-boar=10`.
 The game still picks which villager goes; sending the new one from the town centre would be a later step.
 
-**How it's played:** like [experiment 6](006-opening.md), each version against its first batch.
+**How it's played:** like [experiment 6](006-opening.md), each version against both its batches.
 
 **Pass mark, set before the matches.** A version passes when:
 

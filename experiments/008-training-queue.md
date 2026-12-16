@@ -9,7 +9,7 @@ the Feudal Age should come that much sooner.
 **Change:** `training-queue=1`, nothing else.
 
 **How it's played:** like [experiment 6](006-opening.md): ten tuning maps, our AI in both seats, 20 openings, compared
-with the first batch of experiment 6 opening by opening.
+with both batches of experiment 6, opening by opening.
 
 **Pass mark, set before the matches:**
 

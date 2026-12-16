@@ -45,7 +45,7 @@ Then, after the matches:
 Rules that keep it honest:
 
 - **The same version twice first.** Two identical batches show how much results move by themselves. A change smaller than
-  that isn't a finding.
+  that isn't a finding. For the opening that's 13 seconds on the Feudal click ([experiment 6](006-opening.md)).
 - **Many numbers, some luck.** With a 95% range, about 1 in 20 rows looks like a real change by accident. Only the rows
   named in the pass mark decide; the others are leads for the next experiment.
 - **No extra maps until it passes.** How many maps we play is fixed beforehand. More maps means a new experiment.
@@ -82,10 +82,10 @@ Artemis defends; when one gets better, the other has to catch up.
 | [3](003-dive.md) | Should a big group go in under an empty town centre? | No: nine more archers lost per match, on all ten maps |
 | [4](004-visit-camps.md) | Should she look for villagers at their camps? | Can't tell yet: looks better, needs more maps |
 | [5](005-arms-race-round-1.md) | Is Poseidon a better raider than the built-in AI? | planned |
-| [6](006-opening.md) | Is the opening as clean as the standard build order? | running |
+| [6](006-opening.md) | Is the opening as clean as the standard build order? | No: it clicks up 55 to 67 seconds late; waiting for food, and pauses between villagers |
 | [7](007-the-way-back.md) | Does going back the way they came save wedged groups? | planned |
-| [8](008-training-queue.md) | Does a villager waiting in the queue keep the town centre busy? | planned |
-| [9](009-first-boar.md) | When should the first boar be lured? | planned |
+| [8](008-training-queue.md) | Does a villager waiting in the queue keep the town centre busy? | running |
+| [9](009-first-boar.md) | When should the first boar be lured? | running |
 | [10](010-hide-from-the-boar.md) | Does going inside save the villager a boar is after? | on hold: needs a drill |
-| [11](011-helpers-wait.md) | Should helpers stay at work until the boar has arrived? | planned |
+| [11](011-helpers-wait.md) | Should helpers stay at work until the boar has arrived? | running |
 | [12](012-nineteen-villagers.md) | How close do we get to a 19-villager build order? | planned |
