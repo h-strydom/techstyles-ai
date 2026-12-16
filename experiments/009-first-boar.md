@@ -1,12 +1,13 @@
 # 9. When to lure the first boar
 
 **Why:** the user noticed that we lure the first boar too early. The recording agrees: on map 2004 it was killed at 1:32,
-with about 6 villagers at work, and 2 villagers died doing it. In the standard build order villager 10 or 11 lures it.
+with about 6 villagers at work, and 2 villagers died doing it. In the
+[build order we follow](../PLAN.md) villager 10 lures it.
 
 **Hypothesis:** with few villagers the boar lives long enough to kill someone. Waiting until there are more means it dies
 faster and nobody is lost. Sheep feed the town centre until then, so waiting costs nothing.
 
-**Change:** the first boar waits for a number of villagers. Two versions: `first-boar=8` and `first-boar=11`.
+**Change:** the first boar waits for a number of villagers. Two versions: `first-boar=8` and `first-boar=10`.
 
 **How it's played:** like [experiment 6](006-opening.md), each version against its first batch.
 
@@ -16,6 +17,6 @@ faster and nobody is lost. Sheep feed the town centre until then, so waiting cos
 - the Feudal click isn't later, beyond luck
 
 If both pass, the one with the earlier click stays. If they're closer than experiment 6's two batches are to each other,
-11 stays, because that's what players do.
+10 stays, because that's what players do.
 
 ## Result

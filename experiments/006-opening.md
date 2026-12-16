@@ -35,4 +35,8 @@ early.
 **Pass mark, set before the matches:** the table for stage 1 in [PLAN.md](../PLAN.md). This is the starting point that
 later changes are measured against, so we don't expect it to pass.
 
+**The target changed while this was playing.** The user picked a faster build order, with 19 villagers instead of 21. The
+matches here use the 21-villager one, so they're scored against the marks above as they stood at the start: a click at
+8:20 on average and never after 9:00. They remain the baseline for experiments 8 to 11, which compare like with like.
+
 ## Result
