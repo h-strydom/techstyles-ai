@@ -2,7 +2,7 @@
 
 (defrule
 	(current-age == dark-age)
-	(unit-type-count villager >= 19)
+	(up-research-status c: feudal-age-research >= research-pending)
 	(building-type-count-total barracks < 1)
 	(can-build barracks)
 =>

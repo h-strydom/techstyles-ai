@@ -1,77 +1,138 @@
 ; Gatherers, villagers, ages, houses and camps: the same for every AI.
 
-; --- Who gathers what, in percent -------------------------------------------------------------------------------------
+; --- Who gathers what -------------------------------------------------------------------------------------------------
+; The standard opening, by number of villagers: 6 on sheep, 4 on wood, 7 on boar and berries, then wood again.
+; wood-wanted and gold-wanted are numbers of villagers; everyone else is on food.
 (defrule
-	(current-age == dark-age)
-	(unit-type-count villager < 8)
+	(goal tick 1)
 =>
-	(set-strategic-number sn-food-gatherer-percentage 100)
-	(set-strategic-number sn-wood-gatherer-percentage 0)
-	(set-strategic-number sn-gold-gatherer-percentage 0)
-	(set-strategic-number sn-stone-gatherer-percentage 0))
+	(up-get-fact unit-type-count villager villagers)
+	(set-goal wood-wanted 0)
+	(set-goal gold-wanted 0))
 (defrule
+	(goal tick 1)
 	(current-age == dark-age)
-	(unit-type-count villager >= 8)
-	(unit-type-count villager < 19)
+	(up-compare-goal villagers >= 7)
 =>
-	(set-strategic-number sn-food-gatherer-percentage 65)
-	(set-strategic-number sn-wood-gatherer-percentage 35)
-	(set-strategic-number sn-gold-gatherer-percentage 0)
-	(set-strategic-number sn-stone-gatherer-percentage 0))
+	(up-modify-goal wood-wanted g:= villagers)
+	(up-modify-goal wood-wanted c:- 6)
+	(up-modify-goal wood-wanted c:min 4))
 (defrule
+	(goal tick 1)
 	(current-age == dark-age)
-	(unit-type-count villager >= 19)
+	(up-compare-goal villagers >= 18)
 =>
-	(set-strategic-number sn-food-gatherer-percentage 50)
-	(set-strategic-number sn-wood-gatherer-percentage 38)
-	(set-strategic-number sn-gold-gatherer-percentage 12)
-	(set-strategic-number sn-stone-gatherer-percentage 0))
+	(up-modify-goal wood-wanted g:= villagers)
+	(up-modify-goal wood-wanted c:- 13))
 (defrule
+	(goal tick 1)
+	(current-age == dark-age)
+	(up-research-status c: feudal-age-research >= research-pending)
+=>
+	(set-goal wood-wanted advance-wood)
+	(set-goal gold-wanted advance-gold))
+(defrule
+	(goal tick 1)
 	(current-age >= feudal-age)
 =>
-	(set-strategic-number sn-food-gatherer-percentage 40)
-	(set-strategic-number sn-wood-gatherer-percentage 34)
-	(set-strategic-number sn-gold-gatherer-percentage 26)
-	(set-strategic-number sn-stone-gatherer-percentage 0))
-; Plenty of wood and gold: more hands on food, for the next age.
+	(set-goal wood-wanted feudal-wood)
+	(set-goal gold-wanted feudal-gold))
+; A bigger economy keeps the same shape.
 (defrule
-	(current-age == feudal-age)
-	(unit-type-count villager >= 32)
+	(goal tick 1)
+	(up-compare-goal villagers >= 36)
 =>
-	(set-strategic-number sn-food-gatherer-percentage 50)
-	(set-strategic-number sn-wood-gatherer-percentage 27)
-	(set-strategic-number sn-gold-gatherer-percentage 23))
+	(up-modify-goal wood-wanted g:= villagers)
+	(up-modify-goal wood-wanted c:/ 3)
+	(up-modify-goal gold-wanted g:= villagers)
+	(up-modify-goal gold-wanted c:/ 4))
+(defrule
+	(goal tick 1)
+	(up-compare-goal villagers >= 1)
+=>
+	(up-modify-goal wood-wanted c:* 100)
+	(up-modify-goal wood-wanted g:/ villagers)
+	(up-modify-goal gold-wanted c:* 100)
+	(up-modify-goal gold-wanted g:/ villagers)
+	(set-goal food-wanted 100)
+	(up-modify-goal food-wanted g:- wood-wanted)
+	(up-modify-goal food-wanted g:- gold-wanted)
+	(up-modify-sn sn-food-gatherer-percentage g:= food-wanted)
+	(up-modify-sn sn-wood-gatherer-percentage g:= wood-wanted)
+	(up-modify-sn sn-gold-gatherer-percentage g:= gold-wanted)
+	(set-strategic-number sn-stone-gatherer-percentage 0))
 
 ; --- Villagers and ages -----------------------------------------------------------------------------------------------
+; In the Dark Age it stops at the number to click up with, so Loom and the Feudal Age aren't stuck in the queue.
 (defrule
 	(unit-type-count-total villager < 60)
+(or	(current-age >= feudal-age)
+	(unit-type-count-total villager < feudal-villagers))
 	(can-train villager)
 =>
 	(train villager))
 (defrule
 	(current-age == dark-age)
-	(unit-type-count-total villager >= 22)
+	(unit-type-count-total villager >= feudal-villagers)
 	(can-research ri-loom)
 =>
 	(research ri-loom))
 (defrule
 	(current-age == dark-age)
-	(unit-type-count-total villager >= 22)
+	(unit-type-count-total villager >= feudal-villagers)
 	(can-research feudal-age)
 =>
 	(research feudal-age))
 (defrule
 	(current-age == feudal-age)
-	(unit-type-count villager >= 34)
+	(unit-type-count villager >= castle-villagers)
 	(can-research castle-age)
 =>
 	(research castle-age))
 
 ; A boar near the town centre: the villager who lured it needs help, or it kills them.
+; The order is given directly, because the game's own helpers come too late.
 (defrule
-	(dropsite-min-distance live-boar < 5)
+	(goal tick 1)
+	(dropsite-min-distance live-boar >= 0)
+	(dropsite-min-distance live-boar <= 8)
 =>
-	(up-request-hunters c: 7))
+	(up-request-hunters c: 7)
+	(up-full-reset-search)
+	(set-strategic-number sn-focus-player-number 0)
+	(up-set-target-point home-x)
+	(up-filter-distance c: -1 c: 8)
+	(up-find-remote c: boar-class c: 1)
+	(up-modify-sn sn-focus-player-number g:= enemy-number)
+	(up-get-search-state local-total)
+	(set-goal boar-near 0))
+(defrule
+	(goal tick 1)
+	(goal boar-near 0)
+	(up-compare-goal remote-total >= 1)
+	(up-set-target-object search-remote c: 0)
+=>
+	(set-goal boar-near 1)
+	(up-get-point position-object boar-x)
+	(up-set-target-point boar-x)
+	(up-reset-filters)
+	(up-filter-distance c: -1 c: 12)
+	(up-find-local c: villager-class c: 40)
+	(up-clean-search search-local object-data-distance search-order-asc)
+	(up-remove-objects search-local object-data-index >= 8)
+	(up-remove-objects search-local object-data-action == actionid-attack)
+	(up-remove-objects search-local object-data-action == actionid-hunt)
+	(up-get-search-state local-total))
+(defrule
+	(goal tick 1)
+	(goal boar-near 1)
+	(up-compare-goal local-total >= 1)
+=>
+	(up-target-objects 1 action-default -1 -1))
+(defrule
+	(goal tick 1)
+=>
+	(set-goal boar-near -1))
 
 ; --- Buildings --------------------------------------------------------------------------------------------------------
 (defrule

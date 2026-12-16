@@ -57,3 +57,4 @@ Artemis defends; when one gets better, the other has to catch up.
 | [3](003-dive.md) | Should a big group go in under an empty town centre? | running |
 | [4](004-visit-camps.md) | Should she look for villagers at their camps? | running |
 | [5](005-arms-race-round-1.md) | Is Poseidon a better raider than the built-in AI? | planned |
+| [6](006-opening.md) | Is the opening as clean as the standard build order? | planned |

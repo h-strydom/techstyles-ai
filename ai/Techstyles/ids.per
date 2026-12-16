@@ -24,6 +24,11 @@
 (defconst refresh 61)               ; 1 every few seconds: soldiers already fighting also get a new target
 (defconst skirmishers 62)
 (defconst spearmen 95)
+(defconst villagers 110)
+(defconst wood-wanted 111)
+(defconst gold-wanted 112)
+(defconst food-wanted 113)
+(defconst boar-near 97)             ; 1 this second: a live boar is at the town centre
 (defconst raiding 96)               ; 1: villagers are hit first, 0: soldiers are
 (defconst raiders-at-tc 63)
 (defconst tc-garrison 64)
@@ -52,6 +57,8 @@
 (defconst half-way-x 86)
 (defconst half-way-y 87)
 (defconst half-way-distance 88)
+(defconst boar-x 98)
+(defconst boar-y 99)
 (defconst camps-on 94)
 (defconst camp-distance 89)
 
@@ -77,14 +84,18 @@
 ; ---------------------------------------------------------------------------------------------------------------------
 (defconst archery-class 900)
 (defconst villager-class 904)
+(defconst boar-class 910)
 (defconst all-units-class -1)
 (defconst cmdid-military 4)
 (defconst actionid-attack 600)
+(defconst actionid-hunt 613)
 (defconst actionid-enter 617)
 (defconst search-local 1)
 (defconst search-remote 2)
 (defconst search-order-asc 1)
 (defconst find-closest 2)
+(defconst research-pending 2)
+(defconst feudal-age-research 101)
 (defconst object-data-index -1)
 (defconst object-data-id 0)
 (defconst object-data-action 5)
