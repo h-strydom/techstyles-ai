@@ -63,6 +63,8 @@
 (defconst half-way-y 87)
 (defconst half-way-distance 88)
 (defconst helpers-wait 106)         ; 1: help only with a boar that is really at the town centre
+(defconst boar-id 107)
+(defconst hide-limit 108)           ; this much health or less, and whoever the boar is after goes inside
 (defconst boar-prey 105)            ; the villager the boar is after
 (defconst boar-x 98)
 (defconst boar-y 99)
@@ -84,6 +86,7 @@
 (defconst camp-timer 7)
 (defconst trail-timer 8)
 (defconst hide-timer 9)
+(defconst drop-timer 10)
 
 ; Group flags, kept on the units themselves
 (defconst front-group 1)
@@ -98,7 +101,6 @@
 (defconst all-units-class -1)
 (defconst cmdid-military 4)
 (defconst actionid-attack 600)
-(defconst actionid-hunt 613)
 (defconst actionid-enter 617)
 (defconst search-local 1)
 (defconst search-remote 2)

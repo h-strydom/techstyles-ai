@@ -39,7 +39,10 @@
 (defconst feudal-wood 11)           ; villagers on wood in the Feudal Age; everyone else is on food
 (defconst feudal-gold 2)            ; and on gold
 (defconst castle-villagers 32)      ; click up to the Castle Age with this many villagers
-(defconst training-queue 0)         ; units waiting behind the one being trained; 0: none, 1: one
-(defconst first-boar 0)             ; villagers before the first boar is lured
-(defconst hide-health 0)            ; a villager with a boar after them and this much health or less goes inside
-(defconst boar-helpers-wait 0)      ; 1: villagers help with a boar only once it's within 8 tiles of the town centre
+(defconst training-queue 1)         ; units waiting behind the one being trained
+(defconst first-boar 7)             ; villagers before the first boar is lured
+(defconst hide-health 18)           ; whoever a boar is after first goes inside at this much health: 18 is one hit, 0 is off
+(defconst hide-health-later 11)     ; and the next ones at this much: two hits. They don't go back to the boar either
+(defconst boar-helpers-wait 1)      ; 1: villagers help with a boar only once it's within 8 tiles of the town centre
+(defconst drop-food 8)              ; out of food: villagers who carry this much bring it in
+(defconst drop-seconds 8)           ; and again after this long, if there's still none
