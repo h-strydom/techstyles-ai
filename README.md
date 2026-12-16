@@ -51,6 +51,8 @@ python tools\check.py
 
 The commands are explained at <https://airef.github.io>.
 
+What we build next, and what counts as done: [PLAN.md](PLAN.md).
+
 ## Does a change help?
 
 Every claim about these AIs comes from a test in [experiments](experiments/README.md). Please test yours the same way: one

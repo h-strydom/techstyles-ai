@@ -20,14 +20,7 @@ The scout opening is the same with 20 villagers, 4 more on wood and no gold on t
 **How fast can it go?** The game's own rules give the limit: 18 villagers at 25 seconds each, plus 25 for Loom, is a
 click at 7:55, and 130 seconds later it's Feudal Age at 10:05. Anything later is a town centre that stood still.
 
-**Baseline:** Naga on the ten tuning maps, twice each (once at 2x, once at 8x): Feudal Age noted at minute 11.1 on
-average (the log has whole minutes, so that's up to a minute late), 22 villagers at minute 9, and a town centre training
-81% of the time until then.
-
-**Pass mark, set before the matches**, over the ten tuning maps, full matches:
-
-- Feudal Age no later than Naga on average
-- at least 22 villagers at minute 9
-- no villager lost to a boar
+**Pass mark, set before the matches:** the table for stage 1 in [PLAN.md](../PLAN.md), over the ten tuning maps. This
+first run is to see where we stand, so we don't expect it to pass.
 
 ## Result
