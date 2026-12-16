@@ -28,6 +28,16 @@ Averages over the ten tuning maps at 8 times speed. Version `357ff18`. "Before" 
 | Own soldiers lost under the town centre | **0.4** | 11.6 | +8.5 to +14.0 | 0 / 10 / 0 |
 | Own villagers lost | 1.0 | **0.0** | -1.8 to -0.2 | 4 / 0 / 6 |
 
+The raid was played with the same version, and is compared with Naga here because experiment 1's boar losses hid it
+([data/002-scout-raid.csv](data/002-scout-raid.csv), "before" is Naga):
+
+| `scout-raid` | Naga | This version | Difference, 95% range | Maps better / worse / same |
+|---|---|---|---|---|
+| Own villagers lost | 0.1 | 0.4 | 0.0 to +0.6 | 0 / 3 / 7 |
+| Enemy soldiers killed | 2.6 | **4.4** | +0.6 to +3.0 | 6 / 1 / 3 |
+| Seconds villagers worked next to raiders | 31 | **6** | -47 to -6 | 8 / 2 / 0 |
+| Own villager idle seconds | **92** | 121 | +17 to +41 | 1 / 9 / 0 |
+
 **Verdict: failed.** No more villagers killed, and over ten archers more lost per match, on every map.
 
 **Why:** the built-in AI does hide its villagers when archers come within the town centre's range. In the one match we

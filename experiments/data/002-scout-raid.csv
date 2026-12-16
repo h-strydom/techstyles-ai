@@ -1,0 +1,21 @@
+map,version,enemy villagers killed,enemy soldiers killed,own villagers lost,own soldiers lost,own soldiers lost under a town centre,seconds villagers worked next to raiders,own villager idle seconds
+scout-raid-2004,before,0,0,0,0,0,18,130
+scout-raid-2004,after,0,4,0,2,0,12,124
+scout-raid-2005,before,0,2,1,0,0,31,96
+scout-raid-2005,after,0,4,1,1,0,2,100
+scout-raid-2006,before,0,4,0,3,0,3,90
+scout-raid-2006,after,3,4,0,1,0,7,118
+scout-raid-2007,before,0,5,0,2,0,86,88
+scout-raid-2007,after,0,4,0,0,0,3,132
+scout-raid-2008,before,0,0,0,0,0,7,78
+scout-raid-2008,after,0,4,1,1,0,5,126
+scout-raid-2009,before,0,1,0,2,0,85,88
+scout-raid-2009,after,1,5,1,5,1,4,121
+scout-raid-2010,before,0,4,0,1,0,63,73
+scout-raid-2010,after,0,4,0,1,0,7,123
+scout-raid-2011,before,0,0,0,0,0,8,118
+scout-raid-2011,after,3,4,1,1,0,11,123
+scout-raid-2012,before,0,5,0,0,0,2,77
+scout-raid-2012,after,0,6,0,0,0,1,123
+scout-raid-2013,before,0,5,0,1,0,7,80
+scout-raid-2013,after,0,5,0,2,0,5,120

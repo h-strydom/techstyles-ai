@@ -56,3 +56,4 @@ Artemis defends; when one gets better, the other has to catch up.
 | [2](002-keep-out-zone.md) | Does a smaller keep-out zone, only around a town centre she has seen, kill more? | No: ten more archers lost per match |
 | [3](003-dive.md) | Should a big group go in under an empty town centre? | running |
 | [4](004-visit-camps.md) | Should she look for villagers at their camps? | running |
+| [5](005-arms-race-round-1.md) | Is Poseidon a better raider than the built-in AI? | planned |
