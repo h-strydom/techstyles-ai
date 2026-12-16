@@ -77,7 +77,10 @@ def check(main: Path) -> list[str]:
             if isinstance(form, list) and form[1:2] == ["defconst"]:
                 if form[2] in defined:
                     problems.append(f"{path.name}:{form[0]}: {form[2]} is defined twice")
-                defined[form[2]] = form[3]
+                value = form[3]
+                if not re.match(r'-?\d+$|"', value) and value not in defined:
+                    problems.append(f"{path.name}:{form[0]}: {value} isn't defined yet at this point")
+                defined[form[2]] = value
     everything = set().union(*names.values()) | set(defined) | WORDS
     for path, forms in files.items():
         for form in forms:
@@ -100,7 +103,7 @@ def check(main: Path) -> list[str]:
                         continue
                     if word not in everything:
                         problems.append(f"{path.name}:{line}: {word} isn't defined")
-                    elif word.startswith(OWN) and word not in defined:
+                    elif (word.startswith(OWN) or word.endswith("-class")) and word not in defined:
                         problems.append(f"{path.name}:{line}: {word} needs a defconst")
     return problems
 
