@@ -10,7 +10,7 @@ The target is a build order that players use,
 
 | Villagers | Where | Food / wood / gold after it |
 |---|---|---|
-| 1 to 6 | two houses, then sheep | 6 / 0 / 0 |
+| 1 to 6 | two houses at once: the first two villagers build one, the third builds the other; then all on sheep | 6 / 0 / 0 |
 | 7 to 9 | lumber camp, wood | 6 / 3 / 0 |
 | 10 | lures the first boar | 7 / 3 / 0 |
 | 11 | a house, the mill, berries; the scout pushes 3 deer home | 8 / 3 / 0 |
@@ -24,6 +24,9 @@ The target is a build order that players use,
 
 **The limit:** 16 villagers at 25 seconds each and 25 seconds for Loom make a click at 7:05, and 130 seconds later it's
 the Feudal Age at 9:15. The site's own [uptime calculator](https://www.buildorderguide.com/uptime) uses the same sum.
+
+**Who lures, and when:** this build order uses villager 10. The user's standard opener sends villager 7 straight from the
+town centre. [Experiment 9](experiments/009-first-boar.md) compares the two.
 
 The opening is the same for every AI; what they build in the Feudal Age differs. Each skill has its own check, over many maps, and stays in the test suite after it passes.
 

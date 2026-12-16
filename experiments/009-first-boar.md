@@ -2,12 +2,14 @@
 
 **Why:** the user noticed that we lure the first boar too early. The recording agrees: on map 2004 it was killed at 1:32,
 with about 6 villagers at work, and 2 villagers died doing it. In the
-[build order we follow](../PLAN.md) villager 10 lures it.
+[build order we follow](../PLAN.md) villager 10 lures it; in the
+user's standard opener it's villager 7, walking straight from the town centre.
 
 **Hypothesis:** with few villagers the boar lives long enough to kill someone. Waiting until there are more means it dies
 faster and nobody is lost. Sheep feed the town centre until then, so waiting costs nothing.
 
-**Change:** the first boar waits for a number of villagers. Two versions: `first-boar=8` and `first-boar=10`.
+**Change:** the first boar waits for a number of villagers. Two versions: `first-boar=7` and `first-boar=10`.
+The game still picks which villager goes; sending the new one from the town centre would be a later step.
 
 **How it's played:** like [experiment 6](006-opening.md), each version against its first batch.
 
