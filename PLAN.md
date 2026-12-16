@@ -47,11 +47,33 @@ Done when all of them pass on the tuning maps and on maps never used before.
 
 ## Stage 2: strategies on top
 
-One at a time, each built on stage 1: archers (Artemis), scouts (Poseidon), men-at-arms (Athena), then fast castle, tower
-rush, castle drop, fast imperial. Defending and fighting are shared by all of them.
+The first batch is ten openings. They're built in the order of this table, so each one reuses what the ones before it
+proved. Defending and fighting are shared by all of them.
 
-When someone finds a way to abuse an AI, it becomes a test first. Then we tweak until it passes, and it stays in the
-suite.
+| # | Opening | Who | New skills it needs |
+|---|---|---|---|
+| 1 | Scout rush, 20 to 21 population | Poseidon | raiding with a few scouts, farms early |
+| 2 | Archer rush, one range, then two | Artemis | archers without a break, gold on time |
+| 3 | Men-at-arms into archers | Athena, Artemis | militia on the way up, a second unit type without a gap |
+| 4 | Scouts into skirmishers, archers or cavalry archers | Poseidon, Artemis | scouting what the enemy makes, choosing the answer |
+| 5 | Fast castle into a boom | all | **walls and gates**, extra town centres |
+| 6 | Fast castle into knights | Poseidon | raiding and fighting in the Castle Age |
+| 7 | Drush into archers or skirmishers | Athena, Artemis | a barracks in the Dark Age without slowing the click much |
+| 8 | Drush into fast castle | Athena | 5 and 7 together |
+| 9 | Fast castle into a unique unit | all, by civilization | castles, siege, monks |
+| 10 | Water or hybrid: fire galleys, 19 population | later | docks, fishing, ships: a skill set of its own |
+
+An opening is done when:
+
+- its Feudal or Castle Age click is within 25 seconds of the limit for its build order, on average
+- its first soldiers are out on time
+- it beats the built-in AI on Hardest on 9 of 10 tuning maps and 9 of 10 held-out maps
+- it doesn't fall apart when the first attack fails: villagers keep being trained, and a second army follows
+
+**Then a person tries to break them.** When the ten are done, the user plays against them, looking for ways to abuse
+them. Each way becomes a test first. Then we tweak until it passes, and it stays in the suite.
+
+After that: tower rush, castle drop, fast imperial.
 
 ## Stage 3: they play each other
 
