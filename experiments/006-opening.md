@@ -24,8 +24,13 @@ click at 7:55, and 130 seconds later it's Feudal Age at 10:05. Anything later is
 limit. We expect the town centre to stand still for more than 15 seconds, mostly for lack of food, because food only
 comes in as fast as sheep and boars are brought home.
 
-**How it's played:** the ten tuning maps, 12 game minutes each, 8 times speed, against the built-in AI. The same batch is
-played twice, to see how much results move by themselves.
+**How it's played:** the ten tuning maps, 12 game minutes each, 8 times speed. Artemis plays both seats, so every match
+gives two openings, 20 in all. Both are Byzantines, because they have no bonus in the Dark Age; Mayans start with an extra
+villager. The same batch is played twice, to see how much results move by themselves.
+
+**Known before the batch:** three trial matches on map 2004, as Mayans, clicked up at 8:59, 9:04 and 9:52, and the last
+one lost 3 villagers. Its first boar was already killed at 1:32. The user had seen that too: the first boar is taken too
+early.
 
 **Pass mark, set before the matches:** the table for stage 1 in [PLAN.md](../PLAN.md). This is the starting point that
 later changes are measured against, so we don't expect it to pass.
