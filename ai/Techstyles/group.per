@@ -10,6 +10,32 @@
 	(up-remove-objects search-local object-data-group-flag == front-group)
 	(up-get-search-state local-total)
 	(up-modify-goal waiting-archers g:= local-total))
+; How many are enough? A full group the first time. Fewer when they've just beaten off a raid: now the enemy has nothing
+; left to stop them with. And fewer to follow a group that's already out there.
+(defrule
+	(goal tick 1)
+	(up-compare-goal raiders g:> raid-peak)
+=>
+	(up-modify-goal raid-peak g:= raiders))
+(defrule
+	(goal tick 1)
+	(up-compare-goal raid-peak >= raid-size)
+	(up-compare-goal raiders <= 0)
+=>
+	(disable-timer push-timer)
+	(enable-timer push-timer push-seconds)
+	(up-chat-data-to-self "front: a raid of %d is over, push" g: raid-peak))
+(defrule
+	(goal tick 1)
+	(up-compare-goal raiders <= 0)
+=>
+	(set-goal raid-peak 0))
+(defrule
+	(goal tick 1)
+(or	(up-timer-status push-timer == timer-running)
+	(up-compare-goal front-size >= 4))
+=>
+	(up-modify-goal launch c:min push-size))
 (defrule
 	(goal tick 1)
 	(up-compare-goal waiting-archers g:>= launch)

@@ -20,7 +20,7 @@
 	(goal phase 1)
 	(up-compare-goal villagers >= 18)
 	(up-compare-goal villagers g:>= feudal-at)
-	(food-amount >= 430)
+	(food-amount >= 350)
 =>
 	(set-goal phase 2))
 (defrule
@@ -80,7 +80,8 @@
 	(set-goal share-gold 25)
 	(set-goal share-stone 0)
 	(set-goal loom-first 1)
-	(set-goal fighters 1))
+	(set-goal fighters 1)
+	(set-goal forward 9))
 (defrule
 	(goal tick 1)
 	(up-compare-goal phase >= 3)
@@ -107,6 +108,7 @@
 	(goal plan 1)
 	(up-compare-goal phase == 2)
 =>
+	(set-goal want-farms 4)
 	(set-goal count-wood 13))
 (defrule
 	(goal tick 1)
@@ -156,7 +158,8 @@
 	(goal plan 2)
 	(up-compare-goal phase >= 1)
 =>
-	(set-goal fighters 1))
+	(set-goal fighters 1)
+	(set-goal forward 14))
 (defrule
 	(goal tick 1)
 	(goal plan 2)
@@ -171,15 +174,23 @@
 =>
 	(set-goal want-ranges 1)
 	(set-goal want-archers 40)
-	(set-goal count-wood 10)
-	(set-goal count-gold 7))
+	(set-goal count-wood 12)
+	(set-goal count-gold 4))
 (defrule
 	(goal tick 1)
 	(goal plan 2)
 	(up-compare-goal phase >= 3)
 	(up-compare-goal villagers >= 23)
 =>
-	(set-goal want-ranges 2)
+	(set-goal want-ranges 2))
+(defrule
+	(goal tick 1)
+	(goal plan 2)
+	(up-compare-goal phase >= 3)
+	(building-type-count archery-range >= 2)
+=>
+	(set-goal count-gold 8)
+	(set-goal count-wood 10)
 	(set-goal want-blacksmith 1))
 (defrule
 	(goal tick 1)
@@ -197,7 +208,8 @@
 =>
 	(set-goal feudal-at 20)
 	(set-goal loom-first 0)
-	(set-goal fighters 3))
+	(set-goal fighters 3)
+	(set-goal forward 14))
 (defrule
 	(goal tick 1)
 	(goal plan 3)

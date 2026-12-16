@@ -144,6 +144,10 @@
 (defconst spot-distance 185)
 (defconst spot-x 186)
 (defconst spot-y 187)
+(defconst army-x 188)               ; where the army's buildings go
+(defconst army-y 189)
+(defconst forward 190)              ; tiles from the town centre towards the enemy
+(defconst raid-peak 191)            ; the most raiders at once in the raid that's going on
 (defconst building-due 183)         ; 1: the opening wants a building we haven't started yet
 (defconst fighters 172)             ; 1 archers, 2 scouts, 3 infantry, 4 knights
 
@@ -160,6 +164,7 @@
 (defconst drop-timer 10)
 (defconst lure-timer 11)
 (defconst scout-timer 12)
+(defconst push-timer 13)
 
 ; Group flags, kept on the units themselves
 (defconst front-group 1)

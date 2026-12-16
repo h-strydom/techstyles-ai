@@ -63,6 +63,14 @@
 	(up-modify-sn sn-gold-gatherer-percentage g:= gold-wanted)
 	(up-modify-sn sn-stone-gatherer-percentage g:= stone-wanted))
 
+; Going up, everyone moves at once: left to itself the game takes a minute to send people from food to wood.
+(defrule
+	(goal tick 1)
+	(goal phase 2)
+=>
+	(up-retask-gatherers food c: 12)
+	(disable-self))
+
 ; --- Villagers and ages -----------------------------------------------------------------------------------------------
 ; In the Dark Age it stops at the number to click up with, so Loom and the Feudal Age aren't stuck in the queue.
 (defrule
