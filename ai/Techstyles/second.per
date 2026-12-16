@@ -1,0 +1,554 @@
+; Written by tools/second_party.py. Don't edit: change the files it's made from.
+
+; group.per
+(defrule
+	(goal tick 1)
+=>
+	(set-goal party-size-2 0)
+	(set-goal foes-2 0)
+	(set-goal engaged-2 0)
+	(set-goal refresh-2 0)
+	(up-full-reset-search)
+	(up-find-local g: front-a c: 120)
+	(up-find-local g: front-b c: 120)
+	(up-remove-objects search-local object-data-group-flag != front-group-2)
+	(up-set-target-point enemy-x)
+	(up-clean-search search-local object-data-distance search-order-asc)
+	(up-get-search-state local-total)
+	(up-modify-goal front-size-2 g:= local-total)
+	(up-modify-goal half-2 g:= front-size-2)
+	(up-modify-goal half-2 c:/ 2))
+(defrule
+	(goal tick 1)
+	(up-compare-goal front-size-2 >= 1)
+	(up-set-target-object search-local g: half-2)
+=>
+	(up-get-point position-object group-x-2)
+	(up-set-target-point group-x-2)
+	(up-get-point-distance group-x-2 enemy-x distance-to-enemy-2)
+	(up-remove-objects search-local object-data-distance > party-radius)
+	(up-get-search-state local-total)
+	(up-modify-goal party-size-2 g:= local-total))
+(defrule
+	(true)
+=>
+	(set-goal stuck-2 0)
+	(up-modify-goal trail-x-2 g:= home-x)
+	(up-modify-goal trail-y-2 g:= home-y)
+	(up-modify-goal old-trail-x-2 g:= home-x)
+	(up-modify-goal old-trail-y-2 g:= home-y)
+	(disable-self))
+(defrule
+	(goal tick 1)
+	(up-compare-goal front-size-2 >= 1)
+	(up-compare-goal distance-to-enemy-2 >= ring-radius)
+	(up-timer-status trail-timer-2 != timer-running)
+	(up-timer-status retreat-timer-2 != timer-running)
+=>
+	(disable-timer trail-timer-2)
+	(enable-timer trail-timer-2 6)
+	(up-modify-goal old-trail-x-2 g:= trail-x-2)
+	(up-modify-goal old-trail-y-2 g:= trail-y-2)
+	(up-modify-goal trail-x-2 g:= group-x-2)
+	(up-modify-goal trail-y-2 g:= group-y-2))
+(defrule
+	(up-timer-status refresh-timer-2 != timer-running)
+=>
+	(set-goal refresh-2 1)
+	(disable-timer refresh-timer-2)
+	(enable-timer refresh-timer-2 4))
+
+; engage.per
+(defrule
+	(goal tick 1)
+	(up-compare-goal front-size-2 >= 1)
+=>
+	(up-reset-search 0 0 1 1)
+	(up-reset-filters)
+	(up-set-target-point group-x-2)
+	(up-filter-distance c: -1 g: threat-radius)
+	(up-find-remote c: skirmisher c: 40)
+	(up-get-search-state local-total)
+	(up-modify-goal skirmishers-2 g:= remote-total)
+	(up-reset-search 0 0 1 1)
+	(up-find-remote c: spearman-line c: 40)
+	(up-get-search-state local-total)
+	(up-modify-goal spearmen-2 g:= remote-total)
+	(up-reset-search 0 0 1 1)
+	(up-find-remote c: archery-class c: 40)
+	(up-get-search-state local-total)
+	(up-modify-goal foe-archers-2 g:= remote-total)
+	(up-modify-goal foe-archers-2 g:- skirmishers-2)
+	(up-reset-search 0 0 1 1)
+	(up-filter-include cmdid-military -1 -1 -1)
+	(up-find-remote c: all-units-class c: 40)
+	(up-get-search-state local-total)
+	(up-modify-goal foes-2 g:= remote-total))
+(defrule
+	(goal tick 1)
+	(up-compare-goal front-size-2 >= 1)
+=>
+	(up-modify-goal foe-power-2 g:= foes-2)
+	(up-modify-goal foe-power-2 g:- skirmishers-2)
+	(up-modify-goal foe-power-2 g:- spearmen-2)
+	(up-modify-goal foe-power-2 g:- foe-archers-2)
+	(up-modify-goal foe-power-2 c:* 100)
+	(up-modify-goal sum-2 g:= foe-archers-2)
+	(up-modify-goal sum-2 g:* archer-weight)
+	(up-modify-goal foe-power-2 g:+ sum-2)
+	(up-modify-goal skirmishers-2 g:* skirm-weight)
+	(up-modify-goal foe-power-2 g:+ skirmishers-2)
+	(up-modify-goal spearmen-2 g:* spear-weight)
+	(up-modify-goal foe-power-2 g:+ spearmen-2)
+	(up-modify-goal my-power-2 g:= party-size-2)
+	(up-modify-goal my-power-2 c:* 100))
+(defrule
+	(goal tick 1)
+	(up-compare-goal front-size-2 >= 1)
+	(up-compare-goal foe-power-2 g:> my-power-2)
+	(up-timer-status retreat-timer-2 != timer-running)
+=>
+	(disable-timer retreat-timer-2)
+	(enable-timer retreat-timer-2 retreat-seconds)
+	(up-chat-data-to-self "second: pull back from power %d" g: foe-power-2))
+(defrule
+	(goal tick 1)
+	(goal raiding 1)
+	(up-timer-status retreat-timer-2 == timer-running)
+	(up-timer-status camp-timer-2 == timer-running)
+=>
+	(disable-timer camp-timer-2))
+(defrule
+	(goal tick 1)
+	(goal diving-2 1)
+	(up-compare-goal front-size-2 g:<= dive-size-2)
+=>
+	(disable-timer dive-timer-2)
+	(enable-timer dive-timer-2 dive-rest)
+	(up-chat-data-to-self "second: dive cost too much, %d left" g: front-size-2))
+(defrule
+	(goal tick 1)
+	(goal diving-2 1)
+(or	(up-timer-status dive-timer-2 == timer-running)
+(or	(up-compare-goal party-size-2 < dive-party)
+(or	(up-compare-goal foes-2 > dive-foes)
+(or	(up-compare-goal tc-garrison > dive-garrison)
+	(up-timer-status retreat-timer-2 == timer-running)))))
+=>
+	(set-goal diving-2 0)
+	(up-chat-data-to-self "second: out, %d inside" g: tc-garrison))
+(defrule
+	(goal tick 1)
+	(goal diving-2 0)
+	(goal enemy-tc-seen 1)
+	(up-compare-goal party-size-2 >= dive-party)
+	(up-compare-goal foes-2 <= dive-foes)
+	(up-compare-goal tc-garrison <= dive-garrison)
+	(up-timer-status dive-timer-2 != timer-running)
+	(up-timer-status retreat-timer-2 != timer-running)
+=>
+	(set-goal diving-2 1)
+	(up-modify-goal dive-size-2 g:= front-size-2)
+	(up-modify-goal dive-size-2 c:- dive-losses)
+	(up-chat-data-to-self "second: dive with %d" g: party-size-2))
+(defrule
+	(goal tick 1)
+=>
+	(set-goal target-min-2 0))
+(defrule
+	(goal tick 1)
+	(goal enemy-tc-seen 1)
+	(goal diving-2 0)
+=>
+	(set-goal target-min-2 0)
+	(up-modify-goal target-min-2 g:= min-from-tc))
+(defrule
+	(goal tick 1)
+	(goal raiding 0)
+	(up-compare-goal foes-2 >= 1)
+	(up-timer-status retreat-timer-2 != timer-running)
+=>
+	(up-set-target-point enemy-x)
+	(up-remove-objects search-remote object-data-distance g:< target-min-2)
+	(up-get-search-state local-total)
+	(up-modify-goal targets-2 g:= remote-total)
+	(up-modify-goal engaged-2 g:= targets-2))
+(defrule
+	(goal tick 1)
+	(goal raiding 1)
+	(up-compare-goal foe-archers-2 >= 1)
+	(up-compare-goal spearmen-2 <= 0)
+	(up-timer-status retreat-timer-2 != timer-running)
+=>
+	(up-modify-goal sum-2 g:= foe-power-2)
+	(up-modify-goal sum-2 c:* 3)
+	(up-modify-goal sum-2 c:/ 2))
+(defrule
+	(goal tick 1)
+	(goal raiding 1)
+	(up-compare-goal foe-archers-2 >= 1)
+	(up-compare-goal spearmen-2 <= 0)
+	(up-compare-goal my-power-2 g:>= sum-2)
+	(up-timer-status retreat-timer-2 != timer-running)
+=>
+	(up-reset-search 0 0 1 1)
+	(up-reset-filters)
+	(up-set-target-point group-x-2)
+	(up-filter-distance c: -1 g: threat-radius)
+	(up-find-remote c: archery-class c: 40)
+	(up-set-target-point enemy-x)
+	(up-remove-objects search-remote object-data-distance g:< target-min-2)
+	(up-get-search-state local-total)
+	(up-modify-goal targets-2 g:= remote-total)
+	(up-modify-goal engaged-2 g:= targets-2))
+(defrule
+	(goal tick 1)
+	(up-compare-goal front-size-2 >= 1)
+	(up-compare-goal engaged-2 <= 0)
+	(up-timer-status retreat-timer-2 != timer-running)
+=>
+	(up-reset-search 0 0 1 1)
+	(up-reset-filters)
+	(up-set-target-point group-x-2)
+	(up-filter-distance c: -1 c: look-radius)
+	(up-find-remote c: villager-class c: 40)
+	(up-set-target-point enemy-x)
+	(up-remove-objects search-remote object-data-distance g:< target-min-2)
+	(up-get-search-state local-total)
+	(up-modify-goal targets-2 g:= remote-total)
+	(up-modify-goal engaged-2 g:= targets-2))
+(defrule
+	(goal tick 1)
+	(goal raiding 1)
+	(up-compare-goal engaged-2 <= 0)
+	(up-compare-goal foes-2 >= 1)
+	(up-timer-status retreat-timer-2 != timer-running)
+=>
+	(up-reset-search 0 0 1 1)
+	(up-reset-filters)
+	(up-set-target-point group-x-2)
+	(up-filter-distance c: -1 g: threat-radius)
+	(up-filter-include cmdid-military -1 -1 -1)
+	(up-find-remote c: all-units-class c: 40)
+	(up-set-target-point enemy-x)
+	(up-remove-objects search-remote object-data-distance g:< target-min-2)
+	(up-get-search-state local-total)
+	(up-modify-goal targets-2 g:= remote-total)
+	(up-modify-goal engaged-2 g:= targets-2))
+(defrule
+	(goal tick 1)
+	(up-compare-goal engaged-2 >= 1)
+=>
+	(up-modify-goal max-targets-2 g:= party-size-2)
+	(up-modify-goal max-targets-2 g:/ shots)
+	(up-modify-goal max-targets-2 c:max 1)
+	(up-set-target-point group-x-2)
+	(up-clean-search search-remote object-data-distance search-order-asc)
+	(up-remove-objects search-remote object-data-index g:>= max-targets-2))
+(defrule
+	(goal tick 1)
+	(up-compare-goal engaged-2 >= 1)
+	(goal refresh-2 0)
+=>
+	(up-remove-objects search-local object-data-action == actionid-attack))
+(defrule
+	(goal tick 1)
+	(goal kiting 1)
+	(up-compare-goal engaged-2 >= 1)
+	(up-compare-goal melee-front-2 >= 1)
+=>
+	(up-remove-objects search-local object-data-next-attack > 300))
+(defrule
+	(goal tick 1)
+	(up-compare-goal engaged-2 >= 1)
+=>
+	(up-get-search-state local-total))
+(defrule
+	(goal tick 1)
+	(up-compare-goal engaged-2 >= 1)
+	(up-compare-goal local-total >= 1)
+=>
+	(up-target-objects 0 action-default -1 stance-defensive))
+
+; patrol.per
+(defrule
+	(goal tick 1)
+	(up-compare-goal front-size-2 >= 1)
+	(up-compare-goal engaged-2 <= 0)
+	(up-timer-status walk-timer-2 != timer-running)
+	(up-timer-status retreat-timer-2 != timer-running)
+=>
+	(disable-timer walk-timer-2)
+	(enable-timer walk-timer-2 4)
+	(up-get-point-distance group-x-2 old-x-2 moved-2)
+	(up-modify-goal old-x-2 g:= group-x-2)
+	(up-modify-goal old-y-2 g:= group-y-2)
+	(up-modify-goal ring-x-2 g:= enemy-x)
+	(up-modify-goal ring-y-2 g:= enemy-y)
+	(up-lerp-tiles ring-x-2 group-x-2 c: ring-radius)
+	(set-goal targets-2 -1))
+(defrule
+	(goal targets-2 -1)
+	(up-compare-goal distance-to-enemy-2 <= 20)
+	(up-compare-goal moved-2 <= 1)
+=>
+	(up-modify-goal step-2 c:* -1))
+(defrule
+	(goal targets-2 -1)
+	(up-compare-goal distance-to-enemy-2 <= 20)
+=>
+	(up-cross-tiles ring-x-2 enemy-x g: step-2)
+	(up-modify-goal safe-x-2 g:= enemy-x)
+	(up-modify-goal safe-y-2 g:= enemy-y)
+	(up-lerp-tiles safe-x-2 ring-x-2 c: ring-radius)
+	(up-modify-goal ring-x-2 g:= safe-x-2)
+	(up-modify-goal ring-y-2 g:= safe-y-2))
+(defrule
+	(goal targets-2 -1)
+=>
+	(set-goal camps-2 0))
+(defrule
+	(goal targets-2 -1)
+	(goal enemy-tc-seen 1)
+	(goal camps-on 1)
+	(up-compare-goal distance-to-enemy-2 <= 30)
+=>
+	(up-full-reset-search)
+	(up-find-remote c: lumber-camp c: 10)
+	(up-find-remote c: mining-camp c: 10)
+	(up-find-remote c: mill c: 10)
+	(up-set-target-point enemy-x)
+	(up-remove-objects search-remote object-data-distance g:< min-from-tc)
+	(up-remove-objects search-remote object-data-distance > 35)
+	(up-clean-search search-remote object-data-id search-order-asc)
+	(up-get-search-state local-total)
+	(up-modify-goal camps-2 g:= remote-total))
+(defrule
+	(goal targets-2 -1)
+=>
+	(up-modify-goal places-2 g:= camps-2)
+	(up-modify-goal places-2 c:+ 2))
+(defrule
+	(goal targets-2 -1)
+	(up-compare-goal camp-distance-2 <= 5)
+=>
+	(disable-timer camp-timer-2))
+(defrule
+	(goal targets-2 -1)
+	(goal enemy-tc-seen 1)
+	(goal camps-on 1)
+	(up-compare-goal distance-to-enemy-2 <= 30)
+	(up-timer-status camp-timer-2 != timer-running)
+=>
+	(up-modify-goal camp-2 c:+ 1)
+	(disable-timer camp-timer-2)
+	(enable-timer camp-timer-2 camp-seconds))
+(defrule
+	(goal targets-2 -1)
+=>
+	(set-goal camp-distance-2 99)
+	(set-goal place-known-2 0)
+	(up-modify-goal camp-2 g:mod places-2))
+(defrule
+	(goal targets-2 -1)
+	(up-compare-goal camp-2 g:< camps-2)
+	(up-set-target-object search-remote g: camp-2)
+=>
+	(set-goal place-known-2 1)
+	(up-get-point position-object camp-x-2))
+(defrule
+	(goal targets-2 -1)
+	(goal enemy-tc-seen 1)
+	(goal camps-on 1)
+	(up-compare-goal distance-to-enemy-2 <= 30)
+	(up-compare-goal camp-2 g:== camps-2)
+=>
+	(up-full-reset-search)
+	(set-strategic-number sn-focus-player-number 0)
+	(up-filter-status c: 3 c: 0)
+	(up-find-resource c: gold c: 240)
+	(up-set-target-point enemy-x)
+	(up-remove-objects search-remote object-data-distance g:< min-from-tc)
+	(up-remove-objects search-remote object-data-distance > 30)
+	(up-clean-search search-remote object-data-distance search-order-asc)
+	(up-get-search-state local-total)
+	(up-modify-goal gold-seen-2 g:= remote-total)
+	(up-modify-sn sn-focus-player-number g:= enemy-number)
+	(up-chat-data-to-self "patrol: to the gold, %d seen" g: gold-seen-2))
+(defrule
+	(goal targets-2 -1)
+	(goal enemy-tc-seen 1)
+	(goal camps-on 1)
+	(up-compare-goal distance-to-enemy-2 <= 30)
+	(up-compare-goal camp-2 g:== camps-2)
+	(up-set-target-object search-remote c: 0)
+=>
+	(set-goal place-known-2 1)
+	(up-get-point position-object camp-x-2))
+(defrule
+	(goal targets-2 -1)
+	(goal place-known-2 1)
+=>
+	(up-modify-goal ring-x-2 g:= camp-x-2)
+	(up-modify-goal ring-y-2 g:= camp-y-2)
+	(up-modify-goal half-way-x-2 g:= group-x-2)
+	(up-modify-goal half-way-x-2 g:+ camp-x-2)
+	(up-modify-goal half-way-x-2 c:/ 2)
+	(up-modify-goal half-way-y-2 g:= group-y-2)
+	(up-modify-goal half-way-y-2 g:+ camp-y-2)
+	(up-modify-goal half-way-y-2 c:/ 2)
+	(up-get-point-distance half-way-x-2 enemy-x half-way-distance-2)
+	(up-get-point-distance group-x-2 camp-x-2 camp-distance-2))
+(defrule
+	(goal targets-2 -1)
+	(goal place-known-2 1)
+	(up-compare-goal half-way-distance-2 < 12)
+	(up-compare-goal camp-distance-2 > 10)
+=>
+	(up-modify-goal ring-x-2 g:= enemy-x)
+	(up-modify-goal ring-y-2 g:= enemy-y)
+	(up-lerp-tiles ring-x-2 half-way-x-2 c: ring-radius))
+(defrule
+	(goal targets-2 -1)
+=>
+	(set-goal targets-2 0)
+	(up-bound-point ring-x-2 ring-x-2)
+	(up-full-reset-search)
+	(up-find-local g: front-a c: 120)
+	(up-find-local g: front-b c: 120)
+	(up-remove-objects search-local object-data-group-flag != front-group-2)
+	(up-target-point ring-x-2 action-move -1 stance-defensive))
+
+; kite.per
+(defrule
+	(true)
+=>
+	(set-goal melee-2 0))
+(defrule
+	(goal kiting 1)
+	(up-compare-goal front-size-2 >= 1)
+	(up-timer-status retreat-timer-2 != timer-running)
+=>
+	(up-full-reset-search)
+	(up-set-target-point group-x-2)
+	(up-filter-distance c: -1 c: 10)
+	(up-find-remote c: infantry-class c: 40)
+	(up-find-remote c: cavalry-class c: 40)
+	(up-find-remote c: scout-class c: 40)
+	(up-set-target-point group-x-2)
+	(up-clean-search search-remote object-data-distance search-order-asc)
+	(up-remove-objects search-remote object-data-index >= 3)
+	(up-get-search-state local-total)
+	(up-modify-goal melee-2 g:= remote-total))
+(defrule
+	(up-compare-goal melee-2 >= 1)
+	(up-set-target-object search-remote c: 0)
+=>
+	(up-get-point position-object melee-x-2)
+	(up-modify-goal kite-x-2 g:= group-x-2)
+	(up-modify-goal kite-y-2 g:= group-y-2)
+	(up-lerp-tiles kite-x-2 melee-x-2 c: -4)
+	(up-bound-point kite-x-2 kite-x-2)
+	(up-reset-filters)
+	(up-set-target-point melee-x-2)
+	(up-filter-distance c: -1 c: 5)
+	(up-find-local c: archery-class c: 40)
+	(up-find-local c: cavalry-archer-class c: 40)
+	(up-remove-objects search-local object-data-next-attack > 300)
+	(up-remove-objects search-local object-data-action == actionid-attack)
+	(up-get-search-state local-total))
+(defrule
+	(up-compare-goal melee-2 >= 1)
+	(up-compare-goal local-total >= 1)
+=>
+	(up-target-objects 0 action-default -1 stance-defensive))
+(defrule
+	(up-compare-goal melee-2 >= 1)
+=>
+	(up-reset-search 1 1 0 0)
+	(up-reset-filters)
+	(up-set-target-point melee-x-2)
+	(up-filter-distance c: -1 c: 5)
+	(up-find-local c: archery-class c: 40)
+	(up-find-local c: cavalry-archer-class c: 40)
+	(up-remove-objects search-local object-data-next-attack <= 500)
+	(up-remove-objects search-local object-data-next-attack > kite-from)
+	(up-get-search-state local-total))
+(defrule
+	(up-compare-goal melee-2 >= 1)
+	(up-compare-goal local-total >= 1)
+=>
+	(up-target-point kite-x-2 action-move -1 stance-defensive)
+	(up-modify-goal kited c:+ 1))
+(defrule
+	(true)
+=>
+	(up-modify-goal melee-front-2 g:= melee-2)
+	(set-goal melee-2 0))
+
+; safety.per
+(defrule
+	(goal tick 1)
+	(up-compare-goal front-size-2 >= 1)
+	(up-timer-status retreat-timer-2 == timer-running)
+=>
+	(up-full-reset-search)
+	(up-find-local g: front-a c: 120)
+	(up-find-local g: front-b c: 120)
+	(up-remove-objects search-local object-data-group-flag != front-group-2)
+	(up-target-point old-trail-x-2 action-move -1 stance-defensive))
+(defrule
+	(goal tick 1)
+	(goal refresh-2 1)
+	(up-compare-goal front-size-2 g:> party-size-2)
+	(up-compare-goal engaged-2 >= 1)
+=>
+	(up-full-reset-search)
+	(up-find-local g: front-a c: 120)
+	(up-find-local g: front-b c: 120)
+	(up-remove-objects search-local object-data-group-flag != front-group-2)
+	(up-set-target-point group-x-2)
+	(up-remove-objects search-local object-data-distance <= party-radius)
+	(up-target-point group-x-2 action-move -1 stance-defensive))
+(defrule
+	(goal tick 1)
+	(goal enemy-tc-seen 1)
+	(goal diving-2 0)
+	(up-compare-goal front-size-2 >= 1)
+=>
+	(up-full-reset-search)
+	(up-set-target-point enemy-x)
+	(up-filter-distance c: -1 c: town-center-reach)
+	(up-find-local g: front-a c: 120)
+	(up-find-local g: front-b c: 120)
+	(up-get-search-state local-total))
+(defrule
+	(goal tick 1)
+	(goal enemy-tc-seen 1)
+	(goal diving-2 0)
+	(up-compare-goal front-size-2 >= 1)
+	(up-compare-goal local-total >= 1)
+=>
+	(up-target-point trail-x-2 action-move -1 stance-defensive))
+(defrule
+	(goal tick 1)
+	(goal enemy-tc-seen 1)
+	(goal diving-2 0)
+	(up-compare-goal front-size-2 >= 1)
+	(up-compare-goal local-total >= 3)
+=>
+	(up-modify-goal stuck-2 c:+ 2))
+(defrule
+	(goal tick 1)
+	(up-compare-goal stuck-2 >= 1)
+=>
+	(up-modify-goal stuck-2 c:- 1))
+(defrule
+	(up-compare-goal stuck-2 >= stuck-limit)
+=>
+	(set-goal stuck-2 0)
+	(up-modify-goal camp-2 c:+ 1)
+	(up-modify-goal step-2 c:* -1)
+	(disable-timer retreat-timer-2)
+	(enable-timer retreat-timer-2 8)
+	(up-chat-data-to-self "second: stuck-2 %d tiles from the town centre" g: distance-to-enemy-2))

@@ -5,6 +5,7 @@
 Checks brackets, command and constant names, goals used twice, and rules that are too long.
 """
 import re
+import subprocess
 import sys
 from pathlib import Path
 
@@ -109,7 +110,7 @@ def check(main: Path) -> list[str]:
 
 
 def main() -> None:
-    failed = False
+    failed = subprocess.run([sys.executable, str(ROOT / "tools" / "second_party.py"), "--check"]).returncode != 0
     for path in sorted((ROOT / "ai").glob("*.per")):
         problems = check(path)
         failed |= bool(problems)

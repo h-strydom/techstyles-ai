@@ -41,3 +41,7 @@
 (defconst house-seconds 20)         ; no room for this long means the order for a house got stuck
 (defconst kite 1)                   ; 1: archers step back while they reload, 0: they stand
 (defconst kite-from 1600)           ; milliseconds of reloading left before they may move; a reload takes 2000
+(defconst split-up 0)               ; 1: split into two parties when nobody is there to stop us, 0: stay together
+(defconst split-size 12)            ; at least this many before it splits in two
+(defconst quiet-seconds 15)         ; and this long without enemies who matter
+(defconst meet-seconds 10)          ; how long two parties walk to each other before they fight again

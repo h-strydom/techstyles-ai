@@ -1,0 +1,88 @@
+; Split up for kills, group up for a fight (experiment 18). second.per plays the second party.
+(defrule
+	(goal tick 1)
+=>
+	(up-modify-goal quiet c:+ 1)
+	(set-goal meet 0)
+	(up-modify-goal sum g:= foe-power)
+	(up-modify-goal sum c:* 2))
+(defrule
+	(goal tick 1)
+(or	(up-compare-goal sum g:> my-power)
+(or	(up-compare-goal foe-power-2 >= 100)
+	(up-compare-goal raiders >= 1)))
+=>
+	(up-modify-goal quiet c:min 0))
+
+; --- Split: nobody around who could stop half of us -------------------------------------------------------------------
+(defrule
+	(goal tick 1)
+	(goal splitting 1)
+	(goal enemy-tc-seen 1)
+	(up-compare-goal quiet >= quiet-seconds)
+	(up-compare-goal front-size-2 <= 0)
+	(up-compare-goal party-size >= split-size)
+	(up-compare-goal distance-to-enemy <= 30)
+	(up-timer-status retreat-timer != timer-running)
+=>
+	(up-full-reset-search)
+	(up-find-local g: front-a c: 120)
+	(up-find-local g: front-b c: 120)
+	(up-remove-objects search-local object-data-group-flag != front-group)
+	(up-set-target-point enemy-x)
+	(up-clean-search search-local object-data-distance search-order-asc)
+	(up-remove-objects search-local object-data-index g:>= half)
+	(up-create-group 0 0 c: front-group-2)
+	(up-modify-group-flag 1 c: front-group-2)
+	(up-modify-goal trail-x-2 g:= trail-x)
+	(up-modify-goal trail-y-2 g:= trail-y)
+	(up-modify-goal old-trail-x-2 g:= old-trail-x)
+	(up-modify-goal old-trail-y-2 g:= old-trail-y)
+	(up-modify-goal camp-2 g:= camp)
+	(up-modify-goal camp-2 c:+ 1)
+	(up-modify-goal step-2 g:= step)
+	(up-modify-goal step-2 c:* -1)
+	(up-chat-data-to-self "parties: split, %d of us" g: front-size))
+; Not both to the same place.
+(defrule
+	(goal tick 1)
+	(up-compare-goal front-size-2 >= 1)
+	(up-compare-goal places >= 2)
+	(up-compare-goal camp g:== camp-2)
+=>
+	(up-modify-goal camp-2 c:+ 1))
+
+; --- Group up: one of us meets more than it can beat, or is too small to be out alone. The other one is the place to meet. ---
+(defrule
+	(goal tick 1)
+	(up-compare-goal front-size-2 >= 1)
+(or	(up-compare-goal foe-power-2 g:> my-power-2)
+	(up-compare-goal front-size-2 < 4))
+=>
+	(set-goal meet 1)
+	(up-modify-goal old-trail-x g:= group-x)
+	(up-modify-goal old-trail-y g:= group-y))
+(defrule
+	(goal tick 1)
+	(up-compare-goal front-size-2 >= 1)
+(or	(up-compare-goal foe-power g:> my-power)
+	(up-compare-goal front-size < 4))
+=>
+	(set-goal meet 1)
+	(up-modify-goal old-trail-x g:= group-x-2)
+	(up-modify-goal old-trail-y g:= group-y-2))
+(defrule
+	(goal tick 1)
+	(goal meet 1)
+=>
+	(up-full-reset-search)
+	(up-find-local g: front-a c: 120)
+	(up-find-local g: front-b c: 120)
+	(up-remove-objects search-local object-data-group-flag != front-group-2)
+	(up-create-group 0 0 c: front-group)
+	(up-modify-group-flag 1 c: front-group)
+	(disable-timer retreat-timer)
+	(enable-timer retreat-timer meet-seconds)
+	(set-goal quiet -30)
+	(set-goal front-size-2 0)
+	(up-chat-data-to-self "parties: group up, %d in the second" g: front-size-2))

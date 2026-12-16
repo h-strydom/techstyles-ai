@@ -70,3 +70,20 @@
 	(set-strategic-number sn-minimum-boar-lure-group-size 1)
 	(set-strategic-number sn-enable-training-queue training-queue)
 	(disable-self))
+; The second party starts empty.
+(defrule
+	(true)
+=>
+	(set-goal splitting split-up)
+	(set-goal quiet 0)
+	(set-goal front-size-2 0)
+	(set-goal party-size-2 0)
+	(set-goal foe-power-2 0)
+	(set-goal my-power-2 0)
+	(set-goal diving-2 0)
+	(set-goal camp-2 0)
+	(set-goal step-2 ring-step)
+	(set-goal stuck-2 0)
+	(set-goal camp-distance-2 99)
+	(set-goal melee-front-2 0)
+	(disable-self))

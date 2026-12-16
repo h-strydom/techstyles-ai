@@ -8,6 +8,7 @@
 	(up-find-local g: front-a c: 40)
 	(up-find-local g: front-b c: 40)
 	(up-remove-objects search-local object-data-group-flag == front-group)
+	(up-remove-objects search-local object-data-group-flag == front-group-2)
 	(up-get-search-state local-total)
 	(up-modify-goal waiting-archers g:= local-total))
 ; How many are enough? A full group the first time. Fewer when they've just beaten off a raid: now the enemy has nothing
@@ -45,6 +46,7 @@
 	(up-modify-group-flag 1 c: front-group)
 	(up-chat-data-to-self "front: %d archers leave home" g: waiting-archers))
 
+; >>> both parties
 ; --- Where is the group? Its middle is the archer with as many friends ahead as behind. -------------------------------
 (defrule
 	(goal tick 1)
@@ -106,3 +108,4 @@
 	(set-goal refresh 1)
 	(disable-timer refresh-timer)
 	(enable-timer refresh-timer 4))
+; <<< both parties

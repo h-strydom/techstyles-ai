@@ -1,6 +1,7 @@
 ; Getting out of trouble. Loaded last, so these orders win.
 
 ; --- Pulling back, and stragglers -------------------------------------------------------------------------------------
+; >>> both parties
 (defrule
 	(goal tick 1)
 	(up-compare-goal front-size >= 1)
@@ -71,6 +72,7 @@
 	(disable-timer retreat-timer)
 	(enable-timer retreat-timer 8)
 	(up-chat-data-to-self "front: stuck %d tiles from the town centre" g: distance-to-enemy))
+; <<< both parties
 
 (defrule
 	(timer-triggered report-timer)

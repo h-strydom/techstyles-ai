@@ -1,6 +1,7 @@
 ; Fighting: when to fight, whom to hit, and when to pull back. The same for every AI; the settings differ.
 
 ; --- Enemy soldiers around the group ----------------------------------------------------------------------------------
+; >>> both parties
 (defrule
 	(goal tick 1)
 	(up-compare-goal front-size >= 1)
@@ -225,3 +226,4 @@
 	(up-compare-goal local-total >= 1)
 =>
 	(up-target-objects 0 action-default -1 stance-defensive))
+; <<< both parties

@@ -1,6 +1,7 @@
 ; What the front group does with nobody to fight: look for villagers.
 
 ; --- Nobody to shoot: walk. Straight there when far away, in a ring around the town centre when close. ----------------
+; >>> both parties
 (defrule
 	(goal tick 1)
 	(up-compare-goal front-size >= 1)
@@ -153,3 +154,4 @@
 	(up-find-local g: front-b c: 120)
 	(up-remove-objects search-local object-data-group-flag != front-group)
 	(up-target-point ring-x action-move -1 stance-defensive))
+; <<< both parties

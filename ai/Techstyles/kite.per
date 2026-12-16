@@ -1,5 +1,6 @@
 ; Kiting: archers step back while they reload and stand only to shoot, against everyone who has to get close to hit.
 ; It looks at the first three of them. The arrow leaves a moment after the attack starts, so nobody moves right away.
+; >>> both parties
 (defrule
 	(true)
 =>
@@ -67,6 +68,7 @@
 =>
 	(up-modify-goal melee-front g:= melee)
 	(set-goal melee 0))
+; <<< both parties
 
 ; --- At home: back towards the town centre ---------------------------------------------------------------------------
 (defrule
