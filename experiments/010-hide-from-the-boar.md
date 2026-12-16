@@ -17,4 +17,8 @@ we learn what the trick does by itself.
 - no more boars left alive or killed far from home than before
 - the Feudal click isn't later, beyond luck
 
+**On hold after the baseline, before any match:** only 4 villagers were lost in 20 openings. Showing that the trick halves
+that would take well over 100 openings. A drill will do it better: a few villagers, a boar already on its way in, and
+nothing else, so that one match takes a minute. The test moves there, with a new pass mark.
+
 ## Result

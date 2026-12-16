@@ -15,10 +15,13 @@ The game still picks which villager goes; sending the new one from the town cent
 
 **Pass mark, set before the matches.** A version passes when:
 
-- fewer villagers are lost, beyond luck
-- the Feudal click isn't later, beyond luck
+- the town centre stands still for less time, beyond luck, or the Feudal click is earlier, beyond luck
+- no more villagers are lost and no more boars left alive than before, beyond luck
 
 If both pass, the one with the earlier click stays. If they're closer than experiment 6's two batches are to each other,
-10 stays, because that's what players do.
+10 stays, because that's what the build order does.
+
+**Changed after the baseline, before these matches:** the first pass mark used to be "fewer villagers lost, beyond luck".
+The baseline lost only 4 villagers in 20 openings, so 20 more can't show a drop, even to zero.
 
 ## Result

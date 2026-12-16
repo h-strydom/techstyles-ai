@@ -86,6 +86,6 @@ Artemis defends; when one gets better, the other has to catch up.
 | [7](007-the-way-back.md) | Does going back the way they came save wedged groups? | planned |
 | [8](008-training-queue.md) | Does a villager waiting in the queue keep the town centre busy? | planned |
 | [9](009-first-boar.md) | When should the first boar be lured? | planned |
-| [10](010-hide-from-the-boar.md) | Does going inside save the villager a boar is after? | planned |
+| [10](010-hide-from-the-boar.md) | Does going inside save the villager a boar is after? | on hold: needs a drill |
 | [11](011-helpers-wait.md) | Should helpers stay at work until the boar has arrived? | planned |
 | [12](012-nineteen-villagers.md) | How close do we get to a 19-villager build order? | planned |
