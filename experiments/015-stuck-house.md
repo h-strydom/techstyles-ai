@@ -17,5 +17,6 @@ so we can count how often.
 | Batch | Version | Seen |
 |---|---|---|
 | `20261217-001913`, 2 matches | `51e2244` | Stuck once, on map 2005, cleared after 40 seconds, and Artemis played on normally. 20 seconds without room, so now it's cleared after 20. |
+| `20261217-003344` | `4362bd8` | An older version, untouched by anyone, also stopped at 14 villagers on map 2005. So the bug was there all along. |
 
 ## Result

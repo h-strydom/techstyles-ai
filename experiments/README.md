@@ -97,3 +97,4 @@ Artemis defends; when one gets better, the other has to catch up.
 | [15](015-stuck-house.md) | Why did an AI stop at 14 villagers, and does clearing the order fix it? | being checked |
 | [16](016-which-opening.md) | Did the opening get slower since it passed its check? | being played |
 | [17](017-kiting.md) | Do archers do better when they step back to reload? | planned |
+| [18](018-split-and-group.md) | When should an army split up for kills, and when group up for a fight? | planned |

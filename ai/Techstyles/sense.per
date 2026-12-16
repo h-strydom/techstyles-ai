@@ -29,6 +29,37 @@
 	(up-get-point position-object enemy-x)
 	(up-get-object-data object-data-garrison-count tc-garrison)
 	(set-goal enemy-tc-seen 1))
+; It was there and isn't any more: 2 means it's gone, and nothing keeps us away from what is left. The closest building we know
+; of takes its place.
+(defrule
+	(goal tick 1)
+	(goal enemy-tc-seen 1)
+=>
+	(up-get-search-state local-total))
+(defrule
+	(goal tick 1)
+	(goal enemy-tc-seen 1)
+	(up-compare-goal remote-total <= 0)
+=>
+	(set-goal enemy-tc-seen 2)
+	(set-goal tc-garrison 0)
+	(up-chat-data-to-self "front: their town centre is gone at %d" g: now))
+(defrule
+	(goal tick 1)
+	(goal enemy-tc-seen 2)
+=>
+	(up-full-reset-search)
+	(up-find-remote c: building-class c: 40)
+	(up-set-target-point enemy-x)
+	(up-clean-search search-remote object-data-distance search-order-asc)
+	(up-get-search-state local-total))
+(defrule
+	(goal tick 1)
+	(goal enemy-tc-seen 2)
+	(up-compare-goal remote-total >= 1)
+	(up-set-target-object search-remote c: 0)
+=>
+	(up-get-point position-object enemy-x))
 ; Until it's seen, guess the far side of the map.
 (defrule
 	(goal tick 1)

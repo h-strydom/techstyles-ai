@@ -54,6 +54,7 @@
 	(set-goal want-blacksmith 0)
 	(set-goal want-market 0)
 	(set-goal want-workshops 0)
+	(set-goal want-rams 0)
 	(set-goal want-town-centers 1)
 	(set-goal want-castles 0)
 	(set-goal want-militia 0)
@@ -527,6 +528,15 @@
 	(up-compare-goal villagers g:>= castle-at)
 =>
 	(set-goal saving 1))
+
+; --- Finishing: an army at their door in the Castle Age gets rams -----------------------------------------------------
+(defrule
+	(goal tick 1)
+	(up-compare-goal phase >= 5)
+	(up-compare-goal front-size >= 8)
+=>
+	(set-goal want-workshops 1)
+	(set-goal want-rams 4))
 
 ; --- Defending comes before any opening -------------------------------------------------------------------------------
 ; Against archers, spearmen only die. Skirmishers beat them, and cost no gold. Whoever makes archers already has the answer.

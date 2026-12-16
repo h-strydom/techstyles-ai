@@ -128,6 +128,11 @@
 =>
 	(train spearman-line))
 (defrule
+	(unit-type-count-total battering-ram-line g:< want-rams)
+	(can-train battering-ram-line)
+=>
+	(train battering-ram-line))
+(defrule
 	(unit-type-count-total militiaman-line g:< want-militia)
 	(or	(goal saving 0)
 	(and	(food-amount >= 860)

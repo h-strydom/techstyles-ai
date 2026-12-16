@@ -1,0 +1,81 @@
+; Finishing a game that's won: rams for the town centre, and after that every building there is.
+
+; --- Rams go along behind the group, and only to the town centre when the group is there ------------------------------
+(defrule
+	(goal tick 1)
+	(unit-type-count battering-ram-line >= 1)
+	(up-compare-goal front-size >= 4)
+=>
+	(up-full-reset-search)
+	(up-find-local c: battering-ram-line c: 40)
+	(up-remove-objects search-local object-data-action == actionid-attack)
+	(up-get-search-state local-total)
+	(set-goal ram-targets 0))
+(defrule
+	(goal tick 1)
+	(unit-type-count battering-ram-line >= 1)
+	(up-compare-goal front-size >= 4)
+	(up-compare-goal distance-to-enemy > 25)
+	(up-compare-goal local-total >= 1)
+=>
+	(up-target-point group-x action-move -1 stance-defensive))
+(defrule
+	(goal tick 1)
+	(unit-type-count battering-ram-line >= 2)
+	(up-compare-goal front-size >= 4)
+	(up-compare-goal distance-to-enemy <= 25)
+=>
+	(up-find-remote c: town-center c: 4)
+	(up-get-search-state local-total)
+	(up-modify-goal ram-targets g:= remote-total))
+(defrule
+	(goal tick 1)
+	(unit-type-count battering-ram-line >= 1)
+	(up-compare-goal front-size >= 4)
+	(up-compare-goal distance-to-enemy <= 25)
+	(up-compare-goal ram-targets <= 0)
+=>
+	(up-find-remote c: building-class c: 40)
+	(up-get-search-state local-total)
+	(up-modify-goal ram-targets g:= remote-total))
+(defrule
+	(goal tick 1)
+	(unit-type-count battering-ram-line >= 1)
+	(up-compare-goal front-size >= 4)
+	(up-compare-goal distance-to-enemy <= 25)
+	(up-compare-goal ram-targets >= 1)
+	(up-compare-goal local-total >= 1)
+=>
+	(up-set-target-point group-x)
+	(up-clean-search search-remote object-data-distance search-order-asc)
+	(up-remove-objects search-remote object-data-index >= 1)
+	(up-target-objects 0 action-default -1 stance-defensive))
+
+; --- No town centre left: the group takes down what still stands, when there's nobody to fight ------------------------
+(defrule
+	(goal tick 1)
+	(goal enemy-tc-seen 2)
+	(up-compare-goal front-size >= 1)
+	(up-compare-goal engaged <= 0)
+	(up-timer-status retreat-timer != timer-running)
+=>
+	(up-full-reset-search)
+	(up-find-local g: front-a c: 120)
+	(up-find-local g: front-b c: 120)
+	(up-remove-objects search-local object-data-group-flag != front-group)
+	(up-remove-objects search-local object-data-action == actionid-attack)
+	(up-find-remote c: building-class c: 40)
+	(up-set-target-point group-x)
+	(up-clean-search search-remote object-data-distance search-order-asc)
+	(up-remove-objects search-remote object-data-index >= 1)
+	(up-get-search-state local-total))
+(defrule
+	(goal tick 1)
+	(goal enemy-tc-seen 2)
+	(up-compare-goal front-size >= 1)
+	(up-compare-goal engaged <= 0)
+	(up-timer-status retreat-timer != timer-running)
+	(up-compare-goal local-total >= 1)
+	(up-compare-goal remote-total >= 1)
+=>
+	(up-target-objects 0 action-default -1 stance-defensive))
