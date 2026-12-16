@@ -63,8 +63,14 @@ def walk(node: list):
 
 def check(main: Path) -> list[str]:
     problems, names = [], known()
-    folder = main.parent / main.stem
-    files = {p: parse(p, problems) for p in [main, *sorted(folder.glob("*.per"))]}
+    files = {main: parse(main, problems)}
+    for form in files[main]:
+        if isinstance(form, list) and form[1:2] == ["load"]:
+            path = main.parent / (form[2].strip('"').replace("\\", "/") + ".per")
+            if path.exists():
+                files[path] = parse(path, problems)
+            else:
+                problems.append(f"{main.name}:{form[0]}: there's no {form[2]}")
     defined = {}
     for path, forms in files.items():
         for form in forms:

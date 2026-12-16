@@ -1,0 +1,51 @@
+; --- Soldiers: a few spearmen for the villagers, archers all the time --------------------------------------------------
+(defrule
+	(current-age >= feudal-age)
+	(unit-type-count-total spearman-line < 3)
+	(up-compare-goal raiders >= 1)
+	(can-train spearman-line)
+=>
+	(train spearman-line))
+(defrule
+	(current-age >= feudal-age)
+	(can-train archer-line)
+=>
+	(train archer-line))
+
+; --- Technologies: only with food to spare, villagers come first ------------------------------------------------------
+(defrule
+	(current-age >= feudal-age)
+	(food-amount >= 150)
+	(can-research ri-double-bit-axe)
+=>
+	(research ri-double-bit-axe))
+(defrule
+	(current-age >= feudal-age)
+	(unit-type-count archer-line >= 4)
+	(food-amount >= 200)
+	(can-research ri-fletching)
+=>
+	(research ri-fletching))
+(defrule
+	(building-type-count farm >= 3)
+	(food-amount >= 150)
+	(can-research ri-horse-collar)
+=>
+	(research ri-horse-collar))
+(defrule
+	(current-age >= feudal-age)
+	(unit-type-count villager >= 30)
+	(food-amount >= 250)
+	(can-research ri-wheel-barrow)
+=>
+	(research ri-wheel-barrow))
+(defrule
+	(current-age >= castle-age)
+	(can-research ri-crossbow)
+=>
+	(research ri-crossbow))
+(defrule
+	(current-age >= castle-age)
+	(can-research ri-bodkin-arrow)
+=>
+	(research ri-bodkin-arrow))

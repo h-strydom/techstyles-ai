@@ -1,0 +1,166 @@
+; Fighting: when to fight, whom to hit, and when to pull back. The same for every AI; the settings differ.
+
+; --- Enemy soldiers around the group ----------------------------------------------------------------------------------
+(defrule
+	(goal tick 1)
+	(up-compare-goal front-size >= 1)
+=>
+	(up-reset-search 0 0 1 1)
+	(up-reset-filters)
+	(up-set-target-point group-x)
+	(up-filter-distance c: -1 c: threat-radius)
+	(up-find-remote c: skirmisher c: 40)
+	(up-get-search-state local-total)
+	(up-modify-goal skirmishers g:= remote-total)
+	(up-reset-search 0 0 1 1)
+	(up-find-remote c: spearman-line c: 40)
+	(up-get-search-state local-total)
+	(up-modify-goal spearmen g:= remote-total)
+	(up-reset-search 0 0 1 1)
+	(up-filter-include cmdid-military -1 -1 -1)
+	(up-find-remote c: all-units-class c: 40)
+	(up-get-search-state local-total)
+	(up-modify-goal foes g:= remote-total)
+	(up-modify-goal foe-power g:= foes)
+	(up-modify-goal foe-power g:- skirmishers)
+	(up-modify-goal foe-power g:- spearmen)
+	(up-modify-goal foe-power c:* 100)
+	(up-modify-goal skirmishers c:* skirmisher-weight)
+	(up-modify-goal foe-power g:+ skirmishers)
+	(up-modify-goal spearmen c:* spearman-weight)
+	(up-modify-goal foe-power g:+ spearmen)
+	(up-modify-goal my-power g:= party-size)
+	(up-modify-goal my-power c:* 100))
+; A lost fight: step back towards home.
+(defrule
+	(goal tick 1)
+	(up-compare-goal front-size >= 1)
+	(up-compare-goal foe-power g:> my-power)
+	(up-timer-status retreat-timer != timer-running)
+=>
+	(disable-timer retreat-timer)
+	(enable-timer retreat-timer retreat-seconds)
+	(up-chat-data-to-self "front: pull back from power %d" g: foe-power))
+
+; --- In under the town centre? It shoots one arrow, plus one for everyone inside. A big group kills the villagers there
+; faster than an empty town centre kills archers, but only then, and not for long. -------------------------------------
+(defrule
+	(goal tick 1)
+	(goal diving 1)
+	(up-compare-goal front-size g:<= dive-size)
+=>
+	(disable-timer dive-timer)
+	(enable-timer dive-timer dive-rest)
+	(up-chat-data-to-self "front: dive cost too much, %d left" g: front-size))
+(defrule
+	(goal tick 1)
+	(goal diving 1)
+(or	(up-timer-status dive-timer == timer-running)
+(or	(up-compare-goal party-size < dive-party)
+(or	(up-compare-goal foes > dive-foes)
+(or	(up-compare-goal tc-garrison > dive-garrison)
+	(up-timer-status retreat-timer == timer-running)))))
+=>
+	(set-goal diving 0)
+	(up-chat-data-to-self "front: out, %d inside" g: tc-garrison))
+(defrule
+	(goal tick 1)
+	(goal diving 0)
+	(goal enemy-tc-seen 1)
+	(up-compare-goal party-size >= dive-party)
+	(up-compare-goal foes <= dive-foes)
+	(up-compare-goal tc-garrison <= dive-garrison)
+	(up-timer-status dive-timer != timer-running)
+	(up-timer-status retreat-timer != timer-running)
+=>
+	(set-goal diving 1)
+	(up-modify-goal dive-size g:= front-size)
+	(up-modify-goal dive-size c:- dive-losses)
+	(up-chat-data-to-self "front: dive with %d" g: party-size))
+; No keep-out zone around a guess: until it's seen, everyone is a target.
+(defrule
+	(goal tick 1)
+=>
+	(set-goal target-min 0))
+(defrule
+	(goal tick 1)
+	(goal enemy-tc-seen 1)
+	(goal diving 0)
+=>
+	(set-goal target-min target-min-from-tc))
+
+; --- Hit: soldiers first, then villagers, not under the town centre unless diving---------------------------------------
+(defrule
+	(goal tick 1)
+	(goal raiding 0)
+	(up-compare-goal foes >= 1)
+	(up-timer-status retreat-timer != timer-running)
+=>
+	(up-set-target-point enemy-x)
+	(up-remove-objects search-remote object-data-distance g:< target-min)
+	(up-get-search-state local-total)
+	(up-modify-goal targets g:= remote-total)
+	(up-modify-goal engaged g:= targets))
+(defrule
+	(goal tick 1)
+	(up-compare-goal front-size >= 1)
+	(up-compare-goal engaged <= 0)
+	(up-timer-status retreat-timer != timer-running)
+=>
+	(up-reset-search 0 0 1 1)
+	(up-reset-filters)
+	(up-set-target-point group-x)
+	(up-filter-distance c: -1 c: look-radius)
+	(up-find-remote c: villager-class c: 40)
+	(up-set-target-point enemy-x)
+	(up-remove-objects search-remote object-data-distance g:< target-min)
+	(up-get-search-state local-total)
+	(up-modify-goal targets g:= remote-total)
+	(up-modify-goal engaged g:= targets))
+; Raiders take soldiers only when there's no villager.
+(defrule
+	(goal tick 1)
+	(goal raiding 1)
+	(up-compare-goal engaged <= 0)
+	(up-compare-goal foes >= 1)
+	(up-timer-status retreat-timer != timer-running)
+=>
+	(up-reset-search 0 0 1 1)
+	(up-reset-filters)
+	(up-set-target-point group-x)
+	(up-filter-distance c: -1 c: threat-radius)
+	(up-filter-include cmdid-military -1 -1 -1)
+	(up-find-remote c: all-units-class c: 40)
+	(up-set-target-point enemy-x)
+	(up-remove-objects search-remote object-data-distance g:< target-min)
+	(up-get-search-state local-total)
+	(up-modify-goal targets g:= remote-total)
+	(up-modify-goal engaged g:= targets))
+(defrule
+	(goal tick 1)
+	(up-compare-goal engaged >= 1)
+=>
+	(up-modify-goal max-targets g:= party-size)
+	(up-modify-goal max-targets c:/ shots-per-kill)
+	(up-modify-goal max-targets c:max 1)
+	(up-set-target-point group-x)
+	(up-clean-search search-remote object-data-distance search-order-asc)
+	(up-remove-objects search-remote object-data-index g:>= max-targets))
+; Soldiers already fighting finish what they're doing, except at a refresh.
+(defrule
+	(goal tick 1)
+	(up-compare-goal engaged >= 1)
+	(goal refresh 0)
+=>
+	(up-remove-objects search-local object-data-action == actionid-attack))
+(defrule
+	(goal tick 1)
+	(up-compare-goal engaged >= 1)
+=>
+	(up-get-search-state local-total))
+(defrule
+	(goal tick 1)
+	(up-compare-goal engaged >= 1)
+	(up-compare-goal local-total >= 1)
+=>
+	(up-target-objects 0 action-default -1 stance-defensive))

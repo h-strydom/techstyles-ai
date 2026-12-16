@@ -1,0 +1,30 @@
+; An archer opening: two ranges, archers without a break.
+
+(defrule
+	(current-age == dark-age)
+	(unit-type-count villager >= 19)
+	(building-type-count-total barracks < 1)
+	(can-build barracks)
+=>
+	(build barracks))
+(defrule
+	(current-age >= feudal-age)
+	(building-type-count-total archery-range < 2)
+	(can-build archery-range)
+=>
+	(build archery-range))
+(defrule
+	(current-age >= feudal-age)
+	(building-type-count archery-range >= 2)
+	(building-type-count-total blacksmith < 1)
+	(can-build blacksmith)
+=>
+	(build blacksmith))
+(defrule
+	(current-age >= feudal-age)
+	(unit-type-count villager >= 32)
+	(building-type-count-total market < 1)
+	(building-type-count-total stable < 1)
+	(can-build stable)
+=>
+	(build stable))

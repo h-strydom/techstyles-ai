@@ -1,0 +1,54 @@
+; The front group: soldiers who left home together and fight as one party.
+
+; --- Leaving home -----------------------------------------------------------------------------------------------------
+(defrule
+	(goal tick 1)
+=>
+	(up-full-reset-search)
+	(up-find-local c: front-class c: 40)
+	(up-remove-objects search-local object-data-group-flag == front-group)
+	(up-get-search-state local-total)
+	(up-modify-goal waiting-archers g:= local-total))
+(defrule
+	(goal tick 1)
+	(up-compare-goal waiting-archers >= launch-size)
+	(up-compare-goal raiders <= 0)
+=>
+	(up-create-group 0 0 c: front-group)
+	(up-modify-group-flag 1 c: front-group)
+	(up-chat-data-to-self "front: %d archers leave home" g: waiting-archers))
+
+; --- Where is the group? Its middle is the archer with as many friends ahead as behind. -------------------------------
+(defrule
+	(goal tick 1)
+=>
+	(set-goal party-size 0)
+	(set-goal foes 0)
+	(set-goal engaged 0)
+	(set-goal refresh 0)
+	(up-full-reset-search)
+	(up-find-local c: front-class c: 120)
+	(up-remove-objects search-local object-data-group-flag != front-group)
+	(up-set-target-point enemy-x)
+	(up-clean-search search-local object-data-distance search-order-asc)
+	(up-get-search-state local-total)
+	(up-modify-goal front-size g:= local-total)
+	(up-modify-goal half g:= front-size)
+	(up-modify-goal half c:/ 2))
+(defrule
+	(goal tick 1)
+	(up-compare-goal front-size >= 1)
+	(up-set-target-object search-local g: half)
+=>
+	(up-get-point position-object group-x)
+	(up-set-target-point group-x)
+	(up-get-point-distance group-x enemy-x distance-to-enemy)
+	(up-remove-objects search-local object-data-distance > party-radius)
+	(up-get-search-state local-total)
+	(up-modify-goal party-size g:= local-total))
+(defrule
+	(up-timer-status refresh-timer != timer-running)
+=>
+	(set-goal refresh 1)
+	(disable-timer refresh-timer)
+	(enable-timer refresh-timer 4))

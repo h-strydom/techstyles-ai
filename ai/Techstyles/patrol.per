@@ -1,0 +1,105 @@
+; What the front group does with nobody to fight: look for villagers.
+
+; --- Nobody to shoot: walk. Straight there when far away, in a ring around the town centre when close. ----------------
+(defrule
+	(goal tick 1)
+	(up-compare-goal front-size >= 1)
+	(up-compare-goal engaged <= 0)
+	(up-timer-status walk-timer != timer-running)
+	(up-timer-status retreat-timer != timer-running)
+=>
+	(disable-timer walk-timer)
+	(enable-timer walk-timer 4)
+	(up-get-point-distance group-x old-x moved)
+	(up-modify-goal old-x g:= group-x)
+	(up-modify-goal old-y g:= group-y)
+	(up-modify-goal ring-x g:= enemy-x)
+	(up-modify-goal ring-y g:= enemy-y)
+	(up-lerp-tiles ring-x group-x c: ring-radius)
+	(set-goal targets -1))
+; Blocked by trees or a hill: go round the other way.
+(defrule
+	(goal targets -1)
+	(up-compare-goal distance-to-enemy <= 20)
+	(up-compare-goal moved <= 1)
+=>
+	(up-modify-goal step c:* -1))
+(defrule
+	(goal targets -1)
+	(up-compare-goal distance-to-enemy <= 20)
+=>
+	(up-cross-tiles ring-x enemy-x g: step)
+	(up-modify-goal safe-x g:= enemy-x)
+	(up-modify-goal safe-y g:= enemy-y)
+	(up-lerp-tiles safe-x ring-x c: ring-radius)
+	(up-modify-goal ring-x g:= safe-x)
+	(up-modify-goal ring-y g:= safe-y))
+; Better than the ring: a camp or mill she has seen. Villagers work there, and buildings stay known.
+(defrule
+	(goal targets -1)
+=>
+	(set-goal camps 0))
+(defrule
+	(goal targets -1)
+	(goal enemy-tc-seen 1)
+	(goal camps-on 1)
+	(up-compare-goal distance-to-enemy <= 30)
+=>
+	(up-full-reset-search)
+	(up-find-remote c: lumber-camp c: 10)
+	(up-find-remote c: mining-camp c: 10)
+	(up-find-remote c: mill c: 10)
+	(up-set-target-point enemy-x)
+	(up-remove-objects search-remote object-data-distance < target-min-from-tc)
+	(up-remove-objects search-remote object-data-distance > 35)
+	(up-clean-search search-remote object-data-id search-order-asc)
+	(up-get-search-state local-total)
+	(up-modify-goal camps g:= remote-total))
+(defrule
+	(goal targets -1)
+	(up-compare-goal camps >= 1)
+	(up-timer-status camp-timer != timer-running)
+=>
+	(up-modify-goal camp c:+ 1)
+	(disable-timer camp-timer)
+	(enable-timer camp-timer camp-seconds))
+(defrule
+	(goal targets -1)
+	(up-compare-goal camps >= 1)
+=>
+	(up-modify-goal camp g:mod camps))
+(defrule
+	(goal targets -1)
+	(up-compare-goal camps >= 1)
+	(up-set-target-object search-remote g: camp)
+=>
+	(up-get-point position-object camp-x)
+	(up-modify-goal ring-x g:= camp-x)
+	(up-modify-goal ring-y g:= camp-y)
+	(up-modify-goal half-way-x g:= group-x)
+	(up-modify-goal half-way-x g:+ camp-x)
+	(up-modify-goal half-way-x c:/ 2)
+	(up-modify-goal half-way-y g:= group-y)
+	(up-modify-goal half-way-y g:+ camp-y)
+	(up-modify-goal half-way-y c:/ 2)
+	(up-get-point-distance half-way-x enemy-x half-way-distance)
+	(up-get-point-distance group-x camp-x camp-distance))
+; The straight way leads under the town centre: go around it.
+(defrule
+	(goal targets -1)
+	(up-compare-goal camps >= 1)
+	(up-compare-goal half-way-distance < 12)
+	(up-compare-goal camp-distance > 10)
+=>
+	(up-modify-goal ring-x g:= enemy-x)
+	(up-modify-goal ring-y g:= enemy-y)
+	(up-lerp-tiles ring-x half-way-x c: ring-radius))
+(defrule
+	(goal targets -1)
+=>
+	(set-goal targets 0)
+	(up-bound-point ring-x ring-x)
+	(up-full-reset-search)
+	(up-find-local c: front-class c: 120)
+	(up-remove-objects search-local object-data-group-flag != front-group)
+	(up-target-point ring-x action-move -1 stance-defensive))

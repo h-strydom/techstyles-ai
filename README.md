@@ -7,7 +7,7 @@ keep the army alive, look after the villagers, and not fall for the same trick t
 |---|---|---|
 | **Artemis** | archers | first version: one opening (archer rush) |
 | **Athena** | infantry | not started |
-| **Poseidon** | cavalry | not started |
+| **Poseidon** | cavalry | first version: one opening (scout rush), made to test the others' defence |
 
 ## Install
 
@@ -20,16 +20,28 @@ after every change.
 
 ## Change them
 
-Each AI is a `.per` file in `ai/` plus a folder of the same name:
+Every AI stands on the same base. Defending, fighting and looking after the army are done once, well, in
+`ai/Techstyles/`, and a fix there helps them all:
 
-| File | What's in it |
+| `ai/Techstyles/` | What's in it |
 |---|---|
-| `constants.per` | **Start here.** The numbers worth tuning are at the top, with what they do |
 | `setup.per` | runs once, at the start |
 | `sense.per` | the time, the enemy, where the town centres are |
-| `economy.per` | who gathers what, buildings, training, technologies |
+| `economy.per`, `farms.per` | who gathers what, villagers, ages, houses, camps, farms |
 | `home.per` | defending against raids |
-| `front.per` | the attacking group |
+| `group.per` | soldiers leaving home together, as one group |
+| `engage.per` | when to fight, whom to hit, when to pull back |
+| `patrol.per` | looking for villagers when nobody is in sight |
+| `safety.per` | getting out of the town centre's reach |
+| `ids.per` | names for goals and for the game's own numbers |
+
+What makes Artemis Artemis is in her own folder, and so on for the others:
+
+| `ai/Artemis/` | What's in it |
+|---|---|
+| `constants.per` | **Start here.** The settings worth tuning, with what they do |
+| `buildings.per` | her military buildings |
+| `army.per` | what she trains and researches |
 
 Check your change before you start the game, which stops with an error box at any mistake:
 

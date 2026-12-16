@@ -1,10 +1,13 @@
 ; ---------------------------------------------------------------------------------------------------------------------
 ; Things to tune. Distances are in tiles, times in game seconds.
 ; ---------------------------------------------------------------------------------------------------------------------
+(defconst front-class archery-class) ; the soldiers that attack; the rest stay home
 (defconst launch-size 8)            ; archers at home before they leave as a group
 (defconst shots-per-kill 7)         ; archers sent at one target; 7 kill a villager in one volley
 (defconst party-radius 12)          ; archers this close to the middle of the group fight with it
 (defconst look-radius 14)           ; how far from the group it looks for targets
+(defconst threat-radius 14)         ; how far from the group enemy soldiers count in "can we win this?"
+(defconst villagers-first 0)        ; 1: hit villagers before soldiers
 (defconst town-center-reach 10)     ; nobody stays this close to the enemy's town centre
 (defconst target-min-from-tc 7)     ; targets closer than this to their town centre are left alone
 (defconst dive-party 999)           ; a group this big goes in under an empty town centre
@@ -20,105 +23,5 @@
 (defconst flee-radius 6)            ; villagers this close to a raider run inside
 (defconst flee-seconds 10)          ; they come out again after this long, if it's clear
 (defconst skirmisher-weight 180)    ; how many percent of an archer an enemy skirmisher counts for
-(defconst retreat-seconds 12)
-
-; ---------------------------------------------------------------------------------------------------------------------
-; Goals. Pairs are points: x, then y.
-; ---------------------------------------------------------------------------------------------------------------------
-(defconst now 41)
-(defconst last-tick 42)
-(defconst tick 43)                  ; 1 on the first pass of a game second; soldiers get orders only then
-(defconst enemy-number 44)
-(defconst enemy-tc-seen 45)
-(defconst home-tc-id 46)
-(defconst front-size 47)
-(defconst party-size 48)
-(defconst half 49)
-(defconst foes 50)
-(defconst foe-power 51)
-(defconst my-power 52)
-(defconst targets 53)
-(defconst distance-to-enemy 54)
-(defconst raiders 55)
-(defconst waiting-archers 56)
-(defconst max-targets 57)
-(defconst moved 58)
-(defconst step 59)
-(defconst engaged 60)               ; 1 when the group has a target this second
-(defconst refresh 61)               ; 1 every few seconds: archers already shooting also get a new target
-(defconst skirmishers 62)
-(defconst raiders-at-tc 63)
-(defconst tc-garrison 64)
-(defconst diving 65)                ; 1 while the group may go in under the town centre
-(defconst dive-size 66)             ; the group's size when it went in, less the losses it may take
-(defconst target-min 67)
-(defconst camps 68)                 ; enemy camps and mills she knows, away from the town centre
-(defconst camp 69)                  ; the one she's going to, counted from 0
-
-(defconst home-x 70)
-(defconst home-y 71)
-(defconst enemy-x 72)
-(defconst enemy-y 73)
-(defconst group-x 74)
-(defconst group-y 75)
-(defconst ring-x 76)
-(defconst ring-y 77)
-(defconst safe-x 78)
-(defconst safe-y 79)
-(defconst raid-x 80)
-(defconst raid-y 81)
-(defconst old-x 82)
-(defconst old-y 83)
-(defconst camp-x 84)
-(defconst camp-y 85)
-(defconst half-way-x 86)
-(defconst half-way-y 87)
-(defconst half-way-distance 88)
-(defconst camps-on 94)
-(defconst camp-distance 89)
-
-(defconst local-total 90)           ; up-get-search-state fills these four
-(defconst local-last 91)
-(defconst remote-total 92)
-(defconst remote-last 93)
-
-; Timers
-(defconst retreat-timer 1)
-(defconst flee-timer 2)
-(defconst walk-timer 3)
-(defconst refresh-timer 4)
-(defconst report-timer 5)
-(defconst dive-timer 6)
-(defconst camp-timer 7)
-
-; Group flags, kept on the units themselves
-(defconst front-group 1)
-
-; ---------------------------------------------------------------------------------------------------------------------
-; The game's own ids
-; ---------------------------------------------------------------------------------------------------------------------
-(defconst archery-class 900)
-(defconst villager-class 904)
-(defconst all-units-class -1)
-(defconst cmdid-military 4)
-(defconst actionid-attack 600)
-(defconst actionid-enter 617)
-(defconst search-local 1)
-(defconst search-remote 2)
-(defconst search-order-asc 1)
-(defconst find-closest 2)
-(defconst object-data-index -1)
-(defconst object-data-id 0)
-(defconst object-data-action 5)
-(defconst object-data-garrison-count 18)
-(defconst object-data-distance 44)
-(defconst object-data-group-flag 73)
-(defconst position-opposite 1)
-(defconst position-self 9)
-(defconst position-object 12)
-(defconst action-default 0)
-(defconst action-move 1)
-(defconst action-garrison 7)
-(defconst stance-aggressive 0)
-(defconst stance-defensive 1)
-(defconst timer-running 2)
+(defconst spearman-weight 100)      ; and an enemy spearman
+(defconst retreat-seconds 12)       ; how long it pulls back from a lost fight
