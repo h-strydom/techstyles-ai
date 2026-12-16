@@ -96,5 +96,5 @@ Artemis defends; when one gets better, the other has to catch up.
 | [14](014-lumber-camp.md) | Can we keep the lumber camp on our side of the wood? | Yes, by choosing the spot ourselves |
 | [15](015-stuck-house.md) | Why did an AI stop at 14 villagers, and does clearing the order fix it? | being checked |
 | [16](016-which-opening.md) | Did the opening get slower since it passed its check? | Yes, by 12 seconds: more wood, less food. It stays, and we know where the time goes |
-| [17](017-kiting.md) | Do archers do better when they step back to reload? | Not against riders: half the kills. Against men-at-arms: being played |
+| [17](017-kiting.md) | Do archers do better when they step back to reload? | No: half the kills against scouts, no difference against foot soldiers. Off, to be tried again at 2 times speed |
 | [18](018-split-and-group.md) | When should an army split up for kills, and when group up for a fight? | planned |

@@ -25,6 +25,8 @@
 =>
 	(disable-timer push-timer)
 	(enable-timer push-timer push-seconds)
+	(up-modify-goal enemy-scouts g:- raid-peak)
+	(up-modify-goal enemy-scouts c:max 0)
 	(up-chat-data-to-self "front: a raid of %d is over, push" g: raid-peak))
 (defrule
 	(goal tick 1)
@@ -37,6 +39,17 @@
 	(up-compare-goal front-size >= 4))
 =>
 	(up-modify-goal launch c:min push-size))
+; Even numbers of scouts beat archers out in the open (experiment 17): leave with twice as many, or stay near the spearmen.
+(defrule
+	(goal tick 1)
+	(goal fighters 1)
+	(up-compare-goal enemy-scouts >= 3)
+	(up-compare-goal front-size <= 0)
+=>
+	(up-modify-goal sum g:= enemy-scouts)
+	(up-modify-goal sum c:* 2)
+	(up-modify-goal sum c:min 16)
+	(up-modify-goal launch g:max sum))
 (defrule
 	(goal tick 1)
 	(up-compare-goal waiting-archers g:>= launch)

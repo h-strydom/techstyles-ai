@@ -42,3 +42,16 @@ men-at-arms. Pass mark: more enemies killed or fewer archers lost, beyond luck, 
 fails, kiting is switched off.
 
 ## Result of part two
+
+Version `f415660`, batches `20261217-011839` (kiting) and `20261217-012213` (standing), [data](data/017-men-at-arms.csv).
+
+| 8 archers v 8 men-at-arms, ten maps | Standing | Kiting | Difference, 95% range | Better / worse / same |
+|---|---|---|---|---|
+| Enemies killed | 7.2 | 7.8 | -1.3 to +2.9 | 4 / 5 / 1 |
+| Own soldiers lost | 7.1 | 7.1 | -1.4 to +1.4 | 3 / 4 / 3 |
+
+**Verdict: didn't hold, so it's off** (`kite 0`). The rules stay in, because there are two questions left:
+
+- Does it work at 2 times speed? At 8 times, the script may get only a turn or two per game second, too few to step back and turn
+  around in time.
+- How well does it work in Lua, which decides every frame? That's the yardstick in [PLAN.md](../PLAN.md).

@@ -66,6 +66,14 @@
 	(goal enemy-tc-seen 0)
 =>
 	(up-get-point position-opposite enemy-x))
+; The most enemy scouts we've seen at once. A raid that's been beaten off takes them off the count (group.per).
+(defrule
+	(goal tick 1)
+=>
+	(up-full-reset-search)
+	(up-find-remote c: scout-class c: 40)
+	(up-get-search-state local-total)
+	(up-modify-goal enemy-scouts g:max remote-total))
 ; How many of our soldiers shoot, and the most archers we've seen them have at once.
 (defrule
 	(goal tick 1)

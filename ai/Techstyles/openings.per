@@ -549,3 +549,14 @@
 	(up-modify-goal want-ranges c:max 1)
 	(up-modify-goal want-skirms g:max enemy-archers)
 	(up-modify-goal want-skirms c:min 15))
+; Against scouts, a spearman for every two of them, up to four.
+(defrule
+	(goal tick 1)
+	(goal phase 3)
+	(up-compare-goal enemy-scouts >= 3)
+=>
+	(up-modify-goal sum g:= enemy-scouts)
+	(up-modify-goal sum c:+ 1)
+	(up-modify-goal sum c:/ 2)
+	(up-modify-goal sum c:min 4)
+	(up-modify-goal want-spears g:max sum))

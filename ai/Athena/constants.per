@@ -39,7 +39,7 @@
 (defconst push-size 4)              ; soldiers that are enough to leave with after beating one, or to follow a group
 (defconst push-seconds 60)          ; how long after the raid that holds
 (defconst house-seconds 20)         ; no room for this long means the order for a house got stuck
-(defconst kite 1)                   ; 1: archers step back while they reload, 0: they stand
+(defconst kite 0)                   ; 1: archers step back from foot soldiers while they reload. Off: it changed nothing (experiment 17)
 (defconst kite-from 1600)           ; milliseconds of reloading left before they may move; a reload takes 2000
 (defconst split-up 0)               ; 1: split into two parties when nobody is there to stop us, 0: stay together
 (defconst split-size 12)            ; at least this many before it splits in two
