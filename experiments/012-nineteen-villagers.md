@@ -3,15 +3,38 @@
 **Why:** the user picked [this build order](../PLAN.md) as the target. It clicks up 50 seconds sooner than the one we had,
 with two villagers fewer.
 
-**Hypothesis:** the changes that pass in experiments 8 to 11 keep the town centre busy and the boars coming. With those in,
-our food income is enough for a click close to the limit of 7:05, even before the scout can push deer.
+**Hypothesis:** with the town centre busy, the first boar lured on time and food brought in when it runs out, our income is
+enough for a click close to the limit of 7:05, even before the scout can push deer.
 
-**Change:** everything that passed in experiments 8 to 11, and the numbers of the new build order: who works where, when
-each building goes up, and 19 villagers.
+**Change:** a new opening, all at once:
 
-**How it's played:** like [experiment 6](006-opening.md).
+- two houses at the start, built by all three villagers (the user's standard opener)
+- sheep walk to the town centre as soon as they're ours
+- the new build order's numbers: who works where, the mill with 11 villagers, the click with 19
+- one villager always waits in the queue
+- the first boar is lured with 7 villagers (the user's standard opener)
+- helpers go to a boar only once it's within 8 tiles of the town centre
+- a hurt villager the boar is after goes inside and stays there until it's dead (the user's trick)
+- out of food, everyone who carries 8 or more brings it in
 
-**Pass mark, set before the matches:** the stage 1 table in [PLAN.md](../PLAN.md), all rows but the deer. If it fails, the
-rows that failed say what to work on next.
+**Plan changed on the way.** The idea was to prove each part on the old opening first. The user pointed out that there's
+no use in playing an opening we're about to replace. So the whole opening is built first, and then each part is switched
+off by itself, to see what it's worth. That answers the questions of experiments 8 to 11 as well.
+
+**How it's played:** like [experiment 6](006-opening.md), against both its batches. After that, the same with one part
+switched off at a time.
+
+**Pass mark, set before the batch:**
+
+- the stage 1 table in [PLAN.md](../PLAN.md), all rows but the deer. If it fails, the rows that failed say what's next
+- a part stays if switching it off makes the click or the town centre's idle time worse, beyond luck and beyond 13 or 8
+  seconds, or loses more villagers or boars, beyond luck. A part that makes no difference is kept only if it makes the
+  rules simpler
+
+## Checks before the batch
+
+| Batch | Version | Seen |
+|---|---|---|
+| `20261216-233437`, 2 matches | `4edce06` | Clicks at 8:03, 8:12, 8:15 and 8:35, no villager lost. Two houses: yes. Sheep home: yes, all killed within 2 tiles. Lure with 7: yes. Helpers came too late, at 3 tiles: the rule skipped everyone working on sheep or wood, because the game calls that hunting too. Hurt villagers came out again with the boar still alive. In every opening the town centre had no food for about a minute around 3:00, because a hunter only walks back with 35. All three were changed. |
 
 ## Result

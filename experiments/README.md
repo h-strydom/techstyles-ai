@@ -87,9 +87,9 @@ Artemis defends; when one gets better, the other has to catch up.
 | [5](005-arms-race-round-1.md) | Is Poseidon a better raider than the built-in AI? | planned |
 | [6](006-opening.md) | Is the opening as clean as the standard build order? | No: it clicks up 55 to 67 seconds late; waiting for food, and pauses between villagers |
 | [7](007-the-way-back.md) | Does going back the way they came save wedged groups? | planned |
-| [8](008-training-queue.md) | Does a villager waiting in the queue keep the town centre busy? | running |
-| [9](009-first-boar.md) | When should the first boar be lured? | running |
+| [8](008-training-queue.md) | Does a villager waiting in the queue keep the town centre busy? | Pauses halved, total gain not proven; asked again in 12 |
+| [9](009-first-boar.md) | When should the first boar be lured? | Void: the switch did nothing; asked again in 12 |
 | [10](010-hide-from-the-boar.md) | Does going inside save the villager a boar is after? | on hold: needs a drill |
-| [11](011-helpers-wait.md) | Should helpers stay at work until the boar has arrived? | stopped: tested again on the new opening |
-| [12](012-nineteen-villagers.md) | How close do we get to a 19-villager build order? | planned |
+| [11](011-helpers-wait.md) | Should helpers stay at work until the boar has arrived? | Stopped; asked again in 12 |
+| [12](012-nineteen-villagers.md) | How close do we get to a 19-villager build order? | being checked |
 | [13](013-find-the-sheep.md) | Does scouting around home first find all the sheep? | planned |

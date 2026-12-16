@@ -17,3 +17,16 @@ with both batches of experiment 6, opening by opening.
 - the Feudal click isn't later, beyond luck
 
 ## Result
+
+Batch `20261216-223947`, version `d20becd`, 20 openings against both batches of experiment 6
+([data](data/008-training-queue.csv)).
+
+| Average per opening | Without | With | Difference, 95% range | Better / worse / same |
+|---|---|---|---|---|
+| Town centre standing still | 79.0 s | 66.4 s | -23.9 to +0.3 s | 18 / 2 / 0 |
+| of which pauses between villagers | 38 s | 20 s | | |
+| Feudal click | 9:21 | 9:12 | -25.9 to +10.3 s | 15 / 5 / 0 |
+
+**Verdict: can't tell yet, by a hair.** The pauses halved, which is what the queue is for. But two openings lost villagers
+to a boar and clicked up after 10:30, and that's enough to blur the average. The queue goes into the new opening, and
+[experiment 12](012-nineteen-villagers.md) tests it there by leaving it out.
