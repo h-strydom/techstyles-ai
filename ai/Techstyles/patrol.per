@@ -55,11 +55,19 @@
 	(up-clean-search search-remote object-data-id search-order-asc)
 	(up-get-search-state local-total)
 	(up-modify-goal camps g:= remote-total))
+; On to the next one when she's there and nobody is, or when the way there takes too long.
+(defrule
+	(goal targets -1)
+	(up-compare-goal camps >= 1)
+	(up-compare-goal camp-distance <= 5)
+=>
+	(disable-timer camp-timer))
 (defrule
 	(goal targets -1)
 	(up-compare-goal camps >= 1)
 	(up-timer-status camp-timer != timer-running)
 =>
+	(set-goal camp-distance 99)
 	(up-modify-goal camp c:+ 1)
 	(disable-timer camp-timer)
 	(enable-timer camp-timer camp-seconds))

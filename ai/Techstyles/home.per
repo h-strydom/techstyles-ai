@@ -2,6 +2,15 @@
 (defrule
 	(goal tick 1)
 =>
+	(up-full-reset-search)
+	(up-set-target-point home-x)
+	(up-filter-distance c: -1 c: home-radius)
+	(up-find-remote c: archery-class c: 40)
+	(up-get-search-state local-total)
+	(up-modify-goal raid-archers g:= remote-total))
+(defrule
+	(goal tick 1)
+=>
 	(set-goal raiders 0)
 	(up-full-reset-search)
 	(up-set-target-point home-x)

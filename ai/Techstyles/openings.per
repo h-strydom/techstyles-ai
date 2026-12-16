@@ -20,7 +20,7 @@
 	(goal phase 1)
 	(up-compare-goal villagers >= 18)
 	(up-compare-goal villagers g:>= feudal-at)
-	(food-amount >= 350)
+	(food-amount >= 470)
 =>
 	(set-goal phase 2))
 (defrule
@@ -527,3 +527,15 @@
 	(up-compare-goal villagers g:>= castle-at)
 =>
 	(set-goal saving 1))
+
+; --- Defending comes before any opening -------------------------------------------------------------------------------
+; Against archers, spearmen only die. Skirmishers beat them, and cost no gold. Whoever makes archers already has the answer.
+(defrule
+	(goal tick 1)
+	(goal phase 3)
+	(up-compare-goal enemy-archers >= 3)
+	(up-compare-goal want-archers <= 0)
+=>
+	(up-modify-goal want-ranges c:max 1)
+	(up-modify-goal want-skirms g:max enemy-archers)
+	(up-modify-goal want-skirms c:min 15))
