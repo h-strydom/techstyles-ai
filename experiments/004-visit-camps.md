@@ -13,3 +13,18 @@ around the town centre when the straight way leads under it. The circle remains 
 - no more own soldiers lost, beyond luck
 
 ## Result
+
+Averages over the ten tuning maps at 8 times speed, version `e19a9ab`
+([data/004-archers-attack.csv](data/004-archers-attack.csv)).
+
+| `archers-attack` | Without | With camp visits | Difference, 95% range | Maps better / worse / same |
+|---|---|---|---|---|
+| Enemy villagers killed | 6.7 | 8.7 | -2.0 to +5.9 | 7 / 3 / 0 |
+| Own soldiers lost | 1.3 | 1.5 | -0.4 to +0.8 | 3 / 4 / 3 |
+| Own soldiers lost under the town centre | 0.4 | 0.6 | 0.0 to +0.5 | 0 / 2 / 8 |
+
+**Verdict: can't tell yet.** It looks better, but ten maps aren't enough to rule out luck: matches range from 2 to 17
+villagers killed. It needs about twice the maps.
+
+**Seen on the way** (by the user, watching): a group wedged at the edge of the town centre's reach until it died. Walking
+to camps leads past it more often. That's [experiment 7](007-the-way-back.md), so more maps wait for that fix.

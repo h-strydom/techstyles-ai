@@ -6,13 +6,10 @@
 	(up-compare-goal front-size >= 1)
 	(up-timer-status retreat-timer == timer-running)
 =>
-	(up-modify-goal safe-x g:= group-x)
-	(up-modify-goal safe-y g:= group-y)
-	(up-lerp-tiles safe-x home-x c: 12)
 	(up-full-reset-search)
 	(up-find-local c: front-class c: 120)
 	(up-remove-objects search-local object-data-group-flag != front-group)
-	(up-target-point safe-x action-move -1 stance-defensive))
+	(up-target-point old-trail-x action-move -1 stance-defensive))
 (defrule
 	(goal tick 1)
 	(goal refresh 1)
@@ -26,17 +23,14 @@
 	(up-remove-objects search-local object-data-distance <= party-radius)
 	(up-target-point group-x action-move -1 stance-defensive))
 
-; --- Last word, every second: anyone in the town centre's reach walks out, whatever they were doing. ------------------
+; --- Last word, every second: anyone in the town centre's reach walks out, whatever they were doing -------------------
+; Back the way they came. Straight outwards can be behind a forest, and then the path leads past the town centre.
 (defrule
 	(goal tick 1)
 	(goal enemy-tc-seen 1)
 	(goal diving 0)
 	(up-compare-goal front-size >= 1)
 =>
-	(up-modify-goal safe-x g:= enemy-x)
-	(up-modify-goal safe-y g:= enemy-y)
-	(up-lerp-tiles safe-x group-x c: ring-radius)
-	(up-bound-point safe-x safe-x)
 	(up-full-reset-search)
 	(up-set-target-point enemy-x)
 	(up-filter-distance c: -1 c: town-center-reach)
@@ -49,7 +43,31 @@
 	(up-compare-goal front-size >= 1)
 	(up-compare-goal local-total >= 1)
 =>
-	(up-target-point safe-x action-move -1 stance-defensive))
+	(up-target-point trail-x action-move -1 stance-defensive))
+
+; Sent out again and again: there's no way round on this side. Back off, and try another camp or the other direction.
+(defrule
+	(goal tick 1)
+	(goal enemy-tc-seen 1)
+	(goal diving 0)
+	(up-compare-goal front-size >= 1)
+	(up-compare-goal local-total >= 3)
+=>
+	(up-modify-goal stuck c:+ 2))
+(defrule
+	(goal tick 1)
+	(up-compare-goal stuck >= 1)
+=>
+	(up-modify-goal stuck c:- 1))
+(defrule
+	(up-compare-goal stuck >= stuck-limit)
+=>
+	(set-goal stuck 0)
+	(up-modify-goal camp c:+ 1)
+	(up-modify-goal step c:* -1)
+	(disable-timer retreat-timer)
+	(enable-timer retreat-timer 8)
+	(up-chat-data-to-self "front: stuck %d tiles from the town centre" g: distance-to-enemy))
 
 (defrule
 	(timer-triggered report-timer)

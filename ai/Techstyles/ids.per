@@ -24,6 +24,11 @@
 (defconst refresh 61)               ; 1 every few seconds: soldiers already fighting also get a new target
 (defconst skirmishers 62)
 (defconst spearmen 95)
+(defconst trail-x 100)              ; where the group last stood safely, outside the ring around their town centre
+(defconst trail-y 101)
+(defconst old-trail-x 102)          ; and where it did before that
+(defconst old-trail-y 103)
+(defconst stuck 104)                ; goes up every second that soldiers are sent out of the town centre's reach
 (defconst villagers 110)
 (defconst wood-wanted 111)
 (defconst gold-wanted 112)
@@ -75,6 +80,7 @@
 (defconst report-timer 5)
 (defconst dive-timer 6)
 (defconst camp-timer 7)
+(defconst trail-timer 8)
 
 ; Group flags, kept on the units themselves
 (defconst front-group 1)

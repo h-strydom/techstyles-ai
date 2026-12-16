@@ -46,6 +46,32 @@
 	(up-remove-objects search-local object-data-distance > party-radius)
 	(up-get-search-state local-total)
 	(up-modify-goal party-size g:= local-total))
+
+; The way back: places the group has walked through, so there is a path to them.
+(defrule
+	(true)
+=>
+	(set-goal stuck 0)
+	(up-modify-goal trail-x g:= home-x)
+	(up-modify-goal trail-y g:= home-y)
+	(up-modify-goal old-trail-x g:= home-x)
+	(up-modify-goal old-trail-y g:= home-y)
+	(disable-self))
+(defrule
+	(goal tick 1)
+	(up-compare-goal front-size >= 1)
+	(up-compare-goal distance-to-enemy >= ring-radius)
+	(up-timer-status trail-timer != timer-running)
+	(up-timer-status retreat-timer != timer-running)
+=>
+	(disable-timer trail-timer)
+	(enable-timer trail-timer 6)
+	(up-modify-goal old-trail-x g:= trail-x)
+	(up-modify-goal old-trail-y g:= trail-y)
+	(up-modify-goal trail-x g:= group-x)
+	(up-modify-goal trail-y g:= group-y))
+
+; Every few seconds even soldiers who are fighting get a new target.
 (defrule
 	(up-timer-status refresh-timer != timer-running)
 =>
