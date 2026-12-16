@@ -27,6 +27,7 @@
 	(up-set-target-object search-remote c: 0)
 =>
 	(up-get-point position-object enemy-x)
+	(up-get-object-data object-data-garrison-count tc-garrison)
 	(set-goal enemy-tc-seen 1))
 ; Until it's seen, guess the far side of the map.
 (defrule

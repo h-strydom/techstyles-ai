@@ -5,8 +5,13 @@
 (defconst shots-per-kill 7)         ; archers sent at one target; 7 kill a villager in one volley
 (defconst party-radius 12)          ; archers this close to the middle of the group fight with it
 (defconst look-radius 14)           ; how far from the group it looks for targets
-(defconst town-center-reach 10)     ; nobody stays this close to the enemy's town centre
+(defconst town-center-reach 8)      ; nobody stays this close to the enemy's town centre
 (defconst target-min-from-tc 7)     ; targets closer than this to their town centre are left alone
+(defconst dive-party 999)           ; a group this big goes in under an empty town centre
+(defconst dive-foes 3)              ; but not with more enemy soldiers around than this
+(defconst dive-garrison 3)          ; or more people inside than this: each one is another arrow
+(defconst dive-losses 5)            ; out again after losing this many
+(defconst dive-rest 60)             ; and no new dive for this long
 (defconst ring-radius 14)           ; how far from their town centre the group walks around it
 (defconst ring-step 10)             ; tiles per step around the ring
 (defconst home-radius 30)           ; enemies this close to our town centre are raiding us
@@ -41,6 +46,10 @@
 (defconst refresh 61)               ; 1 every few seconds: archers already shooting also get a new target
 (defconst skirmishers 62)
 (defconst raiders-at-tc 63)
+(defconst tc-garrison 64)
+(defconst diving 65)                ; 1 while the group may go in under the town centre
+(defconst dive-size 66)             ; the group's size when it went in, less the losses it may take
+(defconst target-min 67)
 
 (defconst home-x 70)
 (defconst home-y 71)
@@ -68,6 +77,7 @@
 (defconst walk-timer 3)
 (defconst refresh-timer 4)
 (defconst report-timer 5)
+(defconst dive-timer 6)
 
 ; Group flags, kept on the units themselves
 (defconst front-group 1)
@@ -88,6 +98,7 @@
 (defconst object-data-index -1)
 (defconst object-data-id 0)
 (defconst object-data-action 5)
+(defconst object-data-garrison-count 18)
 (defconst object-data-distance 44)
 (defconst object-data-group-flag 73)
 (defconst position-opposite 1)
