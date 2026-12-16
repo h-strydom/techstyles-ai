@@ -43,5 +43,6 @@ switched off at a time.
 | `20261216-235620` and `20261216-235846`, stopped | `ac86ef8`, `22096f5` | Clicks at 7:25 to 7:48. The game ignored our spot for the camp, so it became an experiment of its own ([14](014-lumber-camp.md)). Poseidon's villagers marched off with the army, because nothing said which units are soldiers in the Dark Age: fixed. |
 | `20261217-000759`, 2 matches | `50297f4` | Clicks at 7:32, 7:39, 7:40 and 7:50. |
 | `20261217-001913`, 2 matches | `51e2244` | Clicks at 7:55 to 8:05: worse. Sending people from food to wood at 350 food meant waiting 25 to 33 seconds for the last of the 500. Now at 470. |
+| `20261217-010116`, 2 matches | `41b08e0` | Clicks at 7:28, 7:28, 7:29 and 7:40: 7:31 on average. Everyone drops off just before the click ([experiment 16](016-which-opening.md) showed where the time went). |
 
 ## Result
