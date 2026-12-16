@@ -27,6 +27,8 @@
 	(enable-timer push-timer push-seconds)
 	(up-modify-goal enemy-scouts g:- raid-peak)
 	(up-modify-goal enemy-scouts c:max 0)
+	(up-modify-goal need g:- raid-peak)
+	(up-modify-goal need c:max 0)
 	(up-chat-data-to-self "front: a raid of %d is over, push" g: raid-peak))
 (defrule
 	(goal tick 1)
@@ -50,6 +52,71 @@
 	(up-modify-goal sum c:* 2)
 	(up-modify-goal sum c:min 16)
 	(up-modify-goal launch g:max sum))
+; After a lost fight: too few to win go home, join the others, and leave again when there are enough. Not four at a time.
+; What it takes slowly goes down, because it may have been their whole army.
+(defrule
+	(goal tick 1)
+	(up-compare-goal need >= 1)
+	(up-timer-status need-timer != timer-running)
+=>
+	(up-modify-goal need c:- 1)
+	(disable-timer need-timer)
+	(enable-timer need-timer 30))
+(defrule
+	(goal tick 1)
+	(goal raiding 0)
+	(up-compare-goal front-size g:< need)
+=>
+	(up-modify-goal launch g:max need))
+(defrule
+	(goal tick 1)
+	(goal raiding 0)
+	(up-compare-goal front-size >= 1)
+	(up-compare-goal front-size g:< need)
+	(up-timer-status retreat-timer == timer-running)
+=>
+	(up-full-reset-search)
+	(up-find-local g: front-a c: 120)
+	(up-find-local g: front-b c: 120)
+	(up-remove-objects search-local object-data-group-flag != front-group)
+	(up-create-group 0 0 c: front-group)
+	(up-modify-group-flag 0 c: front-group)
+	(disable-timer retreat-timer)
+	(up-chat-data-to-self "front: home, until there are %d" g: need))
+; Whoever isn't in a party belongs near the army's buildings.
+(defrule
+	(goal tick 1)
+	(goal raiding 0)
+	(up-compare-goal raiders <= 0)
+	(up-timer-status gather-timer != timer-running)
+=>
+	(disable-timer gather-timer)
+	(enable-timer gather-timer 3)
+	(up-full-reset-search)
+	(up-set-target-point home-x)
+	(up-filter-distance c: 24 c: -1)
+	(up-find-local g: front-a c: 40)
+	(up-find-local g: front-b c: 40)
+	(up-remove-objects search-local object-data-group-flag == front-group)
+	(up-remove-objects search-local object-data-group-flag == front-group-2)
+	(up-get-search-state local-total)
+	(up-modify-goal strays g:= local-total))
+(defrule
+	(goal tick 1)
+	(up-compare-goal strays >= 1)
+=>
+	(set-goal strays 0)
+	(up-target-point army-x action-move -1 stance-defensive))
+(defrule
+	(goal tick 1)
+=>
+	(up-full-reset-search)
+	(up-find-local g: front-a c: 40)
+	(up-find-local g: front-b c: 40)
+	(up-remove-objects search-local object-data-group-flag == front-group)
+	(up-remove-objects search-local object-data-group-flag == front-group-2)
+	(up-get-search-state local-total)
+	(up-modify-goal waiting-archers g:= local-total))
 (defrule
 	(goal tick 1)
 	(up-compare-goal waiting-archers g:>= launch)

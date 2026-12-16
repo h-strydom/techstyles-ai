@@ -82,6 +82,9 @@
 (defrule
 	(current-age >= feudal-age)
 	(unit-type-count-total villager g:< villagers-max)
+(or	(goal saving 0)
+(or	(food-amount < 800)
+	(gold-amount < 200)))
 	(can-train villager)
 =>
 	(train villager))

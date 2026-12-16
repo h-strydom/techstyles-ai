@@ -113,6 +113,16 @@
 	(up-chat-data-to-self "second: pull back from power %d" g: foe-power-2))
 (defrule
 	(goal tick 1)
+	(goal raiding 0)
+	(up-compare-goal front-size-2 >= 1)
+	(up-compare-goal foe-power-2 g:> my-power-2)
+=>
+	(up-modify-goal sum-2 g:= foe-power-2)
+	(up-modify-goal sum-2 c:/ 80)
+	(up-modify-goal sum-2 c:min 30)
+	(up-modify-goal need g:max sum-2))
+(defrule
+	(goal tick 1)
 	(goal raiding 1)
 	(up-timer-status retreat-timer-2 == timer-running)
 	(up-timer-status camp-timer-2 == timer-running)
