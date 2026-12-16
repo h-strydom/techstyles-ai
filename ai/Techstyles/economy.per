@@ -105,18 +105,31 @@
 ; The order is given directly, because the game's own helpers come too late.
 (defrule
 	(goal tick 1)
+	(goal helpers-wait 0)
 	(dropsite-min-distance live-boar >= 0)
 	(dropsite-min-distance live-boar <= 8)
 =>
 	(up-request-hunters c: 7)
+	(set-goal boar-near 0))
+; That distance is often wrong, and then everyone leaves for a boar that's still far away. With helpers-wait we measure it
+; ourselves, and nobody goes before the boar is really here.
+(defrule
+	(goal tick 1)
+	(goal helpers-wait 1)
+	(current-age <= feudal-age)
+=>
+	(set-goal boar-near 0))
+(defrule
+	(goal tick 1)
+	(goal boar-near 0)
+=>
 	(up-full-reset-search)
 	(set-strategic-number sn-focus-player-number 0)
 	(up-set-target-point home-x)
 	(up-filter-distance c: -1 c: 8)
 	(up-find-remote c: boar-class c: 1)
 	(up-modify-sn sn-focus-player-number g:= enemy-number)
-	(up-get-search-state local-total)
-	(set-goal boar-near 0))
+	(up-get-search-state local-total))
 (defrule
 	(goal tick 1)
 	(goal boar-near 0)
