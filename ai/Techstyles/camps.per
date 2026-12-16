@@ -1,4 +1,5 @@
-; Where the first lumber camp goes: our side of the nearest real wood. The game may well pick the far side.
+; Where the first lumber camp goes: our side of the nearest real wood. The game likes to pick the far side, and ignores a
+; spot of ours. But it keeps to a largest distance, so we find the near edge and allow nothing beyond it.
 ; It looks ring by ring, from the town centre outwards, for a tree with many others around it. A lone tree isn't a wood.
 (defrule
 	(true)
@@ -44,9 +45,6 @@
 	(up-compare-goal trees-around >= wood-size)
 	(up-compare-goal scan-from g:< spot-distance)
 =>
-	(up-modify-goal spot-x g:= tree-x)
-	(up-modify-goal spot-y g:= tree-y)
-	(up-lerp-tiles spot-x home-x c: 2)
 	(up-modify-goal spot-distance g:= scan-from)
 	(up-chat-data-to-self "camp: a wood %d tiles away" g: spot-distance))
 ; On to the next tree, and after a few trees to the next ring. Back to the start at the end, or when nothing nearer is left:
@@ -76,8 +74,14 @@
 	(up-pending-objects c: lumber-camp <= 0)
 	(can-build lumber-camp)
 =>
-	(set-strategic-number sn-placement-zone-size 2)
-	(up-set-target-point spot-x)
-	(up-build place-point 0 c: lumber-camp)
-	(set-strategic-number sn-placement-zone-size 20)
-	(up-chat-data-to-self "camp: built %d tiles away" g: spot-distance))
+	(up-modify-goal scan-to g:= spot-distance)
+	(up-modify-goal scan-to c:+ camp-slack)
+	(up-modify-sn sn-lumber-camp-max-distance g:= scan-to)
+	(build lumber-camp)
+	(up-chat-data-to-self "camp: no further than %d tiles" g: scan-to))
+; Later camps can go further out again.
+(defrule
+	(building-type-count lumber-camp >= 1)
+=>
+	(set-strategic-number sn-lumber-camp-max-distance 0)
+	(disable-self))

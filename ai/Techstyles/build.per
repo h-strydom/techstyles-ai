@@ -1,5 +1,37 @@
 ; Does what openings.per asks for: buildings, soldiers and technologies, in the order they matter.
 
+; A building that's asked for but not there yet comes before farms, camps and soldiers: small things would otherwise eat the
+; wood for it again and again.
+(defrule
+	(true)
+=>
+	(set-goal building-due 0))
+(defrule
+	(building-type-count-total barracks g:< want-barracks)
+	(building-available barracks)
+=>
+	(set-goal building-due 1))
+(defrule
+	(building-type-count-total stable g:< want-stables)
+	(building-available stable)
+=>
+	(set-goal building-due 1))
+(defrule
+	(building-type-count-total archery-range g:< want-ranges)
+	(building-available archery-range)
+=>
+	(set-goal building-due 1))
+(defrule
+	(building-type-count-total blacksmith g:< want-blacksmith)
+	(building-available blacksmith)
+=>
+	(set-goal building-due 1))
+(defrule
+	(building-type-count-total castle g:< want-castles)
+	(building-available castle)
+=>
+	(set-goal building-due 1))
+
 ; --- Buildings --------------------------------------------------------------------------------------------------------
 (defrule
 	(building-type-count-total barracks g:< want-barracks)

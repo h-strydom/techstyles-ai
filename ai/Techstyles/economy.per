@@ -370,6 +370,8 @@
 
 (defrule
 	(housing-headroom < 5)
+(or	(up-compare-goal phase != 2)
+	(building-type-count-total barracks >= 1))
 	(population-headroom > 0)
 	(up-pending-objects c: house <= 0)
 	(can-build house)
@@ -385,6 +387,9 @@
 	(dropsite-min-distance wood < 60)
 	(up-pending-objects c: lumber-camp <= 0)
 	(building-type-count-total lumber-camp < 8)
+(or	(building-type-count-total lumber-camp < 1)
+(or	(up-compare-goal phase != 2)
+	(building-type-count-total barracks >= 1)))
 	(can-build lumber-camp)
 =>
 	(build lumber-camp))
@@ -402,6 +407,11 @@
 	(dropsite-min-distance gold < 60)
 	(up-pending-objects c: mining-camp <= 0)
 	(building-type-count-total mining-camp < 4)
+(or	(goal building-due 0)
+(or	(building-type-count-total mining-camp < 1)
+	(wood-amount >= 275)))
+(or	(up-compare-goal phase != 2)
+	(building-type-count-total barracks >= 1))
 	(can-build mining-camp)
 =>
 	(build mining-camp))
