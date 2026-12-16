@@ -46,3 +46,23 @@ switched off at a time.
 | `20261217-010116`, 2 matches | `41b08e0` | Clicks at 7:28, 7:28, 7:29 and 7:40: 7:31 on average. Everyone drops off just before the click ([experiment 16](016-which-opening.md) showed where the time went). |
 
 ## Result
+
+Batch `20261217-012546`, [data](data/012-opening.csv), version `f415660`, 20 openings on the ten tuning maps, against
+the version of [experiment 16](016-which-opening.md).
+
+| | Average | Worst | Pass mark | |
+|---|---|---|---|---|
+| Feudal click | 7:42 | 8:29 | 7:30, never after 8:10 | failed by 12 s |
+| Town centre stands still | 34 s | 55 s | 15 s | failed |
+| Without room | 0.3 s | 3 s | 0 | nearly |
+| Boars not brought in | 0 | 0 | 0 | passed |
+| Villagers lost | 0.2 | 2 | 0 | failed |
+| Idle seconds per villager | 1.2 s | 1.8 s | 5 s | passed |
+| Furthest camp from its resource | 0.5 tiles | 1 tile | 2 tiles | passed |
+| Unspent at the click | 123 | 170 | 100 | failed |
+
+The last drop-off made the click 10 seconds sooner (-18 to -3), on 16 of 20 openings.
+
+**What's next:** in 9 of 20 openings she then waited 10 to 30 seconds with 480 to 497 food. The rule only called in people who carry 3 or
+more, and right after a drop-off nobody does. Below 50 missing, everyone now brings in whatever they have. Switching off one
+part at a time waits for that.

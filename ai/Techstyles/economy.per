@@ -156,7 +156,7 @@
 	(current-age == dark-age)
 	(unit-type-count villager g:>= feudal-at)
 	(food-amount >= 330)
-	(food-amount < 500)
+	(food-amount < 450)
 	(up-research-status c: feudal-age-research < research-pending)
 	(up-timer-status drop-timer != timer-running)
 =>
@@ -164,6 +164,34 @@
 	(disable-timer drop-timer)
 	(enable-timer drop-timer 12)
 	(up-chat-data-to-self "food: %d, all of it in for the click" g: villagers))
+; Only a few missing: then one each will do, from everyone.
+(defrule
+	(goal tick 1)
+	(current-age == dark-age)
+	(unit-type-count villager g:>= feudal-at)
+	(food-amount >= 450)
+	(food-amount < 500)
+	(up-compare-goal last-food < 450)
+=>
+	(disable-timer drop-timer))
+(defrule
+	(goal tick 1)
+	(current-age == dark-age)
+	(unit-type-count villager g:>= feudal-at)
+	(food-amount >= 450)
+	(food-amount < 500)
+	(up-research-status c: feudal-age-research < research-pending)
+	(up-timer-status drop-timer != timer-running)
+=>
+	(up-drop-resources food c: 1)
+	(disable-timer drop-timer)
+	(enable-timer drop-timer 9)
+	(up-get-fact food-amount 0 last-food)
+	(up-chat-data-to-self "food: %d, only a few missing" g: last-food))
+(defrule
+	(goal tick 1)
+=>
+	(up-get-fact food-amount 0 last-food))
 (defrule
 	(current-age == dark-age)
 	(unit-type-count villager < first-boar)
