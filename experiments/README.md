@@ -26,6 +26,21 @@ fighting and not only at economy? And does what it learns hold on maps and oppon
 - **Written down first.** Each experiment states its question and its pass mark before the matches are played.
   Failures stay in.
 
+## Arms race
+
+Defending against a bad raider proves little, so our AIs are each other's sparring partners. Poseidon raids with scouts,
+Artemis defends; when one gets better, the other has to catch up.
+
+- **One side changes at a time.** The other is frozen, so a better result has one cause.
+- **Old versions stay in.** A new defender plays every earlier raider, and the other way round, not only the latest.
+  Otherwise the two can go in circles, each forgetting how to beat last month's trick.
+- **A new version is kept** when it beats the latest opponent beyond luck, and isn't beyond-luck worse against any
+  older one.
+- **Outsiders judge.** Naga and the built-in AI are never tuned against in these rounds. They show whether the two are
+  getting better at the game or only at each other.
+- **Each side has its own score.** Raider: villagers killed, time they couldn't work, scouts lost. Defender: the same,
+  turned around.
+
 ## What these tests can't say
 
 - Drills are played at 8 times normal speed. An AI may react later in game time than at normal speed, so anything we keep

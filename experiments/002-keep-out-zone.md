@@ -35,7 +35,7 @@ traced, 11 or 12 people went inside and it killed 4 or 5 archers in about ten se
 as if nobody ever went inside, but only because Artemis never came that close.
 
 **Kept:** no zone around a guess, and the boar fix, which worked (no villagers lost at home). **Undone:** 8 tiles; it's 10
-again. Trees and other people in the way make 10 the practical edge, though the town centre's range is shorter on paper.
+again.
 
 **Seen on the way:** archers only see about 6 tiles. Late in that match 10 to 15 villagers worked within 14 tiles of her
 and she walked past. That's experiment 4.
