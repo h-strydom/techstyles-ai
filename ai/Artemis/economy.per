@@ -51,6 +51,12 @@
 (defrule
 	(current-age == dark-age)
 	(unit-type-count-total villager >= 22)
+	(can-research ri-loom)
+=>
+	(research ri-loom))
+(defrule
+	(current-age == dark-age)
+	(unit-type-count-total villager >= 22)
 	(can-research feudal-age)
 =>
 	(research feudal-age))
@@ -60,11 +66,12 @@
 	(can-research castle-age)
 =>
 	(research castle-age))
+
+; A boar near the town centre: the villager who lured it needs help, or it kills them.
 (defrule
-	(unit-type-count villager >= 14)
-	(can-research ri-loom)
+	(dropsite-min-distance live-boar < 5)
 =>
-	(research ri-loom))
+	(up-request-hunters c: 7))
 
 ; --- Buildings --------------------------------------------------------------------------------------------------------
 (defrule
@@ -160,26 +167,30 @@
 =>
 	(train archer-line))
 
-; --- Technologies -----------------------------------------------------------------------------------------------------
+; --- Technologies: only with food to spare, villagers come first ------------------------------------------------------
 (defrule
 	(current-age >= feudal-age)
+	(food-amount >= 150)
 	(can-research ri-double-bit-axe)
 =>
 	(research ri-double-bit-axe))
 (defrule
 	(current-age >= feudal-age)
 	(unit-type-count archer-line >= 4)
+	(food-amount >= 200)
 	(can-research ri-fletching)
 =>
 	(research ri-fletching))
 (defrule
 	(building-type-count farm >= 3)
+	(food-amount >= 150)
 	(can-research ri-horse-collar)
 =>
 	(research ri-horse-collar))
 (defrule
 	(current-age >= feudal-age)
 	(unit-type-count villager >= 30)
+	(food-amount >= 250)
 	(can-research ri-wheel-barrow)
 =>
 	(research ri-wheel-barrow))
