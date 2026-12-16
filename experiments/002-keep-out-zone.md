@@ -17,3 +17,25 @@ villager losses and idle time, not by the attack.
 - no more own soldiers lost under the town centre, beyond luck
 
 ## Result
+
+Averages over the ten tuning maps at 8 times speed. Version `357ff18`. "Before" in
+[data/002-archers-attack.csv](data/002-archers-attack.csv) is experiment 1's Artemis.
+
+| `archers-attack` | Experiment 1 | This version | Difference, 95% range | Maps better / worse / same |
+|---|---|---|---|---|
+| Enemy villagers killed | 6.5 | 6.8 | -2.6 to +3.0 | 5 / 3 / 2 |
+| Own soldiers lost | **1.8** | 12.5 | +8.0 to +13.6 | 0 / 10 / 0 |
+| Own soldiers lost under the town centre | **0.4** | 11.6 | +8.5 to +14.0 | 0 / 10 / 0 |
+| Own villagers lost | 1.0 | **0.0** | -1.8 to -0.2 | 4 / 0 / 6 |
+
+**Verdict: failed.** No more villagers killed, and over ten archers more lost per match, on every map.
+
+**Why:** the built-in AI does hide its villagers when archers come within the town centre's range. In the one match we
+traced, 11 or 12 people went inside and it killed 4 or 5 archers in about ten seconds, twice. In experiment 1 it looked
+as if nobody ever went inside, but only because Artemis never came that close.
+
+**Kept:** no zone around a guess, and the boar fix, which worked (no villagers lost at home). **Undone:** 8 tiles; it's 10
+again. Trees and other people in the way make 10 the practical edge, though the town centre's range is shorter on paper.
+
+**Seen on the way:** archers only see about 6 tiles. Late in that match 10 to 15 villagers worked within 14 tiles of her
+and she walked past. That's experiment 4.

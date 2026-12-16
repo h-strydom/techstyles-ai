@@ -38,5 +38,6 @@ fighting and not only at economy? And does what it learns hold on maps and oppon
 | # | Question | Answer |
 |---|---|---|
 | [1](001-first-version.md) | Does Artemis use a big lead better than Naga, and defend as well? | Attack far better; defence failed on a boar hunt |
-| [2](002-keep-out-zone.md) | Does a smaller keep-out zone, only around a town centre she has seen, kill more? | running |
-| [3](003-dive.md) | Should a big group go in under an empty town centre? | planned |
+| [2](002-keep-out-zone.md) | Does a smaller keep-out zone, only around a town centre she has seen, kill more? | No: ten more archers lost per match |
+| [3](003-dive.md) | Should a big group go in under an empty town centre? | running |
+| [4](004-visit-camps.md) | Should she look for villagers at their camps? | running |

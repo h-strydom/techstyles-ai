@@ -5,7 +5,7 @@
 (defconst shots-per-kill 7)         ; archers sent at one target; 7 kill a villager in one volley
 (defconst party-radius 12)          ; archers this close to the middle of the group fight with it
 (defconst look-radius 14)           ; how far from the group it looks for targets
-(defconst town-center-reach 8)      ; nobody stays this close to the enemy's town centre
+(defconst town-center-reach 10)     ; nobody stays this close to the enemy's town centre
 (defconst target-min-from-tc 7)     ; targets closer than this to their town centre are left alone
 (defconst dive-party 999)           ; a group this big goes in under an empty town centre
 (defconst dive-foes 3)              ; but not with more enemy soldiers around than this
@@ -14,6 +14,8 @@
 (defconst dive-rest 60)             ; and no new dive for this long
 (defconst ring-radius 14)           ; how far from their town centre the group walks around it
 (defconst ring-step 10)             ; tiles per step around the ring
+(defconst visit-camps 0)            ; 1: look for villagers at their camps and mills; 0: only walk the ring
+(defconst camp-seconds 14)          ; on to the next camp after this long without a target
 (defconst home-radius 30)           ; enemies this close to our town centre are raiding us
 (defconst flee-radius 6)            ; villagers this close to a raider run inside
 (defconst flee-seconds 10)          ; they come out again after this long, if it's clear
@@ -50,6 +52,8 @@
 (defconst diving 65)                ; 1 while the group may go in under the town centre
 (defconst dive-size 66)             ; the group's size when it went in, less the losses it may take
 (defconst target-min 67)
+(defconst camps 68)                 ; enemy camps and mills she knows, away from the town centre
+(defconst camp 69)                  ; the one she's going to, counted from 0
 
 (defconst home-x 70)
 (defconst home-y 71)
@@ -65,6 +69,13 @@
 (defconst raid-y 81)
 (defconst old-x 82)
 (defconst old-y 83)
+(defconst camp-x 84)
+(defconst camp-y 85)
+(defconst half-way-x 86)
+(defconst half-way-y 87)
+(defconst half-way-distance 88)
+(defconst camps-on 94)
+(defconst camp-distance 89)
 
 (defconst local-total 90)           ; up-get-search-state fills these four
 (defconst local-last 91)
@@ -78,6 +89,7 @@
 (defconst refresh-timer 4)
 (defconst report-timer 5)
 (defconst dive-timer 6)
+(defconst camp-timer 7)
 
 ; Group flags, kept on the units themselves
 (defconst front-group 1)
