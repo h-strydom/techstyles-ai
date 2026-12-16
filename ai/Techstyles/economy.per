@@ -1,7 +1,7 @@
 ; Gatherers, villagers, ages, houses and camps: the same for every AI.
 
 ; --- Who gathers what -------------------------------------------------------------------------------------------------
-; In the Dark Age: the first 6 on sheep, then some on wood, then food again, then the rest on wood.
+; In the Dark Age: the first 7 on sheep and the boar, then some on wood, then food again, then the rest on wood.
 ; wood-wanted, gold-wanted and stone-wanted are numbers of villagers; everyone else is on food.
 (defrule
 	(goal tick 1)
@@ -16,7 +16,7 @@
 	(set-goal gold-wanted 0)
 	(set-goal stone-wanted 0)
 	(up-modify-goal wood-wanted g:= villagers)
-	(up-modify-goal wood-wanted c:- 6)
+	(up-modify-goal wood-wanted c:- 7)
 	(up-modify-goal wood-wanted c:max 0)
 	(up-modify-goal wood-wanted g:min dark-wood)
 	(up-modify-goal half g:= dark-food)
@@ -150,6 +150,20 @@
 	(enable-timer drop-timer drop-seconds))
 
 ; When to lure. Until then there's no hunting at all: a lure group too big for us should block it too, but doesn't.
+; The last of the food for the click is in people's hands: they bring in whatever they have.
+(defrule
+	(goal tick 1)
+	(current-age == dark-age)
+	(unit-type-count villager g:>= feudal-at)
+	(food-amount >= 330)
+	(food-amount < 500)
+	(up-research-status c: feudal-age-research < research-pending)
+	(up-timer-status drop-timer != timer-running)
+=>
+	(up-drop-resources food c: last-drop)
+	(disable-timer drop-timer)
+	(enable-timer drop-timer 12)
+	(up-chat-data-to-self "food: %d, all of it in for the click" g: villagers))
 (defrule
 	(current-age == dark-age)
 	(unit-type-count villager < first-boar)
