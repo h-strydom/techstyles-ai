@@ -148,6 +148,7 @@
 (defconst army-y 189)
 (defconst forward 190)              ; tiles from the town centre towards the enemy
 (defconst raid-peak 191)            ; the most raiders at once in the raid that's going on
+(defconst houses 192)
 (defconst building-due 183)         ; 1: the opening wants a building we haven't started yet
 (defconst fighters 172)             ; 1 archers, 2 scouts, 3 infantry, 4 knights
 
@@ -165,6 +166,7 @@
 (defconst lure-timer 11)
 (defconst scout-timer 12)
 (defconst push-timer 13)
+(defconst house-timer 14)
 
 ; Group flags, kept on the units themselves
 (defconst front-group 1)
@@ -217,3 +219,4 @@
 (defconst stance-aggressive 0)
 (defconst stance-defensive 1)
 (defconst timer-running 2)
+(defconst timer-disabled 0)

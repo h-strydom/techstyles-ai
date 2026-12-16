@@ -376,6 +376,29 @@
 	(up-assign-builders c: house c: -1)
 	(disable-self))
 
+; An order for a house can get stuck: the game says it's coming, and nobody builds it (experiment 15). When there has been
+; no room to speak of for too long, the order is cleared and given again.
+(defrule
+	(goal tick 1)
+(or	(housing-headroom >= 3)
+	(population-headroom <= 0))
+=>
+	(disable-timer house-timer))
+(defrule
+	(goal tick 1)
+	(housing-headroom < 3)
+	(population-headroom > 0)
+	(up-timer-status house-timer == timer-disabled)
+=>
+	(enable-timer house-timer house-seconds))
+(defrule
+	(timer-triggered house-timer)
+=>
+	(up-get-fact building-type-count-total house houses)
+	(up-chat-data-to-self "house: stuck, cleared; houses: %d" g: houses)
+	(up-reset-placement c: house)
+	(build house)
+	(disable-timer house-timer))
 (defrule
 	(housing-headroom < 5)
 (or	(up-compare-goal phase != 2)
