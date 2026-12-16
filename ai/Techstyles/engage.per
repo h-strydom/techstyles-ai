@@ -154,6 +154,14 @@
 	(goal refresh 0)
 =>
 	(up-remove-objects search-local object-data-action == actionid-attack))
+; With enemies close, whoever is reloading is busy stepping back.
+(defrule
+	(goal tick 1)
+	(goal kiting 1)
+	(up-compare-goal engaged >= 1)
+	(up-compare-goal melee-front >= 1)
+=>
+	(up-remove-objects search-local object-data-next-attack > 300))
 (defrule
 	(goal tick 1)
 	(up-compare-goal engaged >= 1)

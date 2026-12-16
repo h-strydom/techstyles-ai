@@ -55,33 +55,74 @@
 	(up-clean-search search-remote object-data-id search-order-asc)
 	(up-get-search-state local-total)
 	(up-modify-goal camps g:= remote-total))
+; Then the gold closest to their town centre, camp or no camp, and last once around on the ring: that finds new places.
+(defrule
+	(goal targets -1)
+=>
+	(up-modify-goal places g:= camps)
+	(up-modify-goal places c:+ 2))
 ; On to the next one when she's there and nobody is, or when the way there takes too long.
 (defrule
 	(goal targets -1)
-	(up-compare-goal camps >= 1)
 	(up-compare-goal camp-distance <= 5)
 =>
 	(disable-timer camp-timer))
 (defrule
 	(goal targets -1)
-	(up-compare-goal camps >= 1)
+	(goal enemy-tc-seen 1)
+	(goal camps-on 1)
+	(up-compare-goal distance-to-enemy <= 30)
 	(up-timer-status camp-timer != timer-running)
 =>
-	(set-goal camp-distance 99)
 	(up-modify-goal camp c:+ 1)
 	(disable-timer camp-timer)
 	(enable-timer camp-timer camp-seconds))
 (defrule
 	(goal targets -1)
-	(up-compare-goal camps >= 1)
 =>
-	(up-modify-goal camp g:mod camps))
+	(set-goal camp-distance 99)
+	(set-goal place-known 0)
+	(up-modify-goal camp g:mod places))
 (defrule
 	(goal targets -1)
-	(up-compare-goal camps >= 1)
+	(up-compare-goal camp g:< camps)
 	(up-set-target-object search-remote g: camp)
 =>
-	(up-get-point position-object camp-x)
+	(set-goal place-known 1)
+	(up-get-point position-object camp-x))
+(defrule
+	(goal targets -1)
+	(goal enemy-tc-seen 1)
+	(goal camps-on 1)
+	(up-compare-goal distance-to-enemy <= 30)
+	(up-compare-goal camp g:== camps)
+=>
+	(up-full-reset-search)
+	(set-strategic-number sn-focus-player-number 0)
+	(up-filter-status c: 3 c: 0)
+	(up-find-resource c: gold c: 240)
+	(up-set-target-point enemy-x)
+	(up-remove-objects search-remote object-data-distance g:< min-from-tc)
+	(up-remove-objects search-remote object-data-distance > 30)
+	(up-clean-search search-remote object-data-distance search-order-asc)
+	(up-get-search-state local-total)
+	(up-modify-goal gold-seen g:= remote-total)
+	(up-modify-sn sn-focus-player-number g:= enemy-number)
+	(up-chat-data-to-self "patrol: to the gold, %d seen" g: gold-seen))
+(defrule
+	(goal targets -1)
+	(goal enemy-tc-seen 1)
+	(goal camps-on 1)
+	(up-compare-goal distance-to-enemy <= 30)
+	(up-compare-goal camp g:== camps)
+	(up-set-target-object search-remote c: 0)
+=>
+	(set-goal place-known 1)
+	(up-get-point position-object camp-x))
+(defrule
+	(goal targets -1)
+	(goal place-known 1)
+=>
 	(up-modify-goal ring-x g:= camp-x)
 	(up-modify-goal ring-y g:= camp-y)
 	(up-modify-goal half-way-x g:= group-x)
@@ -95,7 +136,7 @@
 ; The straight way leads under the town centre: go around it.
 (defrule
 	(goal targets -1)
-	(up-compare-goal camps >= 1)
+	(goal place-known 1)
 	(up-compare-goal half-way-distance < 12)
 	(up-compare-goal camp-distance > 10)
 =>

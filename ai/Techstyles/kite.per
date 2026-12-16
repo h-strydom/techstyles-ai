@@ -1,0 +1,132 @@
+; Kiting: archers step back while they reload and stand only to shoot, against everyone who has to get close to hit.
+; It looks at the first three of them. The arrow leaves a moment after the attack starts, so nobody moves right away.
+(defrule
+	(true)
+=>
+	(set-goal melee 0))
+
+; --- The group -------------------------------------------------------------------------------------------------------
+(defrule
+	(goal kiting 1)
+	(up-compare-goal front-size >= 1)
+	(up-timer-status retreat-timer != timer-running)
+=>
+	(up-full-reset-search)
+	(up-set-target-point group-x)
+	(up-filter-distance c: -1 c: 10)
+	(up-find-remote c: infantry-class c: 40)
+	(up-find-remote c: cavalry-class c: 40)
+	(up-find-remote c: scout-class c: 40)
+	(up-set-target-point group-x)
+	(up-clean-search search-remote object-data-distance search-order-asc)
+	(up-remove-objects search-remote object-data-index >= 3)
+	(up-get-search-state local-total)
+	(up-modify-goal melee g:= remote-total))
+(defrule
+	(up-compare-goal melee >= 1)
+	(up-set-target-object search-remote c: 0)
+=>
+	(up-get-point position-object melee-x)
+	(up-modify-goal kite-x g:= group-x)
+	(up-modify-goal kite-y g:= group-y)
+	(up-lerp-tiles kite-x melee-x c: -4)
+	(up-bound-point kite-x kite-x)
+	(up-reset-filters)
+	(up-set-target-point melee-x)
+	(up-filter-distance c: -1 c: 5)
+	(up-find-local c: archery-class c: 40)
+	(up-find-local c: cavalry-archer-class c: 40)
+	(up-remove-objects search-local object-data-next-attack > 300)
+	(up-remove-objects search-local object-data-action == actionid-attack)
+	(up-get-search-state local-total))
+(defrule
+	(up-compare-goal melee >= 1)
+	(up-compare-goal local-total >= 1)
+=>
+	(up-target-objects 0 action-default -1 stance-defensive))
+(defrule
+	(up-compare-goal melee >= 1)
+=>
+	(up-reset-search 1 1 0 0)
+	(up-reset-filters)
+	(up-set-target-point melee-x)
+	(up-filter-distance c: -1 c: 5)
+	(up-find-local c: archery-class c: 40)
+	(up-find-local c: cavalry-archer-class c: 40)
+	(up-remove-objects search-local object-data-next-attack <= 500)
+	(up-remove-objects search-local object-data-next-attack > kite-from)
+	(up-get-search-state local-total))
+(defrule
+	(up-compare-goal melee >= 1)
+	(up-compare-goal local-total >= 1)
+=>
+	(up-target-point kite-x action-move -1 stance-defensive)
+	(up-modify-goal kited c:+ 1))
+(defrule
+	(true)
+=>
+	(up-modify-goal melee-front g:= melee)
+	(set-goal melee 0))
+
+; --- At home: back towards the town centre ---------------------------------------------------------------------------
+(defrule
+	(goal kiting 1)
+	(up-compare-goal raiders >= 1)
+=>
+	(up-full-reset-search)
+	(up-set-target-point home-x)
+	(up-filter-distance c: -1 c: home-radius)
+	(up-find-remote c: infantry-class c: 40)
+	(up-find-remote c: cavalry-class c: 40)
+	(up-find-remote c: scout-class c: 40)
+	(up-set-target-point home-x)
+	(up-clean-search search-remote object-data-distance search-order-asc)
+	(up-remove-objects search-remote object-data-index >= 3)
+	(up-get-search-state local-total)
+	(up-modify-goal melee g:= remote-total))
+(defrule
+	(up-compare-goal melee >= 1)
+	(up-set-target-object search-remote c: 0)
+=>
+	(up-get-point position-object melee-x)
+	(up-modify-goal kite-x g:= home-x)
+	(up-modify-goal kite-y g:= home-y)
+	(up-bound-point kite-x kite-x)
+	(up-reset-filters)
+	(up-set-target-point melee-x)
+	(up-filter-distance c: -1 c: 5)
+	(up-find-local c: archery-class c: 40)
+	(up-find-local c: cavalry-archer-class c: 40)
+	(up-remove-objects search-local object-data-next-attack > 300)
+	(up-remove-objects search-local object-data-action == actionid-attack)
+	(up-get-search-state local-total))
+(defrule
+	(up-compare-goal melee >= 1)
+	(up-compare-goal local-total >= 1)
+=>
+	(up-target-objects 0 action-default -1 stance-defensive))
+(defrule
+	(up-compare-goal melee >= 1)
+=>
+	(up-reset-search 1 1 0 0)
+	(up-reset-filters)
+	(up-set-target-point melee-x)
+	(up-filter-distance c: -1 c: 5)
+	(up-find-local c: archery-class c: 40)
+	(up-find-local c: cavalry-archer-class c: 40)
+	(up-remove-objects search-local object-data-next-attack <= 500)
+	(up-remove-objects search-local object-data-next-attack > kite-from)
+	(up-get-search-state local-total))
+(defrule
+	(up-compare-goal melee >= 1)
+	(up-compare-goal local-total >= 1)
+=>
+	(up-target-point kite-x action-move -1 stance-defensive)
+	(up-modify-goal kited c:+ 1))
+
+(defrule
+	(goal tick 1)
+	(up-compare-goal kited >= 20)
+=>
+	(up-chat-data-to-self "kite: %d steps back" g: kited)
+	(set-goal kited 0))
