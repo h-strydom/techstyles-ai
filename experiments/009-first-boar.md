@@ -25,3 +25,11 @@ If both pass, the one with the earlier click stays. If they're closer than exper
 The baseline lost only 4 villagers in 20 openings, so 20 more can't show a drop, even to zero.
 
 ## Result
+
+**First try, void.** Batches `20261216-225602` (villager 7) and `20261216-231225` (villager 10), version `d20becd`. The
+switch didn't work: in both, the first lure still went out with 4 or 5 villagers in most openings, as without it. So they
+tested nothing, and their numbers aren't a verdict on the question. We found out by checking when each lure began, which
+from now on happens in one match before a batch is played.
+
+The switch now turns hunting off altogether until there are enough villagers. Both versions are played again, with the
+same pass mark.

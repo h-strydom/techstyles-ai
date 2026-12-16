@@ -90,16 +90,20 @@
 =>
 	(research castle-age))
 
-; When to lure. A lure group that's too big for us blocks new lures, but not help with one that's going on.
+; When to lure. Until then there's no hunting at all: a lure group too big for us should block it too, but doesn't.
 (defrule
 	(current-age == dark-age)
 	(unit-type-count villager < first-boar)
 =>
-	(set-strategic-number sn-minimum-boar-lure-group-size 99))
+	(set-strategic-number sn-enable-boar-hunting 0)
+	(set-strategic-number sn-minimum-number-hunters 0)
+	(set-strategic-number sn-maximum-hunt-drop-distance -2))
 (defrule
 	(unit-type-count villager >= first-boar)
 =>
-	(set-strategic-number sn-minimum-boar-lure-group-size 1))
+	(set-strategic-number sn-enable-boar-hunting 2)
+	(set-strategic-number sn-minimum-number-hunters 1)
+	(set-strategic-number sn-maximum-hunt-drop-distance 30))
 
 ; A boar near the town centre: the villager who lured it needs help, or it kills them.
 ; The order is given directly, because the game's own helpers come too late.

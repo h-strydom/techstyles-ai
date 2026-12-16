@@ -48,6 +48,8 @@ Rules that keep it honest:
   that isn't a finding. For the opening that's 13 seconds on the Feudal click ([experiment 6](006-opening.md)).
 - **Many numbers, some luck.** With a 95% range, about 1 in 20 rows looks like a real change by accident. Only the rows
   named in the pass mark decide; the others are leads for the next experiment.
+- **Check that the change happens.** One match first, to see in the recording that the new behaviour is really there.
+  [Experiment 9](009-first-boar.md) lost two batches to a switch that did nothing.
 - **No extra maps until it passes.** How many maps we play is fixed beforehand. More maps means a new experiment.
 - **Checked on unseen maps.** What passes on the tuning maps is played once on the held-out maps before we call it done.
 
