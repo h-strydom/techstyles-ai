@@ -85,6 +85,25 @@ Strategies against each other, old versions included, to find patterns no one th
 Where a civilization really plays differently, it gets its own settings: the Chinese start, for example, with extra
 villagers and less food.
 
+## Research: how far does the script language go?
+
+The AIs are written in the game's own AI script. It runs for everyone without extra software, but it has no loops, no lists and
+no path finding. Walls, good spots for buildings and careful micro would be easier in a full language. AoE2Control has Lua
+for that, but then an AI only plays with that program running, and in multiplayer only with cheats on.
+
+The question: where does the script really hold us back, and by how much? Three jobs, each done both ways and measured on the
+same maps or drills:
+
+| Job | Measured by |
+|---|---|
+| Walls for opening 5: close every gap around the base | gaps left, wood spent, minute it's closed |
+| Where camps go | tiles from the near edge of the wood ([experiment 14](experiments/014-lumber-camp.md) is the script's result) |
+| Kiting | soldiers killed for each archer lost ([experiment 17](experiments/017-kiting.md) is the script's result) |
+
+If Lua wins by a lot, there are three ways on: play in Lua, let Lua do the sums and hand the answers to the script, or, since we
+know the maps beforehand, do the sums outside the game and write them into the AI for that map. The last one needs no
+extra software while playing.
+
 ## Parked until stage 2
 
 A first version of the fighting rules exists and beats what we compared it with (experiments 1 to 4). It works, but
