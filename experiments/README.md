@@ -82,5 +82,8 @@ Artemis defends; when one gets better, the other has to catch up.
 | [3](003-dive.md) | Should a big group go in under an empty town centre? | No: nine more archers lost per match, on all ten maps |
 | [4](004-visit-camps.md) | Should she look for villagers at their camps? | Can't tell yet: looks better, needs more maps |
 | [5](005-arms-race-round-1.md) | Is Poseidon a better raider than the built-in AI? | planned |
-| [6](006-opening.md) | Is the opening as clean as the standard build order? | planned |
+| [6](006-opening.md) | Is the opening as clean as the standard build order? | running |
 | [7](007-the-way-back.md) | Does going back the way they came save wedged groups? | planned |
+| [8](008-training-queue.md) | Does a villager waiting in the queue keep the town centre busy? | planned |
+| [9](009-first-boar.md) | When should the first boar be lured? | planned |
+| [10](010-hide-from-the-boar.md) | Does going inside save the villager a boar is after? | planned |

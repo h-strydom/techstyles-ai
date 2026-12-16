@@ -90,6 +90,17 @@
 =>
 	(research castle-age))
 
+; When to lure. A lure group that's too big for us blocks new lures, but not help with one that's going on.
+(defrule
+	(current-age == dark-age)
+	(unit-type-count villager < first-boar)
+=>
+	(set-strategic-number sn-minimum-boar-lure-group-size 99))
+(defrule
+	(unit-type-count villager >= first-boar)
+=>
+	(set-strategic-number sn-minimum-boar-lure-group-size 1))
+
 ; A boar near the town centre: the villager who lured it needs help, or it kills them.
 ; The order is given directly, because the game's own helpers come too late.
 (defrule
@@ -114,6 +125,7 @@
 =>
 	(set-goal boar-near 1)
 	(up-get-point position-object boar-x)
+	(up-get-object-data object-data-target-id boar-prey)
 	(up-set-target-point boar-x)
 	(up-reset-filters)
 	(up-filter-distance c: -1 c: 12)
@@ -122,6 +134,7 @@
 	(up-remove-objects search-local object-data-index >= 8)
 	(up-remove-objects search-local object-data-action == actionid-attack)
 	(up-remove-objects search-local object-data-action == actionid-hunt)
+	(up-remove-objects search-local object-data-action == actionid-enter)
 	(up-get-search-state local-total))
 (defrule
 	(goal tick 1)
@@ -129,6 +142,34 @@
 	(up-compare-goal local-total >= 1)
 =>
 	(up-target-objects 1 action-default -1 -1))
+
+; Whoever the boar is after goes inside once they're hurt. A boar whose target is gone lets go, and they live.
+(defrule
+	(goal tick 1)
+	(goal boar-near 1)
+	(up-compare-goal boar-prey >= 0)
+=>
+	(up-full-reset-search)
+	(up-add-object-by-id search-local g: boar-prey)
+	(up-remove-objects search-local object-data-hitpoints > hide-health)
+	(up-remove-objects search-local object-data-action == actionid-enter)
+	(up-get-search-state local-total))
+(defrule
+	(goal tick 1)
+	(goal boar-near 1)
+	(up-compare-goal boar-prey >= 0)
+	(up-compare-goal local-total >= 1)
+	(up-set-target-by-id g: home-tc-id)
+=>
+	(up-target-objects 1 action-garrison -1 -1)
+	(disable-timer hide-timer)
+	(enable-timer hide-timer 8)
+	(up-chat-data-to-self "boar: %d goes inside" g: boar-prey))
+(defrule
+	(timer-triggered hide-timer)
+=>
+	(up-ungarrison c: town-center)
+	(disable-timer hide-timer))
 (defrule
 	(goal tick 1)
 =>
