@@ -94,3 +94,4 @@ Artemis defends; when one gets better, the other has to catch up.
 | [12](012-nineteen-villagers.md) | How close do we get to a 19-villager build order? | being checked |
 | [13](013-find-the-sheep.md) | Does scouting around home first find all the sheep? | planned |
 | [14](014-lumber-camp.md) | Can we keep the lumber camp on our side of the wood? | Yes, by choosing the spot ourselves |
+| [15](015-stuck-house.md) | Why did an AI stop at 14 villagers, and does clearing the order fix it? | being checked |
