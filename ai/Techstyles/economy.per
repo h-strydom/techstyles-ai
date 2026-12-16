@@ -1,7 +1,7 @@
 ; Gatherers, villagers, ages, houses and camps: the same for every AI.
 
 ; --- Who gathers what -------------------------------------------------------------------------------------------------
-; The standard opening, by number of villagers: 6 on sheep, 4 on wood, 7 on boar and berries, then wood again.
+; The build order in PLAN.md, by number of villagers: 6 on sheep, 3 on wood, 8 more on food, then wood again.
 ; wood-wanted and gold-wanted are numbers of villagers; everyone else is on food.
 (defrule
 	(goal tick 1)
@@ -16,14 +16,14 @@
 =>
 	(up-modify-goal wood-wanted g:= villagers)
 	(up-modify-goal wood-wanted c:- 6)
-	(up-modify-goal wood-wanted c:min 4))
+	(up-modify-goal wood-wanted c:min opening-wood))
 (defrule
 	(goal tick 1)
 	(current-age == dark-age)
-	(up-compare-goal villagers >= 18)
+	(up-compare-goal villagers > opening-villagers)
 =>
 	(up-modify-goal wood-wanted g:= villagers)
-	(up-modify-goal wood-wanted c:- 13))
+	(up-modify-goal wood-wanted c:- opening-food))
 (defrule
 	(goal tick 1)
 	(current-age == dark-age)
@@ -89,6 +89,24 @@
 	(can-research castle-age)
 =>
 	(research castle-age))
+
+; Sheep walk to the town centre as soon as they're ours, so nobody kills them out in the open.
+(defrule
+	(goal tick 1)
+	(current-age == dark-age)
+=>
+	(up-full-reset-search)
+	(up-set-target-point home-x)
+	(up-filter-distance c: 4 c: -1)
+	(up-find-local c: livestock-class c: 20)
+	(up-remove-objects search-local object-data-idling == 0)
+	(up-get-search-state local-total))
+(defrule
+	(goal tick 1)
+	(current-age == dark-age)
+	(up-compare-goal local-total >= 1)
+=>
+	(up-target-point home-x action-move -1 -1))
 
 ; When to lure. Until then there's no hunting at all: a lure group too big for us should block it too, but doesn't.
 (defrule
@@ -193,6 +211,24 @@
 	(set-goal boar-near -1))
 
 ; --- Buildings --------------------------------------------------------------------------------------------------------
+; The start: two houses at once, two villagers on one and the third on the other. Then they all go to the sheep.
+(defrule
+	(true)
+=>
+	(up-assign-builders c: house c: 3)
+	(disable-self))
+(defrule
+	(current-age == dark-age)
+	(building-type-count-total house < 2)
+	(can-build house)
+=>
+	(build house))
+(defrule
+	(building-type-count house >= 2)
+=>
+	(up-assign-builders c: house c: -1)
+	(disable-self))
+
 (defrule
 	(housing-headroom < 5)
 	(population-headroom > 0)
@@ -212,7 +248,7 @@
 	(build lumber-camp))
 (defrule
 	(resource-found food)
-	(unit-type-count villager >= 9)
+	(unit-type-count villager >= mill-villagers)
 	(building-type-count-total mill < 1)
 	(can-build mill)
 =>

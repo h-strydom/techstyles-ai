@@ -20,3 +20,7 @@ killed at the town centre.
 - the Feudal click isn't later, beyond luck
 
 ## Result
+
+**Stopped after two matches**, batch `20261216-232844`, version `d20becd`. The user pointed out that the opening it tested
+was about to be replaced, so the rest would have told us nothing new. No verdict. The switch is tested again on top of the
+new opening.

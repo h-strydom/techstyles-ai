@@ -90,6 +90,6 @@ Artemis defends; when one gets better, the other has to catch up.
 | [8](008-training-queue.md) | Does a villager waiting in the queue keep the town centre busy? | running |
 | [9](009-first-boar.md) | When should the first boar be lured? | running |
 | [10](010-hide-from-the-boar.md) | Does going inside save the villager a boar is after? | on hold: needs a drill |
-| [11](011-helpers-wait.md) | Should helpers stay at work until the boar has arrived? | running |
+| [11](011-helpers-wait.md) | Should helpers stay at work until the boar has arrived? | stopped: tested again on the new opening |
 | [12](012-nineteen-villagers.md) | How close do we get to a 19-villager build order? | planned |
 | [13](013-find-the-sheep.md) | Does scouting around home first find all the sheep? | planned |

@@ -27,10 +27,15 @@
 (defconst spearman-weight 100)      ; and an enemy spearman
 (defconst retreat-seconds 12)       ; how long it pulls back from a lost fight
 
-; Economy
-(defconst feudal-villagers 21)      ; click up to the Feudal Age with this many villagers
-(defconst advance-wood 10)          ; villagers on wood while going up
-(defconst advance-gold 3)           ; and on gold
+; The opening: PLAN.md has the build order. Numbers are villagers.
+(defconst opening-wood 3)           ; on wood after the first 6 went to sheep
+(defconst opening-food 14)          ; then on food up to this many
+(defconst opening-villagers 17)     ; the two together: everyone after that goes to wood
+(defconst mill-villagers 11)        ; the mill goes up with this many
+(defconst dark-age-farms 99)        ; and farms before the Feudal Age only with this many: so, none
+(defconst feudal-villagers 19)      ; click up to the Feudal Age with this many
+(defconst advance-wood 12)          ; on wood while going up
+(defconst advance-gold 2)           ; and on gold
 (defconst feudal-wood 10)           ; villagers on wood in the Feudal Age; everyone else is on food
 (defconst feudal-gold 7)            ; and on gold
 (defconst castle-villagers 35)      ; click up to the Castle Age with this many villagers
