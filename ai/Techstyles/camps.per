@@ -1,0 +1,83 @@
+; Where the first lumber camp goes: our side of the nearest real wood. The game may well pick the far side.
+; It looks ring by ring, from the town centre outwards, for a tree with many others around it. A lone tree isn't a wood.
+(defrule
+	(true)
+=>
+	(set-goal scan-from 9)
+	(set-goal scan-tree 0)
+	(set-goal spot-distance 99)
+	(disable-self))
+(defrule
+	(building-type-count-total lumber-camp < 1)
+	(goal own-camp-spot 1)
+=>
+	(up-modify-goal scan-to g:= scan-from)
+	(up-modify-goal scan-to c:+ 2)
+	(set-goal trees-around 0)
+	(up-full-reset-search)
+	(set-strategic-number sn-focus-player-number 0)
+	(up-set-target-point home-x)
+	(up-filter-distance g: scan-from g: scan-to)
+	(up-find-remote c: tree-class c: 40)
+	(up-clean-search search-remote object-data-distance search-order-asc)
+	(up-get-search-state local-total)
+	(up-modify-goal trees g:= remote-total)
+	(up-modify-sn sn-focus-player-number g:= enemy-number))
+(defrule
+	(building-type-count-total lumber-camp < 1)
+	(goal own-camp-spot 1)
+	(up-compare-goal trees g:> scan-tree)
+	(up-set-target-object search-remote g: scan-tree)
+=>
+	(up-get-point position-object tree-x)
+	(up-full-reset-search)
+	(set-strategic-number sn-focus-player-number 0)
+	(up-set-target-point tree-x)
+	(up-filter-distance c: -1 c: 4)
+	(up-find-remote c: tree-class c: 40)
+	(up-get-search-state local-total)
+	(up-modify-goal trees-around g:= remote-total)
+	(up-modify-sn sn-focus-player-number g:= enemy-number))
+(defrule
+	(building-type-count-total lumber-camp < 1)
+	(goal own-camp-spot 1)
+	(up-compare-goal trees-around >= wood-size)
+	(up-compare-goal scan-from g:< spot-distance)
+=>
+	(up-modify-goal spot-x g:= tree-x)
+	(up-modify-goal spot-y g:= tree-y)
+	(up-lerp-tiles spot-x home-x c: 2)
+	(up-modify-goal spot-distance g:= scan-from)
+	(up-chat-data-to-self "camp: a wood %d tiles away" g: spot-distance))
+; On to the next tree, and after a few trees to the next ring. Back to the start at the end, or when nothing nearer is left:
+; the scout may have found more by then.
+(defrule
+	(building-type-count-total lumber-camp < 1)
+	(goal own-camp-spot 1)
+=>
+	(up-modify-goal scan-tree c:+ 3))
+(defrule
+(or	(up-compare-goal scan-tree g:>= trees)
+	(up-compare-goal scan-tree >= 12))
+=>
+	(set-goal scan-tree 0)
+	(up-modify-goal scan-from c:+ 2))
+(defrule
+(or	(up-compare-goal scan-from >= 35)
+	(up-compare-goal scan-from g:>= spot-distance))
+=>
+	(set-goal scan-from 9)
+	(set-goal scan-tree 0))
+(defrule
+	(goal own-camp-spot 1)
+	(up-compare-goal spot-distance < 99)
+	(unit-type-count villager >= 7)
+	(building-type-count-total lumber-camp < 1)
+	(up-pending-objects c: lumber-camp <= 0)
+	(can-build lumber-camp)
+=>
+	(set-strategic-number sn-placement-zone-size 2)
+	(up-set-target-point spot-x)
+	(up-build place-point 0 c: lumber-camp)
+	(set-strategic-number sn-placement-zone-size 20)
+	(up-chat-data-to-self "camp: built %d tiles away" g: spot-distance))

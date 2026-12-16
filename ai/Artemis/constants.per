@@ -1,15 +1,10 @@
 ; ---------------------------------------------------------------------------------------------------------------------
 ; Things to tune. Distances are in tiles, times in game seconds.
 ; ---------------------------------------------------------------------------------------------------------------------
-(defconst front-class 900)          ; the soldiers that attack, by class number: 900 is archers. The rest stay home
-(defconst launch-size 8)            ; archers at home before they leave as a group
-(defconst shots-per-kill 7)         ; archers sent at one target; 7 kill a villager in one volley
+(defconst opening 2)                ; which of the openings in Techstyles\openings.per it plays
 (defconst party-radius 12)          ; archers this close to the middle of the group fight with it
 (defconst look-radius 14)           ; how far from the group it looks for targets
-(defconst threat-radius 14)         ; how far from the group enemy soldiers count in "can we win this?"
-(defconst villagers-first 0)        ; 1: hit villagers before soldiers
 (defconst town-center-reach 10)     ; nobody stays this close to the enemy's town centre
-(defconst target-min-from-tc 7)     ; targets closer than this to their town centre are left alone
 (defconst stuck-limit 6)            ; seconds of being sent out again before the group gives up on that side
 (defconst dive-party 999)           ; a group this big goes in under an empty town centre
 (defconst dive-foes 3)              ; but not with more enemy soldiers around than this
@@ -18,27 +13,14 @@
 (defconst dive-rest 60)             ; and no new dive for this long
 (defconst ring-radius 14)           ; how far from their town centre the group walks around it
 (defconst ring-step 10)             ; tiles per step around the ring
-(defconst visit-camps 0)            ; 1: look for villagers at their camps and mills; 0: only walk the ring
 (defconst camp-seconds 14)          ; on to the next camp after this long without a target
 (defconst home-radius 30)           ; enemies this close to our town centre are raiding us
 (defconst flee-radius 6)            ; villagers this close to a raider run inside
 (defconst flee-seconds 10)          ; they come out again after this long, if it's clear
-(defconst skirmisher-weight 180)    ; how many percent of an archer an enemy skirmisher counts for
-(defconst spearman-weight 100)      ; and an enemy spearman
 (defconst retreat-seconds 12)       ; how long it pulls back from a lost fight
 
-; The opening: PLAN.md has the build order. Numbers are villagers.
-(defconst opening-wood 3)           ; on wood after the first 6 went to sheep
-(defconst opening-food 14)          ; then on food up to this many
-(defconst opening-villagers 17)     ; the two together: everyone after that goes to wood
+; The first minutes. Numbers are villagers.
 (defconst mill-villagers 11)        ; the mill goes up with this many
-(defconst dark-age-farms 99)        ; and farms before the Feudal Age only with this many: so, none
-(defconst feudal-villagers 19)      ; click up to the Feudal Age with this many
-(defconst advance-wood 12)          ; on wood while going up
-(defconst advance-gold 2)           ; and on gold
-(defconst feudal-wood 10)           ; villagers on wood in the Feudal Age; everyone else is on food
-(defconst feudal-gold 7)            ; and on gold
-(defconst castle-villagers 35)      ; click up to the Castle Age with this many villagers
 (defconst training-queue 1)         ; units waiting behind the one being trained
 (defconst first-boar 7)             ; villagers before the first boar is lured
 (defconst hide-health 18)           ; whoever a boar is after first goes inside at this much health: 18 is one hit, 0 is off
@@ -51,3 +33,5 @@
 (defconst sheep-first 1)            ; 1: the scout circles our own town centre before it goes to the enemy
 (defconst near-ring 10)             ; the first circle, in tiles from the town centre
 (defconst far-ring 21)              ; and the second
+(defconst near-wood 1)              ; 1: the first lumber camp goes on our side of the nearest wood, 0: where the game likes
+(defconst wood-size 10)             ; trees within 4 tiles that make it a wood

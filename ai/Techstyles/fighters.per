@@ -1,0 +1,66 @@
+; What each kind of soldier does when it attacks. The opening says which kind it is with the goal fighters.
+
+; Archers: keep their distance, win by numbers.
+(defrule
+	(goal tick 1)
+	(goal fighters 1)
+=>
+	(set-goal front-a archery-class)
+	(set-goal front-b cavalry-archer-class)
+	(set-goal launch 8)
+	(set-goal shots 7)
+	(set-goal threat-radius 14)
+	(set-goal skirm-weight 180)
+	(set-goal spear-weight 100)
+	(set-goal raiding 0)
+	(set-goal min-from-tc 7)
+	(set-goal camps-on 0))
+; Scouts: after villagers, away from spearmen.
+(defrule
+	(goal tick 1)
+	(goal fighters 2)
+=>
+	(set-goal front-a scout-class)
+	(set-goal front-b no-class)
+	(set-goal launch 3)
+	(set-goal shots 5)
+	(set-goal threat-radius 7)
+	(set-goal skirm-weight 40)
+	(set-goal spear-weight 250)
+	(set-goal raiding 1)
+	(set-goal min-from-tc 9)
+	(set-goal camps-on 1))
+; Militia and men-at-arms: villagers away from the town centre, and buildings on the way up.
+(defrule
+	(goal tick 1)
+	(goal fighters 3)
+=>
+	(set-goal front-a infantry-class)
+	(set-goal front-b no-class)
+	(set-goal launch 3)
+	(set-goal shots 3)
+	(set-goal threat-radius 7)
+	(set-goal skirm-weight 50)
+	(set-goal spear-weight 60)
+	(set-goal raiding 1)
+	(set-goal min-from-tc 9)
+	(set-goal camps-on 1))
+; Knights: after villagers too, but they can take a fight.
+(defrule
+	(goal tick 1)
+	(goal fighters 4)
+=>
+	(set-goal front-a cavalry-class)
+	(set-goal front-b scout-class)
+	(set-goal launch 4)
+	(set-goal shots 4)
+	(set-goal threat-radius 8)
+	(set-goal skirm-weight 25)
+	(set-goal spear-weight 120)
+	(set-goal raiding 1)
+	(set-goal min-from-tc 8)
+	(set-goal camps-on 1))
+(defrule
+	(goal tick 1)
+=>
+	(up-modify-sn sn-number-tasked-units g:= shots))

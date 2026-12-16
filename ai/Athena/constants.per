@@ -1,0 +1,37 @@
+; ---------------------------------------------------------------------------------------------------------------------
+; Things to tune. Distances are in tiles, times in game seconds.
+; ---------------------------------------------------------------------------------------------------------------------
+(defconst opening 3)                ; which of the openings in Techstyles\openings.per it plays
+(defconst party-radius 12)          ; archers this close to the middle of the group fight with it
+(defconst look-radius 14)           ; how far from the group it looks for targets
+(defconst town-center-reach 10)     ; nobody stays this close to the enemy's town centre
+(defconst stuck-limit 6)            ; seconds of being sent out again before the group gives up on that side
+(defconst dive-party 999)           ; a group this big goes in under an empty town centre
+(defconst dive-foes 3)              ; but not with more enemy soldiers around than this
+(defconst dive-garrison 3)          ; or more people inside than this: each one is another arrow
+(defconst dive-losses 5)            ; out again after losing this many
+(defconst dive-rest 60)             ; and no new dive for this long
+(defconst ring-radius 14)           ; how far from their town centre the group walks around it
+(defconst ring-step 10)             ; tiles per step around the ring
+(defconst camp-seconds 14)          ; on to the next camp after this long without a target
+(defconst home-radius 30)           ; enemies this close to our town centre are raiding us
+(defconst flee-radius 6)            ; villagers this close to a raider run inside
+(defconst flee-seconds 10)          ; they come out again after this long, if it's clear
+(defconst retreat-seconds 12)       ; how long it pulls back from a lost fight
+
+; The first minutes. Numbers are villagers.
+(defconst mill-villagers 11)        ; the mill goes up with this many
+(defconst training-queue 1)         ; units waiting behind the one being trained
+(defconst first-boar 7)             ; villagers before the first boar is lured
+(defconst hide-health 18)           ; whoever a boar is after first goes inside at this much health: 18 is one hit, 0 is off
+(defconst hide-health-later 11)     ; and the next ones at this much: two hits. They don't go back to the boar either
+(defconst boar-helpers-wait 1)      ; 1: villagers help with a boar only once it's within 8 tiles of the town centre
+(defconst drop-food 8)              ; out of food: villagers who carry this much bring it in
+(defconst drop-seconds 8)           ; and again after this long, if there's still none
+(defconst second-boar 12)           ; villagers before we lure the second boar ourselves. 99: leave it to the game
+(defconst lure-seconds 60)          ; after this long a lure is over, and if the boar's still alive we try again
+(defconst sheep-first 1)            ; 1: the scout circles our own town centre before it goes to the enemy
+(defconst near-ring 10)             ; the first circle, in tiles from the town centre
+(defconst far-ring 21)              ; and the second
+(defconst near-wood 1)              ; 1: the first lumber camp goes on our side of the nearest wood, 0: where the game likes
+(defconst wood-size 10)             ; trees within 4 tiles that make it a wood

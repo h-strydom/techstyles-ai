@@ -1,51 +1,48 @@
 ; Gatherers, villagers, ages, houses and camps: the same for every AI.
 
 ; --- Who gathers what -------------------------------------------------------------------------------------------------
-; The build order in PLAN.md, by number of villagers: 6 on sheep, 3 on wood, 8 more on food, then wood again.
-; wood-wanted and gold-wanted are numbers of villagers; everyone else is on food.
+; In the Dark Age: the first 6 on sheep, then some on wood, then food again, then the rest on wood.
+; wood-wanted, gold-wanted and stone-wanted are numbers of villagers; everyone else is on food.
 (defrule
 	(goal tick 1)
 =>
-	(up-get-fact unit-type-count villager villagers)
-	(set-goal wood-wanted 0)
-	(set-goal gold-wanted 0))
+	(up-modify-goal wood-wanted g:= count-wood)
+	(up-modify-goal gold-wanted g:= count-gold)
+	(up-modify-goal stone-wanted g:= count-stone))
 (defrule
 	(goal tick 1)
-	(current-age == dark-age)
-	(up-compare-goal villagers >= 7)
+	(goal phase 1)
 =>
+	(set-goal gold-wanted 0)
+	(set-goal stone-wanted 0)
 	(up-modify-goal wood-wanted g:= villagers)
 	(up-modify-goal wood-wanted c:- 6)
-	(up-modify-goal wood-wanted c:min opening-wood))
+	(up-modify-goal wood-wanted c:max 0)
+	(up-modify-goal wood-wanted g:min dark-wood)
+	(up-modify-goal half g:= dark-food)
+	(up-modify-goal half g:+ dark-wood))
 (defrule
 	(goal tick 1)
-	(current-age == dark-age)
-	(up-compare-goal villagers > opening-villagers)
+	(goal phase 1)
+	(up-compare-goal villagers g:> half)
 =>
 	(up-modify-goal wood-wanted g:= villagers)
-	(up-modify-goal wood-wanted c:- opening-food))
+	(up-modify-goal wood-wanted g:- dark-food))
+; A bigger economy: shares instead of numbers.
 (defrule
 	(goal tick 1)
-	(current-age == dark-age)
-	(up-research-status c: feudal-age-research >= research-pending)
-=>
-	(set-goal wood-wanted advance-wood)
-	(set-goal gold-wanted advance-gold))
-(defrule
-	(goal tick 1)
-	(current-age >= feudal-age)
-=>
-	(set-goal wood-wanted feudal-wood)
-	(set-goal gold-wanted feudal-gold))
-; A bigger economy keeps the same shape.
-(defrule
-	(goal tick 1)
+	(up-compare-goal phase >= 3)
 	(up-compare-goal villagers >= 36)
 =>
 	(up-modify-goal wood-wanted g:= villagers)
-	(up-modify-goal wood-wanted c:/ 3)
+	(up-modify-goal wood-wanted g:* share-wood)
+	(up-modify-goal wood-wanted c:/ 100)
 	(up-modify-goal gold-wanted g:= villagers)
-	(up-modify-goal gold-wanted c:/ 4))
+	(up-modify-goal gold-wanted g:* share-gold)
+	(up-modify-goal gold-wanted c:/ 100)
+	(up-modify-goal stone-wanted g:= villagers)
+	(up-modify-goal stone-wanted g:* share-stone)
+	(up-modify-goal stone-wanted c:/ 100))
 (defrule
 	(goal tick 1)
 	(up-compare-goal villagers >= 1)
@@ -54,41 +51,63 @@
 	(up-modify-goal wood-wanted g:/ villagers)
 	(up-modify-goal gold-wanted c:* 100)
 	(up-modify-goal gold-wanted g:/ villagers)
+	(up-modify-goal stone-wanted c:* 100)
+	(up-modify-goal stone-wanted g:/ villagers)
 	(set-goal food-wanted 100)
 	(up-modify-goal food-wanted g:- wood-wanted)
 	(up-modify-goal food-wanted g:- gold-wanted)
+	(up-modify-goal food-wanted g:- stone-wanted)
+	(up-modify-goal food-wanted c:max 0)
 	(up-modify-sn sn-food-gatherer-percentage g:= food-wanted)
 	(up-modify-sn sn-wood-gatherer-percentage g:= wood-wanted)
 	(up-modify-sn sn-gold-gatherer-percentage g:= gold-wanted)
-	(set-strategic-number sn-stone-gatherer-percentage 0))
+	(up-modify-sn sn-stone-gatherer-percentage g:= stone-wanted))
 
 ; --- Villagers and ages -----------------------------------------------------------------------------------------------
 ; In the Dark Age it stops at the number to click up with, so Loom and the Feudal Age aren't stuck in the queue.
 (defrule
-	(unit-type-count-total villager < 60)
-(or	(current-age >= feudal-age)
-	(unit-type-count-total villager < feudal-villagers))
+	(current-age == dark-age)
+	(unit-type-count-total villager g:< feudal-at)
+	(can-train villager)
+=>
+	(train villager))
+(defrule
+	(current-age >= feudal-age)
+	(unit-type-count-total villager g:< villagers-max)
 	(can-train villager)
 =>
 	(train villager))
 (defrule
 	(current-age == dark-age)
-	(unit-type-count-total villager >= feudal-villagers)
+	(goal loom-first 1)
+	(unit-type-count-total villager g:>= feudal-at)
+	(can-research ri-loom)
+=>
+	(research ri-loom))
+(defrule
+	(current-age >= feudal-age)
+	(goal saving 0)
 	(can-research ri-loom)
 =>
 	(research ri-loom))
 (defrule
 	(current-age == dark-age)
-	(unit-type-count-total villager >= feudal-villagers)
+	(unit-type-count-total villager g:>= feudal-at)
 	(can-research feudal-age)
 =>
 	(research feudal-age))
 (defrule
 	(current-age == feudal-age)
-	(unit-type-count villager >= castle-villagers)
+	(goal saving 1)
 	(can-research castle-age)
 =>
 	(research castle-age))
+(defrule
+	(current-age == castle-age)
+	(up-compare-goal villagers >= 80)
+	(can-research imperial-age)
+=>
+	(research imperial-age))
 
 ; Sheep walk to the town centre as soon as they're ours, so nobody kills them out in the open.
 (defrule
@@ -114,7 +133,7 @@
 	(current-age == dark-age)
 	(food-amount < 50)
 	(up-pending-objects c: villager < 1)
-	(unit-type-count-total villager < feudal-villagers)
+	(unit-type-count-total villager g:< feudal-at)
 	(up-timer-status drop-timer != timer-running)
 =>
 	(up-drop-resources food c: drop-food)
@@ -185,6 +204,8 @@
 	(up-remove-objects search-local object-data-index >= 8)
 	(up-remove-objects search-local object-data-target-id g:== boar-id)
 	(up-remove-objects search-local object-data-id g:== lurer)
+	(up-remove-objects search-local object-data-type == lumberjack-man)
+	(up-remove-objects search-local object-data-type == lumberjack-woman)
 	(up-remove-objects search-local object-data-action == actionid-enter)
 	(up-get-search-state local-total))
 (defrule
@@ -358,9 +379,12 @@
 	(resource-found wood)
 	(unit-type-count villager >= 7)
 	(dropsite-min-distance wood > 3)
+(or	(building-type-count-total lumber-camp >= 1)
+(or	(goal own-camp-spot 0)
+	(unit-type-count villager >= 9)))
 	(dropsite-min-distance wood < 60)
 	(up-pending-objects c: lumber-camp <= 0)
-	(building-type-count-total lumber-camp < 4)
+	(building-type-count-total lumber-camp < 8)
 	(can-build lumber-camp)
 =>
 	(build lumber-camp))
@@ -377,7 +401,17 @@
 	(dropsite-min-distance gold > 3)
 	(dropsite-min-distance gold < 60)
 	(up-pending-objects c: mining-camp <= 0)
-	(building-type-count-total mining-camp < 3)
+	(building-type-count-total mining-camp < 4)
+	(can-build mining-camp)
+=>
+	(build mining-camp))
+(defrule
+	(resource-found stone)
+	(strategic-number sn-stone-gatherer-percentage > 0)
+	(dropsite-min-distance stone > 3)
+	(dropsite-min-distance stone < 60)
+	(up-pending-objects c: mining-camp <= 0)
+	(building-type-count-total mining-camp < 5)
 	(can-build mining-camp)
 =>
 	(build mining-camp))

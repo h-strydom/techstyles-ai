@@ -5,9 +5,9 @@ keep the army alive, look after the villagers, and not fall for the same trick t
 
 | AI | Plays | State |
 |---|---|---|
-| **Artemis** | archers | first version: one opening (archer rush) |
-| **Athena** | infantry | not started |
-| **Poseidon** | cavalry | first version: one opening (scout rush), made to test the others' defence |
+| **Artemis** | archers | being built: archer rush |
+| **Athena** | infantry | being built: men-at-arms into archers |
+| **Poseidon** | cavalry | being built: scout rush |
 
 ## Install
 
@@ -27,7 +27,11 @@ Every AI stands on the same base. Defending, fighting and looking after the army
 |---|---|
 | `setup.per` | runs once, at the start |
 | `sense.per` | the time, the enemy, where the town centres are |
-| `economy.per`, `farms.per` | who gathers what, villagers, ages, houses, camps, farms |
+| `openings.per` | **what each opening wants, and when**: a table of numbers, one part per opening |
+| `fighters.per` | how each kind of soldier attacks |
+| `scout.per`, `camps.per` | finding our own sheep and boars; a good spot for the lumber camp |
+| `economy.per`, `farms.per` | who gathers what, villagers, ages, boars, houses, camps, farms |
+| `build.per` | the buildings, soldiers and technologies the opening asked for |
 | `home.per` | defending against raids |
 | `group.per` | soldiers leaving home together, as one group |
 | `engage.per` | when to fight, whom to hit, when to pull back |
@@ -35,13 +39,8 @@ Every AI stands on the same base. Defending, fighting and looking after the army
 | `safety.per` | getting out of the town centre's reach |
 | `ids.per` | names for goals and for the game's own numbers |
 
-What makes Artemis Artemis is in her own folder, and so on for the others:
-
-| `ai/Artemis/` | What's in it |
-|---|---|
-| `constants.per` | **Start here.** The settings worth tuning, with what they do |
-| `buildings.per` | her military buildings |
-| `army.per` | what she trains and researches |
+Every AI can play every opening. Which one, and what else is worth tuning, is in its own folder:
+**start in `ai/Artemis/constants.per`**.
 
 Check your change before you start the game, which stops with an error box at any mistake:
 

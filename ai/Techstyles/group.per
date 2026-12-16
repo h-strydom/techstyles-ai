@@ -5,13 +5,14 @@
 	(goal tick 1)
 =>
 	(up-full-reset-search)
-	(up-find-local c: front-class c: 40)
+	(up-find-local g: front-a c: 40)
+	(up-find-local g: front-b c: 40)
 	(up-remove-objects search-local object-data-group-flag == front-group)
 	(up-get-search-state local-total)
 	(up-modify-goal waiting-archers g:= local-total))
 (defrule
 	(goal tick 1)
-	(up-compare-goal waiting-archers >= launch-size)
+	(up-compare-goal waiting-archers g:>= launch)
 	(up-compare-goal raiders <= 0)
 =>
 	(up-create-group 0 0 c: front-group)
@@ -27,7 +28,8 @@
 	(set-goal engaged 0)
 	(set-goal refresh 0)
 	(up-full-reset-search)
-	(up-find-local c: front-class c: 120)
+	(up-find-local g: front-a c: 120)
+	(up-find-local g: front-b c: 120)
 	(up-remove-objects search-local object-data-group-flag != front-group)
 	(up-set-target-point enemy-x)
 	(up-clean-search search-local object-data-distance search-order-asc)

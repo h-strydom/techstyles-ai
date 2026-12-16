@@ -7,7 +7,8 @@
 	(up-timer-status retreat-timer == timer-running)
 =>
 	(up-full-reset-search)
-	(up-find-local c: front-class c: 120)
+	(up-find-local g: front-a c: 120)
+	(up-find-local g: front-b c: 120)
 	(up-remove-objects search-local object-data-group-flag != front-group)
 	(up-target-point old-trail-x action-move -1 stance-defensive))
 (defrule
@@ -17,7 +18,8 @@
 	(up-compare-goal engaged >= 1)
 =>
 	(up-full-reset-search)
-	(up-find-local c: front-class c: 120)
+	(up-find-local g: front-a c: 120)
+	(up-find-local g: front-b c: 120)
 	(up-remove-objects search-local object-data-group-flag != front-group)
 	(up-set-target-point group-x)
 	(up-remove-objects search-local object-data-distance <= party-radius)
@@ -34,7 +36,8 @@
 	(up-full-reset-search)
 	(up-set-target-point enemy-x)
 	(up-filter-distance c: -1 c: town-center-reach)
-	(up-find-local c: front-class c: 120)
+	(up-find-local g: front-a c: 120)
+	(up-find-local g: front-b c: 120)
 	(up-get-search-state local-total))
 (defrule
 	(goal tick 1)

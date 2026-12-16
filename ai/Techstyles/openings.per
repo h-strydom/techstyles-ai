@@ -1,0 +1,506 @@
+; The openings: what each one wants, and when. The numbers are those of PLAN.md. A table, read from top to bottom every
+; second: what comes later replaces what came before. build.per and economy.per do the work.
+
+; --- Which phase is it? -----------------------------------------------------------------------------------------------
+(defrule
+	(goal tick 1)
+=>
+	(set-goal phase 1)
+	(set-goal saving 0)
+	(up-get-fact unit-type-count villager villagers))
+(defrule
+	(goal tick 1)
+	(up-research-status c: feudal-age-research >= research-pending)
+=>
+	(set-goal phase 2))
+(defrule
+	(goal tick 1)
+	(current-age >= feudal-age)
+=>
+	(set-goal phase 3))
+(defrule
+	(goal tick 1)
+	(up-research-status c: castle-age-research >= research-pending)
+=>
+	(set-goal phase 4))
+(defrule
+	(goal tick 1)
+	(current-age >= castle-age)
+=>
+	(set-goal phase 5))
+(defrule
+	(goal tick 1)
+	(current-age >= imperial-age)
+=>
+	(set-goal phase 6))
+
+; --- The same for every opening, unless it says otherwise -------------------------------------------------------------
+(defrule
+	(goal tick 1)
+=>
+	(set-goal want-barracks 0)
+	(set-goal want-ranges 0)
+	(set-goal want-stables 0)
+	(set-goal want-blacksmith 0)
+	(set-goal want-market 0)
+	(set-goal want-workshops 0)
+	(set-goal want-town-centers 1)
+	(set-goal want-castles 0)
+	(set-goal want-militia 0)
+	(set-goal want-spears 0)
+	(set-goal want-archers 0)
+	(set-goal want-skirms 0)
+	(set-goal want-scouts 0)
+	(set-goal want-knights 0)
+	(set-goal want-cav-archers 0)
+	(set-goal want-unique 0))
+(defrule
+	(goal tick 1)
+=>
+	(set-goal want-farms 0)
+	(set-goal feudal-at 19)
+	(set-goal castle-at 35)
+	(set-goal villagers-max 60)
+	(set-goal dark-wood 3)
+	(set-goal dark-food 14)
+	(set-goal count-wood 10)
+	(set-goal count-gold 0)
+	(set-goal count-stone 0)
+	(set-goal share-wood 33)
+	(set-goal share-gold 25)
+	(set-goal share-stone 0)
+	(set-goal loom-first 1))
+(defrule
+	(goal tick 1)
+	(up-compare-goal phase >= 3)
+=>
+	(set-goal want-farms 22))
+(defrule
+	(goal tick 1)
+	(up-compare-goal phase >= 2)
+=>
+	(set-goal want-barracks 1))
+; From the Castle Age on: a second and third town centre, and villagers until there are a hundred.
+(defrule
+	(goal tick 1)
+	(up-compare-goal phase >= 5)
+=>
+	(set-goal want-town-centers 3)
+	(set-goal villagers-max 100)
+	(set-goal want-farms 40)
+	(set-goal want-blacksmith 1))
+
+; --- 1. Scout rush: a stable the moment the Feudal Age is there, scouts without a break, then knights ------------------
+(defrule
+	(goal tick 1)
+	(goal plan 1)
+	(up-compare-goal phase == 2)
+=>
+	(set-goal count-wood 13))
+(defrule
+	(goal tick 1)
+	(goal plan 1)
+	(up-compare-goal phase >= 2)
+=>
+	(set-goal fighters 2))
+(defrule
+	(goal tick 1)
+	(goal plan 1)
+	(up-compare-goal phase >= 3)
+=>
+	(set-goal want-stables 1)
+	(set-goal want-scouts 8)
+	(set-goal count-wood 8)
+	(set-goal castle-at 32))
+(defrule
+	(goal tick 1)
+	(goal plan 1)
+	(up-compare-goal phase >= 3)
+	(up-compare-goal villagers >= 26)
+=>
+	(set-goal count-gold 5)
+	(set-goal count-wood 9)
+	(set-goal want-blacksmith 1))
+(defrule
+	(goal tick 1)
+	(goal plan 1)
+	(up-compare-goal phase >= 4)
+=>
+	(set-goal count-gold 8)
+	(set-goal want-stables 2)
+	(set-goal share-gold 30)
+	(set-goal share-wood 25))
+(defrule
+	(goal tick 1)
+	(goal plan 1)
+	(up-compare-goal phase >= 5)
+=>
+	(set-goal want-knights 40)
+	(set-goal fighters 4)
+	(set-goal want-scouts 0))
+
+; --- 2. Archer rush: one range, then two, archers without a break -----------------------------------------------------
+(defrule
+	(goal tick 1)
+	(goal plan 2)
+	(up-compare-goal phase >= 1)
+=>
+	(set-goal fighters 1))
+(defrule
+	(goal tick 1)
+	(goal plan 2)
+	(up-compare-goal phase == 2)
+=>
+	(set-goal count-wood 12)
+	(set-goal count-gold 2))
+(defrule
+	(goal tick 1)
+	(goal plan 2)
+	(up-compare-goal phase >= 3)
+=>
+	(set-goal want-ranges 1)
+	(set-goal want-archers 40)
+	(set-goal count-wood 10)
+	(set-goal count-gold 7))
+(defrule
+	(goal tick 1)
+	(goal plan 2)
+	(up-compare-goal phase >= 3)
+	(up-compare-goal villagers >= 23)
+=>
+	(set-goal want-ranges 2)
+	(set-goal want-blacksmith 1))
+(defrule
+	(goal tick 1)
+	(goal plan 2)
+	(up-compare-goal phase >= 5)
+=>
+	(set-goal want-ranges 3)
+	(set-goal want-stables 1))
+
+; --- 3. Men-at-arms into archers: three militia on the way up, the upgrade, then a range --------------------------------
+(defrule
+	(goal tick 1)
+	(goal plan 3)
+	(up-compare-goal phase >= 1)
+=>
+	(set-goal feudal-at 20)
+	(set-goal loom-first 0)
+	(set-goal fighters 3))
+(defrule
+	(goal tick 1)
+	(goal plan 3)
+	(up-compare-goal phase == 1)
+	(up-compare-goal villagers >= 15)
+=>
+	(set-goal want-barracks 1)
+	(set-goal want-militia 3))
+(defrule
+	(goal tick 1)
+	(goal plan 3)
+	(up-compare-goal phase == 2)
+=>
+	(set-goal want-militia 3)
+	(set-goal count-wood 11)
+	(set-goal count-gold 3))
+(defrule
+	(goal tick 1)
+	(goal plan 3)
+	(up-compare-goal phase >= 3)
+=>
+	(set-goal want-militia 3)
+	(set-goal want-ranges 1)
+	(set-goal want-archers 40)
+	(set-goal count-wood 10)
+	(set-goal count-gold 7))
+(defrule
+	(goal tick 1)
+	(goal plan 3)
+	(up-compare-goal phase >= 3)
+	(up-compare-goal villagers >= 24)
+=>
+	(set-goal want-ranges 2)
+	(set-goal want-blacksmith 1)
+	(set-goal want-militia 0))
+(defrule
+	(goal tick 1)
+	(goal plan 3)
+	(up-compare-goal phase >= 3)
+	(unit-type-count archer-line >= 6)
+=>
+	(set-goal fighters 1))
+(defrule
+	(goal tick 1)
+	(goal plan 3)
+	(up-compare-goal phase >= 5)
+=>
+	(set-goal want-ranges 3))
+
+; --- 4. Scouts, then what beats the enemy: skirmishers against archers, otherwise archers, later on horseback ------------
+(defrule
+	(goal tick 1)
+	(goal plan 4)
+	(up-compare-goal phase == 2)
+=>
+	(set-goal count-wood 13))
+(defrule
+	(goal tick 1)
+	(goal plan 4)
+	(up-compare-goal phase >= 2)
+=>
+	(set-goal fighters 2))
+(defrule
+	(goal tick 1)
+	(goal plan 4)
+	(up-compare-goal phase >= 3)
+=>
+	(set-goal want-stables 1)
+	(set-goal want-scouts 5)
+	(set-goal count-wood 9))
+(defrule
+	(goal tick 1)
+	(goal plan 4)
+	(up-compare-goal phase >= 3)
+	(up-compare-goal villagers >= 25)
+=>
+	(set-goal want-ranges 1)
+	(set-goal want-archers 40)
+	(set-goal count-wood 10)
+	(set-goal count-gold 6)
+	(set-goal want-blacksmith 1))
+(defrule
+	(goal tick 1)
+	(goal plan 4)
+	(up-compare-goal phase >= 3)
+	(up-compare-goal villagers >= 25)
+	(up-compare-goal enemy-archers >= 4)
+=>
+	(set-goal want-archers 0)
+	(set-goal want-skirms 40)
+	(set-goal count-gold 2))
+(defrule
+	(goal tick 1)
+	(goal plan 4)
+	(up-compare-goal phase >= 3)
+	(up-compare-goal villagers >= 30)
+=>
+	(set-goal want-ranges 2))
+(defrule
+	(goal tick 1)
+	(goal plan 4)
+	(up-compare-goal phase >= 3)
+	(up-compare-goal shooters >= 6)
+=>
+	(set-goal fighters 1))
+(defrule
+	(goal tick 1)
+	(goal plan 4)
+	(up-compare-goal phase >= 5)
+=>
+	(set-goal want-cav-archers 40)
+	(set-goal want-archers 0)
+	(set-goal want-ranges 3)
+	(set-goal share-gold 30))
+
+; --- 5, 6, 8, 9. Fast castle: the same way up; what follows differs ---------------------------------------------------
+(defrule
+	(goal tick 1)
+	(or	(goal plan 5)
+	(or	(goal plan 6)
+	(or	(goal plan 8)
+	(goal plan 9))))
+	(up-compare-goal phase >= 1)
+=>
+	(set-goal feudal-at 24)
+	(set-goal castle-at 26)
+	(set-goal fighters 4))
+(defrule
+	(goal tick 1)
+	(or	(goal plan 5)
+	(or	(goal plan 6)
+	(or	(goal plan 8)
+	(goal plan 9))))
+	(up-compare-goal phase == 1)
+	(up-compare-goal villagers >= 20)
+=>
+	(set-goal want-farms 4))
+(defrule
+	(goal tick 1)
+	(or	(goal plan 5)
+	(or	(goal plan 6)
+	(or	(goal plan 8)
+	(goal plan 9))))
+	(up-compare-goal phase == 2)
+=>
+	(set-goal count-wood 8)
+	(set-goal count-gold 5)
+	(set-goal want-farms 8))
+(defrule
+	(goal tick 1)
+	(or	(goal plan 5)
+	(or	(goal plan 6)
+	(or	(goal plan 8)
+	(goal plan 9))))
+	(up-compare-goal phase == 3)
+=>
+	(set-goal count-wood 6)
+	(set-goal count-gold 6)
+	(set-goal want-blacksmith 1)
+	(set-goal want-market 1)
+	(set-goal villagers-max 26)
+	(set-goal want-farms 14))
+(defrule
+	(goal tick 1)
+	(or	(goal plan 5)
+	(or	(goal plan 6)
+	(or	(goal plan 8)
+	(goal plan 9))))
+	(up-compare-goal phase == 4)
+=>
+	(set-goal count-wood 8)
+	(set-goal count-gold 7)
+	(set-goal want-farms 16))
+; 5: into a boom, 6: into knights, 9: into a castle and its unique unit.
+(defrule
+	(goal tick 1)
+	(goal plan 5)
+	(up-compare-goal phase >= 5)
+=>
+	(set-goal share-wood 35)
+	(set-goal share-gold 15)
+	(set-goal fighters 4))
+(defrule
+	(goal tick 1)
+	(goal plan 5)
+	(up-compare-goal phase >= 5)
+	(up-compare-goal villagers >= 60)
+=>
+	(set-goal want-stables 3)
+	(set-goal want-knights 60)
+	(set-goal share-gold 30)
+	(set-goal share-wood 25))
+(defrule
+	(goal tick 1)
+	(or	(goal plan 6)
+	(goal plan 8))
+	(up-compare-goal phase == 4)
+=>
+	(set-goal want-stables 2)
+	(set-goal count-gold 9)
+	(set-goal count-wood 6))
+(defrule
+	(goal tick 1)
+	(or	(goal plan 6)
+	(goal plan 8))
+	(up-compare-goal phase >= 5)
+=>
+	(set-goal want-stables 2)
+	(set-goal want-knights 60)
+	(set-goal count-gold 10)
+	(set-goal count-wood 7)
+	(set-goal share-gold 33)
+	(set-goal share-wood 23))
+(defrule
+	(goal tick 1)
+	(or	(goal plan 6)
+	(goal plan 8))
+	(up-compare-goal phase >= 5)
+	(unit-type-count knight-line < 4)
+=>
+	(set-goal want-town-centers 1))
+(defrule
+	(goal tick 1)
+	(goal plan 9)
+	(up-compare-goal phase == 4)
+=>
+	(set-goal count-stone 6)
+	(set-goal count-gold 6)
+	(set-goal count-wood 6))
+(defrule
+	(goal tick 1)
+	(goal plan 9)
+	(up-compare-goal phase >= 5)
+=>
+	(set-goal want-castles 1)
+	(set-goal want-unique 60)
+	(set-goal count-stone 6)
+	(set-goal share-stone 10)
+	(set-goal share-gold 28)
+	(set-goal share-wood 25)
+	(set-goal want-town-centers 2))
+
+; --- 7, 8. Drush: a barracks at four minutes and three militia to keep the enemy busy -------------------------------------
+(defrule
+	(goal tick 1)
+	(or	(goal plan 7)
+	(goal plan 8))
+	(up-compare-goal phase >= 1)
+=>
+	(set-goal dark-wood 4)
+	(set-goal loom-first 0))
+(defrule
+	(goal tick 1)
+	(or	(goal plan 7)
+	(goal plan 8))
+	(up-compare-goal phase <= 2)
+	(up-compare-goal villagers >= 10)
+=>
+	(set-goal want-barracks 1)
+	(set-goal want-militia 3)
+	(set-goal fighters 3))
+(defrule
+	(goal tick 1)
+	(goal plan 7)
+	(up-compare-goal phase >= 1)
+=>
+	(set-goal feudal-at 21)
+	(set-goal dark-food 15)
+	(set-goal castle-at 36))
+(defrule
+	(goal tick 1)
+	(goal plan 7)
+	(up-compare-goal phase == 2)
+=>
+	(set-goal count-wood 11)
+	(set-goal count-gold 4))
+(defrule
+	(goal tick 1)
+	(goal plan 7)
+	(up-compare-goal phase >= 3)
+=>
+	(set-goal fighters 3)
+	(set-goal want-ranges 2)
+	(set-goal want-archers 40)
+	(set-goal count-wood 10)
+	(set-goal count-gold 7))
+(defrule
+	(goal tick 1)
+	(goal plan 7)
+	(up-compare-goal phase >= 3)
+	(up-compare-goal enemy-archers >= 4)
+=>
+	(set-goal want-archers 0)
+	(set-goal want-skirms 40)
+	(set-goal count-gold 2))
+(defrule
+	(goal tick 1)
+	(goal plan 7)
+	(up-compare-goal phase >= 3)
+	(up-compare-goal villagers >= 25)
+=>
+	(set-goal want-blacksmith 1))
+(defrule
+	(goal tick 1)
+	(goal plan 7)
+	(up-compare-goal phase >= 3)
+	(up-compare-goal shooters >= 6)
+=>
+	(set-goal fighters 1))
+
+; --- Saving up --------------------------------------------------------------------------------------------------------
+(defrule
+	(goal tick 1)
+	(goal phase 3)
+	(up-compare-goal villagers g:>= castle-at)
+=>
+	(set-goal saving 1))

@@ -87,6 +87,65 @@
 (defconst remote-total 92)
 (defconst remote-last 93)
 
+; What the opening asks for; openings.per sets these every second and build.per does it
+(defconst plan 130)                 ; the opening's number in PLAN.md
+(defconst phase 131)                ; 1 Dark Age, 2 going up, 3 Feudal Age, 4 going up, 5 Castle Age, 6 Imperial Age
+(defconst want-barracks 132)
+(defconst want-ranges 133)
+(defconst want-stables 134)
+(defconst want-blacksmith 135)
+(defconst want-market 136)
+(defconst want-workshops 137)
+(defconst want-town-centers 138)
+(defconst want-castles 139)
+(defconst want-militia 140)
+(defconst want-spears 141)
+(defconst want-archers 142)
+(defconst want-skirms 143)
+(defconst want-scouts 144)
+(defconst want-knights 145)
+(defconst want-cav-archers 146)
+(defconst want-unique 147)
+(defconst want-farms 149)
+(defconst feudal-at 150)            ; villagers before the Feudal click
+(defconst castle-at 151)            ; and before the Castle click
+(defconst villagers-max 152)
+(defconst dark-wood 153)            ; villagers on wood after the first 6, in the Dark Age
+(defconst dark-food 154)            ; then on food up to this many; the rest goes to wood
+(defconst count-wood 155)           ; villagers on each in the Feudal Age
+(defconst count-gold 156)
+(defconst count-stone 157)
+(defconst share-wood 158)           ; and per 100 from the 36th villager on
+(defconst share-gold 159)
+(defconst share-stone 160)
+(defconst saving 161)               ; 1: everything waits for the next age
+(defconst loom-first 162)           ; 1: Loom before the Feudal click, 0: after it
+(defconst stone-wanted 163)
+
+; The kind of soldiers that attack; fighters.per
+(defconst front-a 164)              ; their classes
+(defconst front-b 165)
+(defconst launch 166)               ; soldiers at home before they leave as a group
+(defconst shots 167)                ; soldiers sent at one target
+(defconst threat-radius 168)        ; how far from the group enemy soldiers count in "can we win this?"
+(defconst skirm-weight 169)         ; how many percent of one of ours an enemy skirmisher counts for
+(defconst spear-weight 170)         ; and an enemy spearman
+(defconst min-from-tc 171)          ; targets closer than this to their town centre are left alone
+(defconst shooters 173)             ; our archers, skirmishers and cavalry archers together
+(defconst enemy-archers 174)        ; the most enemy archers and skirmishers we have seen at once
+(defconst own-camp-spot 175)        ; 1: we choose where the first lumber camp goes
+(defconst scan-from 176)            ; the ring around home that's being searched for trees
+(defconst scan-to 177)
+(defconst scan-tree 178)
+(defconst trees 179)
+(defconst trees-around 180)
+(defconst tree-x 181)
+(defconst tree-y 182)
+(defconst spot-x 183)
+(defconst spot-y 184)
+(defconst spot-distance 185)
+(defconst fighters 172)             ; 1 archers, 2 scouts, 3 infantry, 4 knights
+
 ; Timers
 (defconst retreat-timer 1)
 (defconst flee-timer 2)
@@ -108,8 +167,14 @@
 ; The game's own ids
 ; ---------------------------------------------------------------------------------------------------------------------
 (defconst archery-class 900)
+(defconst infantry-class 906)
+(defconst cavalry-class 912)
+(defconst cavalry-archer-class 936)
+(defconst scout-class 947)
+(defconst no-class 999)
 (defconst villager-class 904)
 (defconst boar-class 910)
+(defconst tree-class 915)
 (defconst livestock-class 958)
 (defconst all-units-class -1)
 (defconst cmdid-military 4)
@@ -122,9 +187,14 @@
 (defconst search-order-asc 1)
 (defconst find-closest 2)
 (defconst research-pending 2)
+(defconst lumberjack-man 123)
+(defconst lumberjack-woman 218)
+(defconst ri-arbalester 237)
 (defconst feudal-age-research 101)
+(defconst castle-age-research 102)
 (defconst object-data-index -1)
 (defconst object-data-id 0)
+(defconst object-data-type 1)
 (defconst object-data-action 5)
 (defconst object-data-hitpoints 10)
 (defconst object-data-garrison-count 18)

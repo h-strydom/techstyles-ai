@@ -8,7 +8,7 @@
 	(up-reset-search 0 0 1 1)
 	(up-reset-filters)
 	(up-set-target-point group-x)
-	(up-filter-distance c: -1 c: threat-radius)
+	(up-filter-distance c: -1 g: threat-radius)
 	(up-find-remote c: skirmisher c: 40)
 	(up-get-search-state local-total)
 	(up-modify-goal skirmishers g:= remote-total)
@@ -25,9 +25,9 @@
 	(up-modify-goal foe-power g:- skirmishers)
 	(up-modify-goal foe-power g:- spearmen)
 	(up-modify-goal foe-power c:* 100)
-	(up-modify-goal skirmishers c:* skirmisher-weight)
+	(up-modify-goal skirmishers g:* skirm-weight)
 	(up-modify-goal foe-power g:+ skirmishers)
-	(up-modify-goal spearmen c:* spearman-weight)
+	(up-modify-goal spearmen g:* spear-weight)
 	(up-modify-goal foe-power g:+ spearmen)
 	(up-modify-goal my-power g:= party-size)
 	(up-modify-goal my-power c:* 100))
@@ -87,7 +87,8 @@
 	(goal enemy-tc-seen 1)
 	(goal diving 0)
 =>
-	(set-goal target-min target-min-from-tc))
+	(set-goal target-min 0)
+	(up-modify-goal target-min g:= min-from-tc))
 
 ; --- Hit: soldiers first, then villagers, not under the town centre unless diving---------------------------------------
 (defrule
@@ -128,7 +129,7 @@
 	(up-reset-search 0 0 1 1)
 	(up-reset-filters)
 	(up-set-target-point group-x)
-	(up-filter-distance c: -1 c: threat-radius)
+	(up-filter-distance c: -1 g: threat-radius)
 	(up-filter-include cmdid-military -1 -1 -1)
 	(up-find-remote c: all-units-class c: 40)
 	(up-set-target-point enemy-x)
@@ -141,7 +142,7 @@
 	(up-compare-goal engaged >= 1)
 =>
 	(up-modify-goal max-targets g:= party-size)
-	(up-modify-goal max-targets c:/ shots-per-kill)
+	(up-modify-goal max-targets g:/ shots)
 	(up-modify-goal max-targets c:max 1)
 	(up-set-target-point group-x)
 	(up-clean-search search-remote object-data-distance search-order-asc)

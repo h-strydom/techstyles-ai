@@ -1,0 +1,323 @@
+; Does what openings.per asks for: buildings, soldiers and technologies, in the order they matter.
+
+; --- Buildings --------------------------------------------------------------------------------------------------------
+(defrule
+	(building-type-count-total barracks g:< want-barracks)
+	(can-build barracks)
+=>
+	(build barracks))
+(defrule
+	(building-type-count-total stable g:< want-stables)
+	(goal saving 0)
+	(can-build stable)
+=>
+	(build stable))
+(defrule
+	(building-type-count-total archery-range g:< want-ranges)
+	(goal saving 0)
+	(can-build archery-range)
+=>
+	(build archery-range))
+; The Castle Age needs two Feudal buildings, so these go up while saving as well.
+(defrule
+	(building-type-count-total blacksmith g:< want-blacksmith)
+	(can-build blacksmith)
+=>
+	(build blacksmith))
+(defrule
+	(building-type-count-total market g:< want-market)
+	(can-build market)
+=>
+	(build market))
+; Two Feudal buildings no matter what, or there is no Castle Age.
+(defrule
+	(goal saving 1)
+	(building-type-count-total blacksmith < 1)
+	(can-build blacksmith)
+=>
+	(build blacksmith))
+(defrule
+	(goal saving 1)
+	(building-type-count-total blacksmith >= 1)
+	(building-type-count-total market < 1)
+	(building-type-count-total stable < 1)
+	(building-type-count-total archery-range < 1)
+	(can-build market)
+=>
+	(build market))
+(defrule
+	(building-type-count-total castle g:< want-castles)
+	(up-pending-objects c: castle < 1)
+	(can-build castle)
+=>
+	(build castle))
+(defrule
+	(building-type-count-total town-center g:< want-town-centers)
+	(up-pending-objects c: town-center < 1)
+	(can-build town-center)
+=>
+	(build town-center))
+(defrule
+	(building-type-count-total siege-workshop g:< want-workshops)
+	(up-pending-objects c: siege-workshop < 1)
+	(can-build siege-workshop)
+=>
+	(build siege-workshop))
+
+; --- Soldiers ---------------------------------------------------------------------------------------------------------
+; While saving for the Castle Age, only with what is left over: 800 food and 200 gold.
+; A few spearmen when raiders come, whatever the opening.
+(defrule
+	(current-age >= feudal-age)
+	(unit-type-count-total spearman-line < 3)
+	(up-compare-goal raiders >= 1)
+	(can-train spearman-line)
+=>
+	(train spearman-line))
+(defrule
+	(unit-type-count-total militiaman-line g:< want-militia)
+	(or	(goal saving 0)
+	(and	(food-amount >= 860)
+		(gold-amount >= 220)))
+	(can-train militiaman-line)
+=>
+	(train militiaman-line))
+(defrule
+	(unit-type-count-total my-unique-unit g:< want-unique)
+	(or	(goal saving 0)
+	(gold-amount >= 260))
+	(up-can-train 0 c: my-unique-unit)
+=>
+	(up-train 0 c: my-unique-unit))
+(defrule
+	(unit-type-count-total knight-line g:< want-knights)
+	(or	(goal saving 0)
+	(and	(food-amount >= 860)
+		(gold-amount >= 275)))
+	(can-train knight-line)
+=>
+	(train knight-line))
+(defrule
+	(unit-type-count-total cavalry-archer-line g:< want-cav-archers)
+	(or	(goal saving 0)
+	(gold-amount >= 260))
+	(can-train cavalry-archer-line)
+=>
+	(train cavalry-archer-line))
+(defrule
+	(unit-type-count-total archer-line g:< want-archers)
+	(or	(goal saving 0)
+	(gold-amount >= 245))
+	(can-train archer-line)
+=>
+	(train archer-line))
+(defrule
+	(unit-type-count-total skirmisher-line g:< want-skirms)
+	(or	(goal saving 0)
+	(food-amount >= 825))
+	(can-train skirmisher-line)
+=>
+	(train skirmisher-line))
+(defrule
+	(unit-type-count-total scout-cavalry-line g:< want-scouts)
+	(or	(goal saving 0)
+	(food-amount >= 880))
+	(can-train scout-cavalry-line)
+=>
+	(train scout-cavalry-line))
+(defrule
+	(unit-type-count-total spearman-line g:< want-spears)
+	(or	(goal saving 0)
+	(food-amount >= 835))
+	(can-train spearman-line)
+=>
+	(train spearman-line))
+
+; --- Technologies: villagers and soldiers come first -------------------------------------------------------------------
+(defrule
+	(goal saving 0)
+	(current-age >= feudal-age)
+	(up-compare-goal want-militia >= 1)
+	(unit-type-count militiaman-line >= 2)
+	(can-research ri-man-at-arms)
+=>
+	(research ri-man-at-arms))
+(defrule
+	(goal saving 0)
+	(current-age >= feudal-age)
+	(food-amount >= 150)
+	(can-research ri-double-bit-axe)
+=>
+	(research ri-double-bit-axe))
+(defrule
+	(goal saving 0)
+	(building-type-count farm >= 3)
+	(food-amount >= 125)
+	(can-research ri-horse-collar)
+=>
+	(research ri-horse-collar))
+(defrule
+	(goal saving 0)
+	(current-age >= feudal-age)
+	(up-compare-goal shooters >= 4)
+	(food-amount >= 150)
+	(can-research ri-fletching)
+=>
+	(research ri-fletching))
+(defrule
+	(goal saving 0)
+	(current-age >= feudal-age)
+	(unit-type-count scout-cavalry-line >= 5)
+	(food-amount >= 250)
+	(can-research ri-bloodlines)
+=>
+	(research ri-bloodlines))
+(defrule
+	(goal saving 0)
+	(current-age >= castle-age)
+	(unit-type-count knight-line >= 2)
+	(can-research ri-bloodlines)
+=>
+	(research ri-bloodlines))
+(defrule
+	(goal saving 0)
+	(current-age >= feudal-age)
+	(up-compare-goal villagers >= 30)
+	(food-amount >= 225)
+	(can-research ri-wheel-barrow)
+=>
+	(research ri-wheel-barrow))
+(defrule
+	(goal saving 0)
+	(current-age >= feudal-age)
+	(up-compare-goal villagers >= 32)
+	(up-compare-goal count-gold >= 5)
+	(can-research ri-gold-mining)
+=>
+	(research ri-gold-mining))
+(defrule
+	(goal saving 0)
+	(current-age >= castle-age)
+	(up-compare-goal shooters >= 6)
+	(can-research ri-crossbow)
+=>
+	(research ri-crossbow))
+(defrule
+	(goal saving 0)
+	(current-age >= castle-age)
+	(up-compare-goal shooters >= 6)
+	(can-research ri-bodkin-arrow)
+=>
+	(research ri-bodkin-arrow))
+(defrule
+	(goal saving 0)
+	(current-age >= castle-age)
+	(unit-type-count skirmisher-line >= 6)
+	(can-research ri-elite-skirmisher)
+=>
+	(research ri-elite-skirmisher))
+(defrule
+	(goal saving 0)
+	(current-age >= castle-age)
+	(unit-type-count knight-line >= 4)
+	(can-research ri-scale-barding)
+=>
+	(research ri-scale-barding))
+(defrule
+	(goal saving 0)
+	(current-age >= castle-age)
+	(unit-type-count knight-line >= 4)
+	(can-research ri-forging)
+=>
+	(research ri-forging))
+(defrule
+	(goal saving 0)
+	(current-age >= castle-age)
+	(unit-type-count knight-line >= 8)
+	(can-research ri-iron-casting)
+=>
+	(research ri-iron-casting))
+(defrule
+	(goal saving 0)
+	(current-age >= castle-age)
+	(unit-type-count knight-line >= 8)
+	(can-research ri-chain-barding)
+=>
+	(research ri-chain-barding))
+(defrule
+	(goal saving 0)
+	(current-age >= castle-age)
+	(unit-type-count knight-line >= 6)
+	(can-research ri-husbandry)
+=>
+	(research ri-husbandry))
+(defrule
+	(goal saving 0)
+	(current-age >= castle-age)
+	(up-compare-goal shooters >= 8)
+	(can-research ri-padded-archer-armor)
+=>
+	(research ri-padded-archer-armor))
+(defrule
+	(goal saving 0)
+	(current-age >= castle-age)
+	(up-compare-goal shooters >= 14)
+	(can-research ri-leather-archer-armor)
+=>
+	(research ri-leather-archer-armor))
+(defrule
+	(goal saving 0)
+	(current-age >= castle-age)
+	(up-compare-goal villagers >= 36)
+	(can-research ri-bow-saw)
+=>
+	(research ri-bow-saw))
+(defrule
+	(goal saving 0)
+	(current-age >= castle-age)
+	(up-compare-goal villagers >= 45)
+	(can-research ri-hand-cart)
+=>
+	(research ri-hand-cart))
+(defrule
+	(goal saving 0)
+	(current-age >= castle-age)
+	(up-compare-goal villagers >= 50)
+	(can-research ri-heavy-plow)
+=>
+	(research ri-heavy-plow))
+(defrule
+	(goal saving 0)
+	(current-age >= imperial-age)
+	(up-compare-goal shooters >= 10)
+	(can-research ri-arbalester)
+=>
+	(research ri-arbalester))
+(defrule
+	(goal saving 0)
+	(current-age >= imperial-age)
+	(up-compare-goal shooters >= 10)
+	(can-research ri-bracer)
+=>
+	(research ri-bracer))
+(defrule
+	(goal saving 0)
+	(current-age >= imperial-age)
+	(unit-type-count knight-line >= 8)
+	(can-research ri-cavalier)
+=>
+	(research ri-cavalier))
+(defrule
+	(goal saving 0)
+	(current-age >= imperial-age)
+	(unit-type-count knight-line >= 8)
+	(can-research ri-blast-furnace)
+=>
+	(research ri-blast-furnace))
+(defrule
+	(goal saving 0)
+	(current-age >= imperial-age)
+	(unit-type-count knight-line >= 8)
+	(can-research ri-plate-barding)
+=>
+	(research ri-plate-barding))

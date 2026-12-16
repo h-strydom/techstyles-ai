@@ -35,3 +35,14 @@
 	(goal enemy-tc-seen 0)
 =>
 	(up-get-point position-opposite enemy-x))
+; How many of our soldiers shoot, and the most archers we've seen them have at once.
+(defrule
+	(goal tick 1)
+=>
+	(up-full-reset-search)
+	(up-find-local c: archery-class c: 120)
+	(up-find-local c: cavalry-archer-class c: 120)
+	(up-find-remote c: archery-class c: 40)
+	(up-get-search-state local-total)
+	(up-modify-goal shooters g:= local-total)
+	(up-modify-goal enemy-archers g:max remote-total))
