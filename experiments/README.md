@@ -79,7 +79,7 @@ Artemis defends; when one gets better, the other has to catch up.
 |---|---|---|
 | [1](001-first-version.md) | Does Artemis use a big lead better than Naga, and defend as well? | Attack far better; defence failed on a boar hunt |
 | [2](002-keep-out-zone.md) | Does a smaller keep-out zone, only around a town centre she has seen, kill more? | No: ten more archers lost per match |
-| [3](003-dive.md) | Should a big group go in under an empty town centre? | running |
+| [3](003-dive.md) | Should a big group go in under an empty town centre? | No: nine more archers lost per match, on all ten maps |
 | [4](004-visit-camps.md) | Should she look for villagers at their camps? | Can't tell yet: looks better, needs more maps |
 | [5](005-arms-race-round-1.md) | Is Poseidon a better raider than the built-in AI? | planned |
 | [6](006-opening.md) | Is the opening as clean as the standard build order? | planned |

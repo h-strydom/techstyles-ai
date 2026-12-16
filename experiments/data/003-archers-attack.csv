@@ -1,0 +1,21 @@
+map,version,enemy villagers killed,enemy soldiers killed,own villagers lost,own soldiers lost,own soldiers lost under a town centre,seconds villagers worked next to raiders,own villager idle seconds
+archers-attack-2004,before,5,4,0,1,0,0,126
+archers-attack-2004,after,8,4,0,10,7,0,138
+archers-attack-2005,before,17,4,0,1,0,0,132
+archers-attack-2005,after,2,5,0,12,12,0,123
+archers-attack-2006,before,6,4,0,1,0,0,125
+archers-attack-2006,after,5,4,0,11,8,0,122
+archers-attack-2007,before,8,4,0,0,0,0,134
+archers-attack-2007,after,5,4,0,11,10,0,128
+archers-attack-2008,before,10,4,0,2,0,0,120
+archers-attack-2008,after,2,4,0,11,10,0,102
+archers-attack-2009,before,5,5,0,0,0,0,132
+archers-attack-2009,after,9,4,0,10,10,0,127
+archers-attack-2010,before,7,4,0,4,3,0,109
+archers-attack-2010,after,6,4,0,10,9,0,136
+archers-attack-2011,before,2,4,0,1,0,0,133
+archers-attack-2011,after,4,5,1,10,9,0,122
+archers-attack-2012,before,3,4,1,2,1,0,127
+archers-attack-2012,after,4,4,0,11,10,0,128
+archers-attack-2013,before,4,5,0,1,0,0,123
+archers-attack-2013,after,3,4,0,10,9,0,126

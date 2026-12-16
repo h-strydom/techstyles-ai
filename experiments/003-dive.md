@@ -16,3 +16,18 @@ now expect this to fail. We play it anyway: the rule to leave when people go ins
 - at least 4 more enemy villagers killed for each extra archer lost
 
 ## Result
+
+Batch `20261216-215340` (with the dive) against `20261216-214134` (without), both at version `e19a9ab`, ten tuning maps,
+8 times speed ([data/003-archers-attack.csv](data/003-archers-attack.csv)).
+
+| `archers-attack` | Without | With the dive | Difference, 95% range | Maps better / worse / same |
+|---|---|---|---|---|
+| Enemy villagers killed | 6.7 | 4.8 | -5.6 to +1.1 | 4 / 6 / 0 |
+| Own soldiers lost | 1.3 | 10.6 | **+8.4 to +10.1** | 0 / 10 / 0 |
+| Own soldiers lost under the town centre | 0.4 | 9.4 | **+8.0 to +10.0** | 0 / 10 / 0 |
+
+**Verdict: didn't hold.** Nine more archers lost on average, and worse on all ten maps, with no more villagers killed.
+The villagers are inside the town centre before the archers have killed anyone, and an occupied town centre shoots far
+more arrows. Leaving when they go inside is too late.
+
+The dive stays off for the Feudal Age. It may be worth a new experiment with knights, or with armour against arrows.
