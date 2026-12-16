@@ -1,5 +1,41 @@
 ; Getting out of trouble. Loaded last, so these orders win.
 
+; --- Strung out on the way, and nobody to fight: wait for each other. At most 15 seconds, then a while on the move. ---
+(defrule
+	(goal tick 1)
+	(goal raiding 0)
+	(up-compare-goal foes <= 0)
+	(up-compare-goal front-size >= 4)
+	(up-timer-status rest-timer != timer-running)
+=>
+	(up-modify-goal sum g:= front-size)
+	(up-modify-goal sum g:- party-size))
+(defrule
+	(goal tick 1)
+	(goal raiding 0)
+	(up-compare-goal foes <= 0)
+	(up-compare-goal front-size >= 4)
+	(up-timer-status rest-timer != timer-running)
+	(up-compare-goal sum >= 3)
+=>
+	(disable-timer assemble-timer)
+	(enable-timer assemble-timer 15)
+	(disable-timer rest-timer)
+	(enable-timer rest-timer 35)
+	(up-chat-data-to-self "front: wait, %d are behind" g: sum))
+(defrule
+	(goal tick 1)
+	(goal raiding 0)
+	(up-compare-goal foes <= 0)
+	(up-compare-goal front-size >= 4)
+	(up-compare-goal party-size g:< front-size)
+	(up-timer-status assemble-timer == timer-running)
+=>
+	(up-full-reset-search)
+	(up-find-local g: front-a c: 120)
+	(up-find-local g: front-b c: 120)
+	(up-remove-objects search-local object-data-group-flag != front-group)
+	(up-target-point group-x action-move -1 stance-defensive))
 ; --- Pulling back, and stragglers -------------------------------------------------------------------------------------
 ; >>> both parties
 (defrule

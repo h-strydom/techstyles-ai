@@ -12,7 +12,7 @@
 	(up-get-search-state local-total)
 	(up-modify-goal waiting-archers g:= local-total))
 ; How many are enough? A full group the first time. Fewer when they've just beaten off a raid: now the enemy has nothing
-; left to stop them with. And fewer to follow a group that's already out there.
+; left to stop them with. Otherwise no small groups: those die one after the other on the way.
 (defrule
 	(goal tick 1)
 	(up-compare-goal raiders g:> raid-peak)
@@ -37,8 +37,7 @@
 	(set-goal raid-peak 0))
 (defrule
 	(goal tick 1)
-(or	(up-timer-status push-timer == timer-running)
-	(up-compare-goal front-size >= 4))
+	(up-timer-status push-timer == timer-running)
 =>
 	(up-modify-goal launch c:min push-size))
 ; Even numbers of scouts beat archers out in the open (experiment 17): leave with twice as many, or stay near the spearmen.
@@ -62,6 +61,37 @@
 	(up-modify-goal need c:- 1)
 	(disable-timer need-timer)
 	(enable-timer need-timer 30))
+; Half the group gone: the rest comes home too, and next time there are four more.
+(defrule
+	(goal tick 1)
+=>
+	(up-modify-goal front-peak g:max front-size))
+(defrule
+	(goal tick 1)
+	(up-compare-goal front-size <= 0)
+=>
+	(set-goal front-peak 0))
+(defrule
+	(goal tick 1)
+	(goal raiding 0)
+	(up-compare-goal front-size >= 1)
+	(up-timer-status push-timer != timer-running)
+=>
+	(up-modify-goal sum g:= front-size)
+	(up-modify-goal sum c:* 2))
+(defrule
+	(goal tick 1)
+	(goal raiding 0)
+	(up-compare-goal front-size >= 1)
+	(up-timer-status push-timer != timer-running)
+	(up-compare-goal sum g:<= front-peak)
+=>
+	(up-modify-goal sum g:= front-peak)
+	(up-modify-goal sum c:+ 4)
+	(up-modify-goal sum c:min 30)
+	(up-modify-goal need g:max sum)
+	(disable-timer retreat-timer)
+	(enable-timer retreat-timer retreat-seconds))
 (defrule
 	(goal tick 1)
 	(goal raiding 0)
@@ -171,7 +201,7 @@
 	(goal tick 1)
 	(up-compare-goal front-size >= 1)
 	(up-compare-goal distance-to-enemy >= ring-radius)
-	(up-compare-goal tower-distance >= 11)
+	(up-compare-goal tower-distance >= 14)
 	(up-timer-status trail-timer != timer-running)
 	(up-timer-status retreat-timer != timer-running)
 =>
