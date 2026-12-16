@@ -13,6 +13,16 @@
 	(up-research-status c: feudal-age-research >= research-pending)
 =>
 	(set-goal phase 2))
+; The food for the Feudal Age is as good as there: whoever runs out of sheep now goes to wood straight away, instead of
+; to the berries first and across the base a minute later.
+(defrule
+	(goal tick 1)
+	(goal phase 1)
+	(up-compare-goal villagers >= 18)
+	(up-compare-goal villagers g:>= feudal-at)
+	(food-amount >= 430)
+=>
+	(set-goal phase 2))
 (defrule
 	(goal tick 1)
 	(current-age >= feudal-age)
@@ -69,7 +79,8 @@
 	(set-goal share-wood 33)
 	(set-goal share-gold 25)
 	(set-goal share-stone 0)
-	(set-goal loom-first 1))
+	(set-goal loom-first 1)
+	(set-goal fighters 1))
 (defrule
 	(goal tick 1)
 	(up-compare-goal phase >= 3)

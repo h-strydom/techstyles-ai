@@ -46,6 +46,9 @@
 	(up-compare-goal scan-from g:< spot-distance)
 =>
 	(up-modify-goal spot-distance g:= scan-from)
+	(up-modify-goal spot-x g:= tree-x)
+	(up-modify-goal spot-y g:= tree-y)
+	(up-lerp-tiles spot-x home-x c: 2)
 	(up-chat-data-to-self "camp: a wood %d tiles away" g: spot-distance))
 ; On to the next tree, and after a few trees to the next ring. Back to the start at the end, or when nothing nearer is left:
 ; the scout may have found more by then.
@@ -68,6 +71,7 @@
 	(set-goal scan-tree 0))
 (defrule
 	(goal own-camp-spot 1)
+	(goal camp-way 1)
 	(up-compare-goal spot-distance < 99)
 	(unit-type-count villager >= 7)
 	(building-type-count-total lumber-camp < 1)
@@ -79,9 +83,58 @@
 	(up-modify-sn sn-lumber-camp-max-distance g:= scan-to)
 	(build lumber-camp)
 	(up-chat-data-to-self "camp: no further than %d tiles" g: scan-to))
+(defrule
+	(goal own-camp-spot 1)
+	(goal camp-way 2)
+	(up-compare-goal spot-distance < 99)
+	(unit-type-count villager >= 7)
+	(building-type-count-total lumber-camp < 1)
+	(up-pending-objects c: lumber-camp <= 0)
+	(can-build lumber-camp)
+=>
+	(up-modify-goal scan-to g:= spot-distance)
+	(up-modify-goal scan-to c:+ camp-slack)
+	(up-modify-sn sn-lumber-camp-max-distance g:= scan-to)
+	(up-modify-sn sn-camp-max-distance g:= scan-to)
+	(up-modify-sn sn-maximum-town-size g:= scan-to)
+	(build lumber-camp)
+	(up-chat-data-to-self "camp: no further than %d tiles" g: scan-to))
+(defrule
+	(goal own-camp-spot 1)
+	(goal camp-way 3)
+	(up-compare-goal spot-distance < 99)
+	(unit-type-count villager >= 7)
+	(building-type-count-total lumber-camp < 1)
+	(up-pending-objects c: lumber-camp <= 0)
+	(can-build lumber-camp)
+=>
+	(up-modify-goal scan-to g:= spot-distance)
+	(up-modify-goal scan-to c:+ camp-slack)
+	(set-strategic-number sn-placement-zone-size 0)
+	(up-set-target-point spot-x)
+	(up-build place-point 0 c: lumber-camp)
+	(up-chat-data-to-self "camp: no further than %d tiles" g: scan-to))
+(defrule
+	(goal own-camp-spot 1)
+	(goal camp-way 4)
+	(up-compare-goal spot-distance < 99)
+	(unit-type-count villager >= 7)
+	(building-type-count-total lumber-camp < 1)
+	(up-pending-objects c: lumber-camp <= 0)
+	(can-build lumber-camp)
+=>
+	(up-modify-goal scan-to g:= spot-distance)
+	(up-modify-goal scan-to c:+ camp-slack)
+	(set-strategic-number sn-placement-zone-size 4)
+	(up-set-target-point spot-x)
+	(up-build place-point 0 c: lumber-camp)
+	(up-chat-data-to-self "camp: no further than %d tiles" g: scan-to))
 ; Later camps can go further out again.
 (defrule
 	(building-type-count lumber-camp >= 1)
 =>
 	(set-strategic-number sn-lumber-camp-max-distance 0)
+	(set-strategic-number sn-camp-max-distance 35)
+	(set-strategic-number sn-maximum-town-size 22)
+	(set-strategic-number sn-placement-zone-size 20)
 	(disable-self))
