@@ -20,7 +20,14 @@ The scout opening is the same with 20 villagers, 4 more on wood and no gold on t
 **How fast can it go?** The game's own rules give the limit: 18 villagers at 25 seconds each, plus 25 for Loom, is a
 click at 7:55, and 130 seconds later it's Feudal Age at 10:05. Anything later is a town centre that stood still.
 
-**Pass mark, set before the matches:** the table for stage 1 in [PLAN.md](../PLAN.md), over the ten tuning maps. This
-first run is to see where we stand, so we don't expect it to pass.
+**Hypothesis:** the plan is right, but the rules that carry it out have never been tested, so it falls short of the
+limit. We expect the town centre to stand still for more than 15 seconds, mostly for lack of food, because food only
+comes in as fast as sheep and boars are brought home.
+
+**How it's played:** the ten tuning maps, 12 game minutes each, 8 times speed, against the built-in AI. The same batch is
+played twice, to see how much results move by themselves.
+
+**Pass mark, set before the matches:** the table for stage 1 in [PLAN.md](../PLAN.md). This is the starting point that
+later changes are measured against, so we don't expect it to pass.
 
 ## Result

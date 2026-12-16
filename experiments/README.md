@@ -26,6 +26,31 @@ fighting and not only at economy? And does what it learns hold on maps and oppon
 - **Written down first.** Each experiment states its question and its pass mark before the matches are played.
   Failures stay in.
 
+## The record of one experiment
+
+Each has its own page, written in two parts. The first is committed before the matches are played, so the history shows
+it wasn't written afterwards:
+
+1. **Why**: what was seen that raised the question.
+2. **Hypothesis**: what we think is going on, and what we expect to see if that's right.
+3. **Change**: one thing, with its commit. Everything else stays the same.
+4. **Pass mark**: the numbers that decide it, and the maps they're measured on.
+
+Then, after the matches:
+
+5. **Result**: the batch names, the version that played, the numbers with their range, and every map's numbers in `data`.
+6. **Verdict**: held, didn't hold, or can't tell yet. A failed hypothesis stays in, with what it taught us.
+7. **Departures**: anything done differently from the plan, and why.
+
+Rules that keep it honest:
+
+- **The same version twice first.** Two identical batches show how much results move by themselves. A change smaller than
+  that isn't a finding.
+- **Many numbers, some luck.** With a 95% range, about 1 in 20 rows looks like a real change by accident. Only the rows
+  named in the pass mark decide; the others are leads for the next experiment.
+- **No extra maps until it passes.** How many maps we play is fixed beforehand. More maps means a new experiment.
+- **Checked on unseen maps.** What passes on the tuning maps is played once on the held-out maps before we call it done.
+
 ## Arms race
 
 Defending against a bad raider proves little, so our AIs are each other's sparring partners. Poseidon raids with scouts,
