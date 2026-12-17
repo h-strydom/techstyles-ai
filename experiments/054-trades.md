@@ -41,4 +41,6 @@ Without the game, 154 situations, 64 of them new, with knights and mangonels:
 | Trades and targets | 2420 | 2159 | 2304 |
 | and mangonels | 2388 | 2192 | 2292 |
 
-In the game: not played yet.
+In the game, `20261217-125709`: **won, he resigned at 34:50**, the second official win on this map and a minute and a half faster than the first. At 30:00 we had 26 shooters and he had no soldiers.
+
+Still open: villagers in the open are aimed at for only 3% of the time, the second range comes only between 16:00 and 18:00 while 200 to 330 gold lies around, and guards still leave their posts often. Next: ten maps.
