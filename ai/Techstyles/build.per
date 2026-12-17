@@ -200,6 +200,8 @@
 	(up-research-status c: ri-horse-collar == research-available)
 	(building-type-count mill >= 1)
 	(building-type-count-total farm >= 3)
+(or	(goal want-scouts 0) ; three scouts first (experiment 61)
+	(unit-type-count-total scout-cavalry-line >= 4))
 	(food-amount < 75)
 =>
 	(set-goal food-kept 1))
@@ -209,6 +211,8 @@
 	(current-age >= feudal-age)
 	(building-type-count mill >= 1)
 	(building-type-count-total farm >= 3)
+(or	(goal want-scouts 0) ; three scouts first (experiment 61)
+	(unit-type-count-total scout-cavalry-line >= 4))
 	(can-research ri-horse-collar)
 =>
 	(research ri-horse-collar))
