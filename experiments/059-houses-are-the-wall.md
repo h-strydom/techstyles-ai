@@ -61,3 +61,14 @@ recorded maps the test now finds a way out through a gate and no other hole, als
 soldier got stuck inside. Seen on the way: four guards, two on each side of his town, all got the order "straight to the gold" that was right for the two
 already there, so the others walked past his town centre (140 soldier seconds within 8 tiles of it, all in minutes 27 and 28). Now every lot that stands
 together gets its own way, also reinforcements and whoever goes home. Next: 2009 to 2013.
+
+**2009 and 2010** (20261217-181749): 2009 won at 35:36; 2010 stopped at 20:49. Neither counts for the comparison: reinforcements got no orders. The new
+function that gives every lot its own way had the same name as an older one, so those calls did nothing. Soldiers who weren't with the main group stood
+where they were, one for over 16 minutes. Also found and changed:
+- The army's map let soldiers through the corner where two buildings touch. Four archers stood there from 14:08 to 16:20. Now it checks tile by tile.
+- The straight line, the last resort when no route is found, may no longer lead through his town centre's fire.
+- On 2010, right after a won fight next to his ranges at 15:14, she left for an empty gold 40 tiles from them and was at his real one at 17:00. Once one
+  of his production buildings or his town centre is known, resources far from them count for less.
+- He had mangonels again later on. Not addressed; first see what they do to an army that gets its reinforcements.
+
+Next: 2010 again, then the rest.
