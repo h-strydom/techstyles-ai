@@ -83,7 +83,7 @@ massacre itself, so the match has to. Match 6 also plays with the late army of e
 ## Match 6: the wrong army after the raid
 
 Map 2013, 20261217-195005, with the late army, to the end, lost at 58:24. The Castle Age at about 28:00. He had 14 spearmen when the first knights arrived at 32:00, and
-she kept sending three to nine at a time: 32 knights lost by 41:00. Holding to one decision didn't help, there was no good one to make.
+she kept sending three to nine at a time: 31 knights lost by 41:00. Holding to one decision didn't help, there was no good one to make.
 
 So no knights after the scouts. This built-in AI answers cavalry with spearmen, and Artemis beats it with archers and skirmishers on map after map. From 25 villagers on she now runs
 the archer rush's economy, ranges and army, while up to six scouts go on raiding. That makes openings 1 and 4 nearly the same; knights come back with opening 6, where
