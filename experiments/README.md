@@ -92,7 +92,7 @@ Artemis defends; when one gets better, the other has to catch up.
 | [10](010-hide-from-the-boar.md) | Does going inside save the villager a boar is after? | on hold: needs a drill |
 | [11](011-helpers-wait.md) | Should helpers stay at work until the boar has arrived? | Stopped; asked again in 12 |
 | [12](012-nineteen-villagers.md) | How close do we get to a 19-villager build order? | Click at 7:42 on average, 12 seconds short of the goal. Parts still to be switched off one by one |
-| [13](013-find-the-sheep.md) | Does scouting around home first find all the sheep? | planned |
+| [13](013-find-the-sheep.md) | Does scouting around home first find all the sheep? | Just short: 7.45 sheep by 7:00, was 5.5 to 6.7; never fewer than 6 |
 | [14](014-lumber-camp.md) | Can we keep the lumber camp on our side of the wood? | Yes, by choosing the spot ourselves |
 | [15](015-stuck-house.md) | Why did an AI stop at 14 villagers, and does clearing the order fix it? | A house order got stuck. Yes: at most 8 seconds without room in 20 openings |
 | [16](016-which-opening.md) | Did the opening get slower since it passed its check? | Yes, by 12 seconds: more wood, less food. It stays, and we know where the time goes |

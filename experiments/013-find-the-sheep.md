@@ -18,3 +18,17 @@ scout was 80 to 110 tiles away by 4:00. Now it walks one circle at 10 tiles and 
 - the Feudal click isn't later, beyond luck
 
 ## Result
+
+Batch `20261217-012546` (version `f415660`), 20 openings on the ten tuning maps.
+
+| Sheep by 7:00 | Average | Fewest |
+|---|---|---|
+| Baseline 1, `20261216-220700` | 6.65 | 4 |
+| Baseline 2, `20261216-222315` | 5.45 | 2 |
+| Now | **7.45** | **6** |
+
+Change: +0.8 (0.0 to 1.6) and +2.0 (1.1 to 2.9). The Feudal click came 10 seconds earlier than in the version before it, not later.
+
+**Verdict: just short of the mark.** The average is 7.45 where 7.5 was asked, and against baseline 1 the range touches 0. Still, no
+opening has fewer than 6 sheep any more, so it stays. **Not shown:** that the circles alone did this. Other parts of the opening
+changed as well, and the batch with `sheep-first=0` still has to be played.
