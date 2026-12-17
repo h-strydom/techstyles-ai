@@ -91,7 +91,8 @@
 	(goal tick 1)
 	(goal rush-on 1)
 	(goal their-ranges 0)
-	(up-compare-goal remote-total >= 1)
+(or	(up-compare-goal remote-total >= 1)
+	(up-compare-goal his-ranges >= 1))
 =>
 	(set-goal their-ranges 1)
 	(up-chat-data-to-self "rush: he has an archery range, seen at %d" g: now))
@@ -113,6 +114,25 @@
 	(up-compare-goal enemy-knights <= 1)
 =>
 	(set-goal counter 1))
+; His army is beaten: archers again. A skirmisher does 2 damage to a villager, and needs half a minute for one: in four minutes without any
+; soldiers of his around, thirteen of ours killed one builder (experiment 45).
+(defrule
+	(goal tick 1)
+	(goal rush-on 1)
+=>
+	(up-modify-goal sum g:= their-army)
+	(up-modify-goal sum c:* 2))
+(defrule
+	(goal tick 1)
+	(goal rush-on 1)
+	(goal fighters 1)
+	(up-compare-goal phase >= 3)
+	(up-compare-goal our-army >= 800)
+	(up-compare-goal sum g:<= our-army)
+=>
+	(set-goal counter 0)
+	(set-goal want-archers 60)
+	(up-modify-goal want-skirms c:min 8))
 ; Wood for another range, and the ranges she has can't spend it: one more, up to six.
 (defrule
 	(goal tick 1)
