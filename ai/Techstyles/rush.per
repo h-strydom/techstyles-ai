@@ -133,6 +133,27 @@
 	(set-goal counter 0)
 	(set-goal want-archers 60)
 	(up-modify-goal want-skirms c:min 8))
+; Whatever the rules above say: as long as he has skirmishers, we keep enough of our own. An archer trades at three to one against them, a
+; crossbowman against elites at four to one, a skirmisher of ours about evenly (matchups.py). Knights as well? Then archers too.
+(defrule
+	(goal tick 1)
+	(goal rush-on 1)
+	(goal fighters 1)
+	(up-compare-goal phase >= 3)
+	(up-compare-goal skirms-needed >= 1)
+=>
+	(up-modify-goal want-skirms g:max skirms-needed))
+(defrule
+	(goal tick 1)
+	(goal rush-on 1)
+	(goal fighters 1)
+	(up-compare-goal phase >= 3)
+	(up-compare-goal skirms-needed >= 1)
+	(unit-type-count-total archer-line >= 4)
+	(unit-type-count-total skirmisher-line g:< skirms-needed)
+	(up-compare-goal enemy-knights <= 1)
+=>
+	(set-goal want-archers 4))
 ; Wood for another range, and the ranges she has can't spend it: one more, up to six.
 (defrule
 	(goal tick 1)

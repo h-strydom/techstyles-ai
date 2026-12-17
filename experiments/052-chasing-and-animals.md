@@ -15,4 +15,5 @@ reach is called back.
 ## Result
 
 Without the game, 90 situations: 527 lost against 560, 1681 killed against 1669, 72 lost under his town centre or tower against 84. A scene with three wolves and two boars: no soldier lost to them; the scout still was, to a
-simulated wolf that never gives up. In the game: not played yet.
+simulated wolf that never gives up. In the game, `20261217-123412`: one of 28 soldiers
+lost by 25:43 died in reach of a town centre or tower (before: 12 of 23). Passed.

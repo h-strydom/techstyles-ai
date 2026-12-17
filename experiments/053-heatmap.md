@@ -25,4 +25,5 @@ Without the game, 90 situations, now also counting how long his villagers work:
 | Heatmap, gold 12 | 493 | 1529 | 54 | 3438 | 7034 |
 | Heatmap, gold 20 (kept), with the search | 515 | 1565 | 72 | 3145 | 7108 |
 
-He works a fifth less away from gold, but just as long at gold, and we kill 5% fewer. In the game: not played yet.
+He works a fifth less away from gold, but just as long at gold, and we kill 5% fewer. In the game, `20261217-123412`: failed. Aimed at for 2% of the villager seconds in the open, and lost. She was hardly ever far enough ahead: four archers went home at
+14:14, and from 25:00 knights and mangonels decided it (experiment 54).

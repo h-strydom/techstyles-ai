@@ -131,5 +131,6 @@ Artemis defends; when one gets better, the other has to catch up.
 | [49](049-drop-sites-and-rams.md) | His drop-off sites in order, and the rams | 498 kills against 202 without the game, at more losses. Lost its one match before guards or rams came into it |
 | [50](050-hills-and-retreats.md) | Hills, retreats, and the boar nobody fetched | Won by the user's verdict, not officially; the second boar still late |
 | [51](051-six-on-the-berries.md) | Six on the berries after the click | Not played yet |
-| [52](052-chasing-and-animals.md) | Chasing into his town centre, and wild animals | Fewer losses without the game; not played yet |
-| [53](053-heatmap.md) | Where the army stands: a heatmap | He works less without the game, not less at gold; not played yet |
+| [52](052-chasing-and-animals.md) | Chasing into his town centre, and wild animals | One of 28 lost under his fire instead of 12 of 23 |
+| [53](053-heatmap.md) | Where the army stands: a heatmap | Lost; villagers in the open still left alone |
+| [54](054-trades.md) | Which fights, and against whom | Better without the game; not played yet |
