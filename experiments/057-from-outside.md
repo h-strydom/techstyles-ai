@@ -17,4 +17,7 @@
 
 ## Result
 
-Without the game, 154 situations: 2128 lost and 2468 killed, against 2312 and 2255 before. In the game: not played yet.
+Without the game, 154 situations: 2128 lost and 2468 killed, against 2312 and 2255 before.
+
+Checked on map 2006, `20261217-135830`: **won at 32:06**, the map lost in the batch before, and the fastest official win. He lost 46 villagers, 38 of them after 25:00, and we lost nobody after 22:00. 2% of the villager time in the open was under fire, so that part of the pass mark
+isn't reached. Ten maps next.

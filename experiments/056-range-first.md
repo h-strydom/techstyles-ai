@@ -14,4 +14,5 @@ around on average. She clicks for the Feudal Age around 7:20, a minute and a hal
 
 ## Result
 
-Not played yet.
+Checked on map 2006, `20261217-135830`, won at 32:06: the first range finished at 10:32 instead of 11:31, ordered the second she reached the Feudal Age. The fourth archer came at 14:27 instead of 13:53. The mine was only ordered at 11:10, because a second
+lumber camp took the wood at 10:48. Since then the first mine goes before the second lumber camp (that part is in the harness). Ten maps next.

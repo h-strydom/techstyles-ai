@@ -135,5 +135,5 @@ Artemis defends; when one gets better, the other has to catch up.
 | [53](053-heatmap.md) | Where the army stands: a heatmap | Lost; villagers in the open still left alone |
 | [54](054-trades.md) | Which fights, and against whom | Won at 34:50, the fastest official win so far; ten maps next |
 | [55](055-fire-and-riders.md) | Standing in fire, and walking away from riders | Hardly anyone lost under his fire any more, but one win of five |
-| [56](056-range-first.md) | The range before the mine, and no gold that waits for wood | Not played yet |
-| [57](057-from-outside.md) | Shooting into his town from outside it | Not played yet |
+| [56](056-range-first.md) | The range before the mine, and no gold that waits for wood | Range a minute sooner, fourth archer later; mine moved forward, ten maps next |
+| [57](057-from-outside.md) | Shooting into his town from outside it | Won at 32:06 on a map lost before; ten maps next |
