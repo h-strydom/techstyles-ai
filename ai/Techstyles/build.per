@@ -122,6 +122,7 @@
 =>
 	(build blacksmith))
 (defrule
+	(goal hands 0)
 	(building-type-count-total market g:< want-market)
 	(can-build market)
 =>
@@ -156,6 +157,7 @@
 =>
 	(build town-center))
 (defrule
+	(goal hands 0)
 	(building-type-count-total siege-workshop g:< want-workshops)
 	(up-pending-objects c: siege-workshop < 1)
 	(can-build siege-workshop)
@@ -679,6 +681,12 @@
 	(up-compare-goal shooters >= 6)
 	(up-research-status c: ri-bodkin-arrow >= research-pending)
 	(building-type-count-total university < 1)
+	(can-build university)
+=>
+	(set-goal want-university 1))
+(defrule
+	(goal hands 0)
+	(building-type-count-total university g:< want-university)
 	(can-build university)
 =>
 	(build university))

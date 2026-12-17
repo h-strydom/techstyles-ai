@@ -72,3 +72,13 @@ where they were, one for over 16 minutes. Also found and changed:
 - He had mangonels again later on. Not addressed; first see what they do to an army that gets its reinforcements.
 
 Next: 2010 again, then the rest.
+
+**2010 again** (20261217-183039, stopped at 28:40): reinforcements come now, no time at all under his town centre, and after the first fight straight to
+his real gold. Two new faults, both about getting around:
+- From 19:42 to 21:06 eight stood at his gold and eleven at the front, 21 tiles apart. The eight waited for those behind, and those behind were put
+  into new lots at random every three seconds, so they formed up again and again. Two of his knights found five archers alone. Now the lots are fixed,
+  and the wait is twelve seconds at most.
+- The siege workshop stood right outside the front gate, so everybody jammed there or took the gate at the back. The game's script had placed it, and it
+  doesn't know about gates. Lua now places the siege workshop, the market and the university too, and six tiles on both sides of every gate stay free.
+
+Next: 2010 once more with both.
