@@ -139,3 +139,4 @@ Artemis defends; when one gets better, the other has to catch up.
 | [57](057-from-outside.md) | Shooting into his town from outside it | **Seven wins of ten** against PromiDE, on the maps she was tuned on |
 | [58](058-no-long-walks-home.md) | No long walks home | **Failed**: two wins of five. Turning round too early lost twice as many soldiers; the stricter rule: one of three. Taken out again |
 | [59](059-houses-are-the-wall.md) | Houses and production are the wall | On recordings: 32 palisades left to close at 18:00 instead of 52. Plays next |
+| [60](060-an-army-to-lean-on.md) | An army to lean on when the opening does not win: one unit paid in gold, two that cost none | Written, plays after 59 |
