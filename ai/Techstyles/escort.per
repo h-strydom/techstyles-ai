@@ -52,7 +52,8 @@
 	(up-compare-goal local-total >= 1)
 =>
 	(up-target-objects 0 action-default -1 stance-aggressive))
-; Nobody riding up, but he has riders: along with the group, so they're there when it happens. Five tiles behind it: right among the archers
+; Nobody riding up: along with the group, so they're there when it happens. Not only once she has seen riders: a spearman sees six tiles, and knights
+; stood eight away while the archers went on alone. Five tiles behind it: right among the archers
 ; they went for the houses and lumberjacks next to his town centre, and three of six died there.
 (defrule
 	(goal tick 1)
@@ -60,8 +61,6 @@
 	(up-compare-goal riders <= 0)
 	(up-compare-goal front-size >= 4)
 	(up-compare-goal raiders <= 0)
-(or	(up-compare-goal enemy-knights >= 1)
-	(up-compare-goal enemy-scouts >= 3))
 =>
 	(up-modify-goal spear-x g:= group-x)
 	(up-modify-goal spear-y g:= group-y)
@@ -76,8 +75,6 @@
 	(up-compare-goal riders <= 0)
 	(up-compare-goal front-size >= 4)
 	(up-compare-goal raiders <= 0)
-(or	(up-compare-goal enemy-knights >= 1)
-	(up-compare-goal enemy-scouts >= 3))
 	(up-compare-goal local-total >= 1)
 =>
 	(up-target-point spear-x action-move -1 stance-defensive))

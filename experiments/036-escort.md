@@ -21,3 +21,9 @@ spearmen against 6 knights, ten maps), with a 95% range that leaves out 0.
   centre.
 - Map 2004: the spearmen went for the knights in both versions. With the new orders they then followed the archers up to his town centre, attacked houses and lumberjacks there, and
   three of six died. Now they stay five tiles behind the archers.
+
+**Second drill: no good either.** Version `09a310a`, maps 2004 and 2005 (`20261217-093619` without, `20261217-093704` with). His distances in a drill count from our town centre, so the knights stood
+close to our base, and the archers never met one. Two matches each, 2.0 soldiers lost without and 4.5 with, which says nothing about guarding archers.
+
+It did show a mistake. The spearmen only walked along once she had seen a knight, so on map 2005 they stood still for a minute while the archers went on alone. Then all six knights came, and all
+six spearmen died for two of them. Now they always walk along, and the knights stand on the archers' way, 62 tiles from our town centre.
