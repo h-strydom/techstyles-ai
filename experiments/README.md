@@ -127,3 +127,4 @@ Artemis defends; when one gets better, the other has to catch up.
 | [45](045-lua-army.md) | Can Lua lead the army? | Better: his army gone by 22:45, but too many lost and nothing done with it |
 | [46](046-stay-on-his-gold.md) | Win the first fight, then stay on his gold | His army: 36 killed for 14 lost by 26:00. His economy survived. Third version being played |
 | [47](047-scouting.md) | Where should the scout ride? | Built and tested without the game; not played yet |
+| [48](048-between-tower-and-town-centre.md) | Stuck between a tower and a town centre | Reproduced and solved without the game: 69 deaths to 1. Being played |
