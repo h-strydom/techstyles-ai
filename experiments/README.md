@@ -134,3 +134,4 @@ Artemis defends; when one gets better, the other has to catch up.
 | [52](052-chasing-and-animals.md) | Chasing into his town centre, and wild animals | One of 28 lost under his fire instead of 12 of 23 |
 | [53](053-heatmap.md) | Where the army stands: a heatmap | Lost; villagers in the open still left alone |
 | [54](054-trades.md) | Which fights, and against whom | Won at 34:50, the fastest official win so far; ten maps next |
+| [55](055-fire-and-riders.md) | Standing in fire, and walking away from riders | Far fewer lost under his fire without the game; ten maps running |
