@@ -1,20 +1,12 @@
 ; Defending: villagers in reach of raiders run inside, the soldiers at home go for the raiders, if there are enough of them.
-; --- How many soldiers at home, and how many of them at the town centre ------------------------------------------------
+; --- How many soldiers belong to no party, also those inside a building -----------------------------------------------
 (defrule
 	(goal tick 1)
 =>
-	(up-full-reset-search)
-	(up-set-target-point home-x)
-	(up-filter-distance c: -1 c: home-radius)
-	(up-filter-include cmdid-military -1 -1 -1)
-	(up-find-local c: all-units-class c: 60)
-	(up-remove-objects search-local object-data-group-flag == front-group)
-	(up-remove-objects search-local object-data-group-flag == front-group-2)
-	(up-get-search-state local-total)
-	(up-modify-goal guard g:= local-total)
-	(up-remove-objects search-local object-data-distance > guard-radius)
-	(up-get-search-state local-total)
-	(up-modify-goal guard-near g:= local-total))
+	(up-get-fact military-population 0 guard)
+	(up-modify-goal guard g:- front-size)
+	(up-modify-goal guard g:- front-size-2)
+	(up-modify-goal guard c:max 0))
 (defrule
 	(goal tick 1)
 =>
@@ -37,16 +29,24 @@
 	(up-get-search-state local-total)
 	(up-modify-goal raiders g:= remote-total))
 
-; Too few for them? Then nobody goes out: everyone to the town centre, whose arrows help, until there are enough. Otherwise each new
-; soldier walks into the whole raid alone: 63 of 91 died like that in one match.
+; Too few for them? Then nobody goes out: whoever is trained stays inside the building, the others go into the town centre, where
+; they add arrows. Enough of them? Then everyone comes out at once. Otherwise each new soldier walks into the whole raid alone: 63 of 91
+; died like that in one match.
 (defrule
 	(goal tick 1)
 	(goal holding 1)
 (or	(up-compare-goal raiders < raid-size)
-	(up-compare-goal guard-near g:>= raiders))
+	(up-compare-goal guard g:>= raiders))
 =>
 	(set-goal holding 0)
-	(up-chat-data-to-self "home: out with %d" g: guard-near))
+	(up-gather-inside c: archery-range c: 0)
+	(up-gather-inside c: barracks c: 0)
+	(up-gather-inside c: stable c: 0)
+	(up-ungarrison c: archery-range)
+	(up-ungarrison c: barracks)
+	(up-ungarrison c: stable)
+	(up-ungarrison c: town-center)
+	(up-chat-data-to-self "home: out with %d" g: guard))
 (defrule
 	(goal tick 1)
 =>
@@ -60,7 +60,10 @@
 	(up-compare-goal raiders g:> sum)
 =>
 	(set-goal holding 1)
-	(up-chat-data-to-self "home: to the town centre, they are %d" g: raiders))
+	(up-gather-inside c: archery-range c: 1)
+	(up-gather-inside c: barracks c: 1)
+	(up-gather-inside c: stable c: 1)
+	(up-chat-data-to-self "home: inside, they are %d" g: raiders))
 
 ; Soldiers at home who aren't fighting yet. Those in the front group stay out of it.
 (defrule
@@ -154,7 +157,7 @@
 	(disable-timer flee-timer)
 	(enable-timer flee-timer flee-seconds))
 
-; Holding: to the town centre, and from there shoot whoever comes close.
+; Holding: whoever is outside goes into the town centre.
 (defrule
 	(goal tick 1)
 	(goal holding 1)
@@ -162,45 +165,28 @@
 =>
 	(disable-timer hold-timer)
 	(enable-timer hold-timer 3)
-	(set-goal strays 1)
 	(up-full-reset-search)
 	(up-set-target-point home-x)
-	(up-filter-distance c: 7 c: 60)
+	(up-filter-distance c: -1 c: 60)
 	(up-filter-include cmdid-military -1 -1 -1)
 	(up-find-local c: all-units-class c: 60)
 	(up-remove-objects search-local object-data-group-flag == front-group)
 	(up-remove-objects search-local object-data-group-flag == front-group-2)
-	(up-get-search-state local-total))
+	(up-remove-objects search-local object-data-action == actionid-enter)
+	(up-get-search-state local-total)
+	(up-modify-goal strays g:= local-total))
 (defrule
 	(goal tick 1)
 	(goal holding 1)
-	(goal strays 1)
+	(up-compare-goal strays >= 1)
+	(up-set-target-by-id g: home-tc-id)
 =>
-	(set-goal strays 0)
-	(up-target-point home-x action-move -1 stance-defensive))
+	(up-target-objects 1 action-garrison -1 -1))
 (defrule
 	(goal tick 1)
 	(goal holding 1)
 =>
-	(up-full-reset-search)
-	(up-set-target-point home-x)
-	(up-filter-distance c: -1 c: 12)
-	(up-filter-include cmdid-military -1 -1 -1)
-	(up-find-remote c: all-units-class c: 40)
-	(up-clean-search search-remote object-data-distance search-order-asc)
-	(up-filter-distance c: -1 c: 8)
-	(up-find-local c: all-units-class c: 60)
-	(up-remove-objects search-local object-data-group-flag == front-group)
-	(up-remove-objects search-local object-data-group-flag == front-group-2)
-	(up-remove-objects search-local object-data-target >= 0)
-	(up-get-search-state local-total))
-(defrule
-	(goal tick 1)
-	(goal holding 1)
-	(up-compare-goal remote-total >= 1)
-	(up-compare-goal local-total >= 1)
-=>
-	(up-target-objects 0 action-default -1 stance-defensive))
+	(set-goal strays 0))
 
 ; Out again: when the raid is over, or when the raiders have left the town centre's surroundings.
 (defrule
