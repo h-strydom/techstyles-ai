@@ -100,3 +100,4 @@ Artemis defends; when one gets better, the other has to catch up.
 | [18](018-split-and-group.md) | When should an army split up for kills, and when group up for a fight? | planned |
 | [19](019-same-order.md) | Does repeating an order keep archers from shooting? | No. But our archers do half the damage of the built-in AI's |
 | [20](020-focus.md) | All on one target, or everyone the closest? | One target per seven archers. Attack-move loses more soldiers |
+| [21](021-feudal-food.md) | Enough food after the click | Being played |

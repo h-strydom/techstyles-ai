@@ -81,6 +81,17 @@
 	(up-modify-goal gold-wanted g:= villagers)
 	(up-modify-goal gold-wanted c:/ 5)
 	(up-modify-goal gold-wanted g:min count-gold))
+; From the click on, at least so many on food; the wood gives way (experiment 21).
+(defrule
+	(goal tick 1)
+	(up-compare-goal phase >= 2)
+	(up-compare-goal villagers < 36)
+=>
+	(up-modify-goal sum g:= villagers)
+	(up-modify-goal sum g:- gold-wanted)
+	(up-modify-goal sum c:- food-floor)
+	(up-modify-goal sum c:max 4)
+	(up-modify-goal wood-wanted g:min sum))
 ; Saving up, and the food is as good as there: gold now, and nobody new on the farms.
 (defrule
 	(goal tick 1)

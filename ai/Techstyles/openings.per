@@ -521,6 +521,12 @@
 =>
 	(set-goal fighters 1))
 
+; More villagers before the Feudal click than the opening says (experiment 21).
+(defrule
+	(goal tick 1)
+=>
+	(up-modify-goal feudal-at c:+ feudal-more))
+
 ; --- Saving up --------------------------------------------------------------------------------------------------------
 ; A raid stops it, but not halfway: otherwise an enemy who stays around keeps her in the Feudal Age, with 1500 food in the bank.
 (defrule
