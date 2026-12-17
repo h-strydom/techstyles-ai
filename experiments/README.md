@@ -122,3 +122,6 @@ Artemis defends; when one gets better, the other has to catch up.
 | [40](040-safe-wood.md) | Lumber camps behind us? | Two maps: nobody near them any more |
 | [41](041-rush-mangonels.md) | One mangonel or one tower in the way | Being checked |
 | [42](042-riders.md) | Knights along with the archers? | Being checked |
+| [43](043-a-real-rush.md) | A rush that rushes: ten notes from a watched match | In, played with 44 |
+| [44](044-lua-buildings.md) | Can Lua place buildings better than the script? | Yes: nine to eleven tiles from home instead of 23 to 29 aside |
+| [45](045-lua-army.md) | Can Lua lead the army? | Better: his army gone by 22:45, but too many lost and nothing done with it |
