@@ -40,7 +40,8 @@
 	(up-modify-goal forward g:+ tries)
 	(set-goal army-room 3))
 ; While a building waits to be placed, the game looks further away every moment: ranges asked for at 14 tiles ended up at 22 to 42, up to 29
-; to the side (experiment 30). So the order is taken back every three seconds, and given again close by.
+; to the side (experiment 30). So the order is taken back every time round, and given
+; again close by. Every three seconds wasn't enough: then they still ended up at 20 to 33 (29 and 20 forward, up to 23 to the side).
 (defrule
 	(goal tick 1)
 	(up-compare-goal near-most >= 1)
@@ -61,12 +62,12 @@
 =>
 	(set-goal tries 0))
 (defrule
-	(timer-triggered place-timer)
+	(up-compare-goal near-most >= 1)
 	(up-pending-placement c: archery-range)
 =>
 	(up-reset-placement c: archery-range))
 (defrule
-	(timer-triggered place-timer)
+	(up-compare-goal near-most >= 1)
 	(up-pending-placement c: stable)
 =>
 	(up-reset-placement c: stable))

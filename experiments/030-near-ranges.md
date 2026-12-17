@@ -19,3 +19,6 @@ her town centre. So the spot is now straight at the enemy with 3 tiles of room, 
 everything else the same.
 
 ## Result
+
+**First look: half.** Versions `392d782`, maps 2013 and 2009 (`20261217-091221`, `20261217-091653`). Tiles towards the enemy and to the side: 17/15, 3/23 and 14/2 on map 2013;
+29/2, 20/19 and 9/4 on map 2009. The third range is right, the first two aren't. Taking the order back every three seconds is too slow, so now it's every time round.
