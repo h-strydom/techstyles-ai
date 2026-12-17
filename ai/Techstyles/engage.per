@@ -192,6 +192,14 @@
 	(up-compare-goal foes <= 2)
 =>
 	(set-goal tower-min 0))
+; Twenty or more don't care about one tower, whoever stands there: 39 walked up and down in front of one for four minutes, and didn't shoot (experiment 41).
+(defrule
+	(goal tick 1)
+	(up-compare-goal party-size >= pass-tower)
+	(up-compare-goal tower-garrison <= 2)
+	(up-compare-goal tower-kind == tower-class)
+=>
+	(set-goal tower-min 0))
 ; Whom to hit near a tower: an archer stands a few tiles back from its target, and can hit what it wouldn't walk up to.
 (defrule
 	(goal tick 1)

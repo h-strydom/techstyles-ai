@@ -18,3 +18,14 @@ Not while they are in our base or their army is larger.
 lost mustn't get worse.
 
 ## Result
+
+**First look: the food is there.** Version `07beb8d`, maps 2009 (`20261217-100124`) and 2013 (`20261217-100557`).
+
+| | 2009 before | 2009 now | 2013 before | 2013 now |
+|---|---|---|---|---|
+| Farms at 16:00 | 4 | 11 | 5 | 11 |
+| Villagers at 24:00 | 32 | 44 | 39 | 46 |
+| His villagers at 24:00 | 40 | 41 | 41 | 41 |
+| Castle Age, after his | 7:40 | 6:14 | 6:20 | 5:45 |
+
+Two of the three marks are met, the Castle Age is still four minutes too late. From 18:00 to 24:00 she has 200 to 490 food and keeps spending it on soldiers. Neither match was won.

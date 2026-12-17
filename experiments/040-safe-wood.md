@@ -15,3 +15,6 @@ ours gets the next one. If she finds none, the game chooses.
 range that leaves out 0. Two maps first, then ten.
 
 ## Result
+
+**First look: it works.** Version `07beb8d`, the same two matches. Every later camp was at most 20 tiles from her town centre, and none stood more than 14 tiles towards him. Enemies stood near a later
+camp for 0 seconds on both maps; on map 2013 that was 389. Her villagers worked next to enemies there for 41 seconds instead of 272.

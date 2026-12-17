@@ -241,6 +241,13 @@
 	(set-goal tower-min-2 0))
 (defrule
 	(goal tick 1)
+	(up-compare-goal party-size-2 >= pass-tower)
+	(up-compare-goal tower-garrison-2 <= 2)
+	(up-compare-goal tower-kind-2 == tower-class)
+=>
+	(set-goal tower-min-2 0))
+(defrule
+	(goal tick 1)
 =>
 	(up-modify-goal tower-hit-2 g:= tower-min-2))
 (defrule

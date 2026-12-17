@@ -1,0 +1,132 @@
+; Mangonels and riders of our own. Loaded last, so these orders win.
+
+; --- A mangonel close by and hardly anyone with it: everybody at it, right up to it. 41 skirmishers beat an army of 22, then one mangonel killed
+; thirty of them in 85 seconds: they all aimed at it, and never more than four stood close enough (experiment 41) ---------------
+(defrule
+	(true)
+=>
+	(set-goal rush 0))
+(defrule
+	(goal tick 1)
+	(goal rushing 1)
+	(up-compare-goal front-size >= 6)
+	(up-timer-status retreat-timer != timer-running)
+=>
+	(up-full-reset-search)
+	(up-set-target-point group-x)
+	(up-filter-distance c: -1 c: 16)
+	(up-find-remote c: mangonel-line c: 5)
+	(up-set-target-point enemy-x)
+	(up-remove-objects search-remote object-data-distance < 11)
+	(up-set-target-point group-x)
+	(up-clean-search search-remote object-data-distance search-order-asc)
+	(up-remove-objects search-remote object-data-index >= 1)
+	(up-get-search-state local-total)
+	(up-modify-goal rush g:= remote-total)
+	(up-modify-goal sum g:= foes)
+	(up-modify-goal sum c:* 2))
+(defrule
+	(up-compare-goal rush >= 1)
+	(up-compare-goal sum g:> front-size)
+=>
+	(set-goal rush 0))
+(defrule
+	(up-compare-goal rush >= 1)
+	(up-set-target-object search-remote c: 0)
+=>
+	(up-get-point position-object rush-x)
+	(up-reset-filters)
+	(up-find-local g: front-a c: 120)
+	(up-find-local g: front-b c: 120)
+	(up-remove-objects search-local object-data-group-flag != front-group)
+	(up-set-target-point rush-x)
+	(up-remove-objects search-local object-data-distance > 24)
+	(up-get-search-state local-total))
+; Whoever is too far to shoot walks right up to it, the others shoot.
+(defrule
+	(up-compare-goal rush >= 1)
+	(up-compare-goal local-total >= 1)
+=>
+	(up-remove-objects search-local object-data-distance <= 5)
+	(up-target-point rush-x action-move -1 stance-defensive)
+	(up-reset-search 1 1 0 0)
+	(up-reset-filters)
+	(up-find-local g: front-a c: 120)
+	(up-find-local g: front-b c: 120)
+	(up-remove-objects search-local object-data-group-flag != front-group)
+	(up-set-target-point rush-x)
+	(up-remove-objects search-local object-data-distance > 5)
+	(up-remove-objects search-local object-data-target == siege-weapon-class)
+	(up-get-search-state local-total))
+(defrule
+	(up-compare-goal rush >= 1)
+	(up-compare-goal local-total >= 1)
+=>
+	(up-target-objects 0 action-default -1 stance-defensive))
+
+; --- Riders: along with the group, and at mangonels first, then at whoever shoots (experiment 42) ------------------------
+(defrule
+	(true)
+=>
+	(set-goal our-riders 0)
+	(set-goal ride 0))
+(defrule
+	(goal tick 1)
+	(goal riding 1)
+	(goal fighters 1)
+	(unit-type-count knight-line >= 1)
+	(up-compare-goal front-size >= 4)
+	(up-compare-goal raiders <= 0)
+=>
+	(up-full-reset-search)
+	(up-find-local c: knight-line c: 40)
+	(up-get-search-state local-total)
+	(up-modify-goal our-riders g:= local-total)
+	(up-set-target-point group-x)
+	(up-filter-distance c: -1 c: 16)
+	(up-find-remote c: mangonel-line c: 5)
+	(up-get-search-state local-total)
+	(up-modify-goal ride g:= remote-total))
+(defrule
+	(up-compare-goal our-riders >= 4)
+	(up-compare-goal ride <= 0)
+=>
+	(up-set-target-point group-x)
+	(up-filter-distance c: -1 c: 12)
+	(up-find-remote c: archery-class c: 40))
+(defrule
+	(up-compare-goal our-riders >= 1)
+=>
+	(up-set-target-point enemy-x)
+	(up-remove-objects search-remote object-data-distance < 12)
+	(up-set-target-point tower-x)
+	(up-remove-objects search-remote object-data-distance g:< tower-min)
+	(up-set-target-point group-x)
+	(up-clean-search search-remote object-data-distance search-order-asc)
+	(up-remove-objects search-remote object-data-index >= 3)
+	(up-get-search-state local-total)
+	(up-modify-goal ride g:= remote-total))
+(defrule
+	(up-compare-goal our-riders >= 1)
+	(up-compare-goal ride >= 1)
+=>
+	(up-remove-objects search-local object-data-target == siege-weapon-class)
+	(up-remove-objects search-local object-data-target == archery-class)
+	(up-get-search-state local-total))
+(defrule
+	(up-compare-goal our-riders >= 1)
+	(up-compare-goal ride >= 1)
+	(up-compare-goal local-total >= 1)
+=>
+	(up-target-objects 0 action-default -1 stance-aggressive))
+(defrule
+	(up-compare-goal our-riders >= 1)
+	(up-compare-goal ride <= 0)
+=>
+	(up-modify-goal rush-x g:= group-x)
+	(up-modify-goal rush-y g:= group-y)
+	(up-lerp-tiles rush-x home-x c: 4)
+	(up-bound-point rush-x rush-x)
+	(up-set-target-point rush-x)
+	(up-remove-objects search-local object-data-distance <= 4)
+	(up-target-point rush-x action-move -1 stance-defensive))

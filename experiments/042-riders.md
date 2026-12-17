@@ -1,0 +1,11 @@
+# 42. Knights along with the archers
+
+**Seen in the recordings**: from 31:00 on she has food and gold she can't use, and no wood. Map 2013 (`20261217-100557`) at 32:00: 1258 food, 328 wood, 670 gold. Map 2009 (`20261217-100124`) at 34:00:
+1451, 26 and 824. She makes skirmishers, up to 40, which need wood. Knights need food and gold, and beat both skirmishers and mangonels.
+
+**Change** (`add-riders 1`): in the Castle Age against skirmishers, a stable and up to twelve knights. They go along four tiles behind the group. Mangonels within 16 tiles are theirs, and with four of
+them everyone within 12 tiles who shoots. Not in reach of a town centre or tower.
+
+**Pass mark, set before the matches:** ten maps, killed minus lost up with a 95% range that leaves out 0, and more matches won.
+
+## Result

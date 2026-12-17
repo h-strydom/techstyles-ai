@@ -297,3 +297,16 @@
 	(set-goal farms-due 1)
 	(set-goal want-blacksmith 0)
 	(up-modify-goal want-ranges c:min 1))
+
+; --- Riders beat skirmishers and mangonels, and they cost what she has too much of: food and gold. 1258 and 670 lay around on map 2013, with the
+; wood gone (experiment 42) --------------------------------------------------------------------------------------------
+(defrule
+	(goal tick 1)
+	(goal riding 1)
+	(goal fighters 1)
+	(goal behind 0)
+	(up-compare-goal phase >= 5)
+	(up-compare-goal enemy-skirms >= skirms-matter)
+=>
+	(up-modify-goal want-stables c:max 1)
+	(up-modify-goal want-knights c:max 12))
