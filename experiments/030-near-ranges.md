@@ -10,9 +10,12 @@ more enemies than friends within 12 tiles for 601 seconds, all ranges together.
 **Why so far:** while a building waits to be placed, the game looks further and further away. That's a bug of ours, not a choice.
 
 **Change** (`army-near 8`): at most 8 tiles from the town centre, still on the enemy's side, and an order that isn't placed within three seconds is taken back and
-given again.
+given again. If there was no room, one tile further out in the same direction.
 
-**Pass mark, set before the matches:** every range within 16 tiles; seconds cut off at least halved; "killed minus lost" not worse beyond luck. Ten maps, 35 minutes,
+**The direction counts too** (the user, after the first version): 13 of 31 ranges stood more than 45° off the line to the enemy, and in the old version one was behind
+her town centre. So the spot is now straight at the enemy with 3 tiles of room, instead of 6.
+
+**Pass mark, set before the matches:** every range within 16 tiles and within 45° of the line to the enemy; seconds cut off at least halved; "killed minus lost" not worse beyond luck. Ten maps, 35 minutes,
 everything else the same.
 
 ## Result
