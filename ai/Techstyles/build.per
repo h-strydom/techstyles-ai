@@ -323,7 +323,8 @@
 	(up-chat-data-to-self "upgrade: elite skirmisher with %d villagers" g: villagers))
 
 ; --- Soldiers ---------------------------------------------------------------------------------------------------------
-; While saving for the Castle Age, only with what is left over: 800 food and 200 gold.
+; While saving for the Castle Age, only with what is left over: 800 food and 200 gold. With pivot 1 skirmishers go on while there is wood for
+; them: on two maps she had just beaten the enemy, and then trained nobody for two minutes with 500 wood in the bank.
 ; A few spearmen when raiders come, whatever the opening.
 (defrule
 	(current-age >= feudal-age)
@@ -379,7 +380,9 @@
 (defrule
 	(unit-type-count-total skirmisher-line g:< want-skirms)
 	(or	(goal saving 0)
-	(food-amount >= 825))
+	(or	(food-amount >= 825)
+	(and	(goal pivoting 1)
+		(wood-amount >= 200))))
 	(goal range-kept 0)
 	(can-train skirmisher-line)
 =>

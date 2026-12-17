@@ -33,3 +33,14 @@ And always: an enemy skirmisher counts for more the more of our army are archers
 average. Also written down: soldiers trained, bank at 24 and 30 minutes, matches won.
 
 ## Result
+
+**First look**, version `e478393`, maps 2013 (`20261217-090216`) and 2009 (`20261217-090651`). The pivot itself works:
+
+- Map 2013: skirmishers from 17:04 on, a third range at 20:00. At 20:00 21 soldiers against 13, at 24:00 they had no army left. 0 villagers lost, it was 18.
+- Map 2009: 8 skirmishers trained in the two minutes before 22:00, and then 16 against 7.
+
+Neither match was won, and "killed minus lost" hardly moved (-46, it was -49, and -33, it was -25). What went wrong after the won fight:
+
+1. She saved for the Castle Age and trained nobody from 24:00 to 26:00, with over 500 wood. Now skirmishers go on while there's 200 wood.
+2. She remembered the most skirmishers ever seen, so against knights she kept making them. Now a lost army is forgotten, and knights are met with spearmen.
+3. 700 to 1100 gold lay unused. Now nobody mines from 350 gold on while skirmishers are the answer.
