@@ -65,3 +65,14 @@ Map 2013, 20261217-211331, AI 808007f, lost at 47:12. The Castle Age at 19:43, t
 
 **Changed:** no pivot at all in the boom, skirmishers from one range instead, eight to fifteen; the first town centre before any upgrade; a deserted foundation gets a builder unless his soldiers stand next to
 it.
+
+## Match 5: the first win (into knights)
+
+Map 2013, 20261217-211945, AI 808007f, won at 42:54 with 62 villagers and 36 soldiers against 14 and 2. The Castle Age at 19:08, two knights out raiding at 20:02, six by 21:39, riding along with seven to
+eleven skirmishers.
+
+- He went from 41 villagers at 22:00 to 26 at 40:00 and had at most ten soldiers at any full minute in between.
+- The knights mostly went from one of his camps to the next and kept clear of spearmen. Six of them died all match.
+- It took long: she stood at 30 villagers from 20:00 to 25:00, with 420 gold at 24:00 and 530 at 26:00 and about 130 and 60 food. The second town centre only came at 41:02.
+
+**Changed:** with knights first, 250 gold and less than 150 food, four miners are enough. Before, that began at 450.

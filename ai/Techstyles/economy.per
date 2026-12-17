@@ -268,6 +268,16 @@
 	(gold-amount >= 700)
 =>
 	(up-modify-goal gold-wanted c:/ 2))
+; Knights first, and the gold is there but not the food: 30 villagers from 20:00 to 25:00, with 420 gold and 130 food at 24:00 (experiment 63, match 5).
+(defrule
+	(goal tick 1)
+	(goal fast 3)
+	(up-compare-goal phase >= 5)
+	(gold-amount >= 250)
+	(food-amount < 150)
+	(up-compare-goal gold-wanted >= 5)
+=>
+	(set-goal gold-wanted 4))
 ; Sixteen miners with 800 gold in the bank, 27 food and 16 wood (experiment 63): half of them cut, the others farm.
 (defrule
 	(goal tick 1)
