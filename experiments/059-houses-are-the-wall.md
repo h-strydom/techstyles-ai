@@ -56,3 +56,8 @@ walled herself in.
 Changed: the army's map knows our gates and our walls. The spot for the gate that faces him is kept free before the first building goes on the line, and
 a second gate comes on the far side. What the wall goes around is fixed once the first gate is ordered. No palisade goes up while no gate leads out. On ten
 recorded maps the test now finds a way out through a gate and no other hole, also with a camp added outside later. Next: 2008 again.
+
+**2008 again** (20261217-180525): won at 32:10. The gate facing him was ordered at 19:56, a second one at 22:44, closed at 25:14 with no hole, and no
+soldier got stuck inside. Seen on the way: four guards, two on each side of his town, all got the order "straight to the gold" that was right for the two
+already there, so the others walked past his town centre (140 soldier seconds within 8 tiles of it, all in minutes 27 and 28). Now every lot that stands
+together gets its own way, also reinforcements and whoever goes home. Next: 2009 to 2013.
