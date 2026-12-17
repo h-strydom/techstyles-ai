@@ -41,3 +41,8 @@ first range within 14 tiles. Farms wait for a lumber camp that's due (`camp-due`
 **Map 2004 again:** 45 villagers and 26 soldiers against 30 and 2 at 24:00, no villager lost, wall closed at 23:56 without a hole. He clicked up two
 minutes late and never came, so the safe builders weren't tested by him. The second range stood only at 17:42: farms took its wood while 250 food lay
 around. Farms now wait for it from 150 food on.
+
+**Ten maps, first part:** 2004 won at 30:48 and 2005 at 31:36, both with one soldier or none left on his side. 2006 stopped at 19:00 as hopeless: no
+lumber camp was ever built. The scout rode past the woods, knew 29 trees when it left for his base at 3:00 (50 and 120 in two earlier matches), and
+only a wood with 14 trees close together counted. Now the scout stays until it has seen one, at most until 5:30, and after 3:30 a thin wood will do.
+The batch goes on from 2006 with that.
