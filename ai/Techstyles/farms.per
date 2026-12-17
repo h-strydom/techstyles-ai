@@ -18,6 +18,7 @@
 (defrule
 	(goal phase 3)
 	(up-compare-goal food-min >= 1)
+	(goal camp-due 0)
 	(up-compare-goal bushes <= 4)
 (or	(building-type-count-total archery-range >= 1)
 	(building-type-count-total stable >= 1))
@@ -36,6 +37,7 @@
 (defrule
 	(goal farms-due 1)
 	(idle-farm-count < 2)
+	(goal camp-due 0)
 	(up-pending-objects c: farm < 3)
 	(building-type-count-total farm g:< want-farms)
 	(can-build farm)

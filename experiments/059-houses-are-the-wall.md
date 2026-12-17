@@ -29,3 +29,11 @@ corner really stop everybody. Setting `lua-walls`, off by default. To be played:
 
 Still open: the second range stood at 16:14, against 12:24 and 13:46 in the two matches without walls on this map. One match can't say whether
 the walls cause that.
+
+**First map of ten: lost, batch stopped** (map 2004, 18 villagers and a hopeless army at 43:00; without walls she won this map at 32:54).
+- Between 20:00 and 23:00 eleven builders were lost, each sent to a site with 8 to 16 archers beside it. Nothing looked for enemies there.
+- The barracks and first range stood 16 and 18 tiles from home instead of 11. The barracks was up 50 seconds later, the mine over two minutes.
+- 21 lumberjacks shared one camp until 18:23: farms kept taking the wood for the second one.
+
+Changed: no site and no way there within reach of two of his soldiers, unless more of ours are there, and builders are called back. Barracks and
+first range within 14 tiles. Farms wait for a lumber camp that's due (`camp-due`). Next: this map again, then the ten.

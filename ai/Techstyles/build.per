@@ -29,6 +29,10 @@
 	(building-available castle)
 =>
 	(set-goal building-due 1))
+(defrule
+	(goal camp-due 1)
+=>
+	(set-goal building-due 1))
 
 ; --- Buildings --------------------------------------------------------------------------------------------------------
 ; Where the army is trained goes on the enemy's side of the town centre, so soldiers are on their way sooner.
