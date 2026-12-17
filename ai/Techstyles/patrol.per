@@ -54,7 +54,7 @@
 	(up-remove-objects search-remote object-data-distance g:< min-from-tc)
 	(up-remove-objects search-remote object-data-distance > 35)
 	(up-set-target-point tower-x)
-	(up-remove-objects search-remote object-data-distance < tower-reach)
+	(up-remove-objects search-remote object-data-distance g:< tower-min)
 	(up-clean-search search-remote object-data-id search-order-asc)
 	(up-get-search-state local-total)
 	(up-modify-goal camps g:= remote-total))
@@ -150,6 +150,7 @@
 (defrule
 	(goal targets -1)
 	(up-compare-goal towers >= 1)
+	(up-compare-goal tower-min >= 1)
 	(up-compare-goal tower-distance <= 16)
 =>
 	(up-get-point-distance group-x ring-x half-way-distance)
@@ -157,6 +158,7 @@
 (defrule
 	(goal targets -1)
 	(up-compare-goal towers >= 1)
+	(up-compare-goal tower-min >= 1)
 	(up-compare-goal tower-distance <= 16)
 	(up-compare-goal camp-tower g:< half-way-distance)
 =>

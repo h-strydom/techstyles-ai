@@ -85,6 +85,17 @@
 =>
 	(up-modify-goal limit c:* stand-ground)
 	(up-modify-goal limit c:/ 100))
+; A tower takes about twelve seconds per archer. A big group with nobody to stop it doesn't go out of its way for one.
+(defrule
+	(goal tick 1)
+=>
+	(set-goal tower-min tower-reach))
+(defrule
+	(goal tick 1)
+	(up-compare-goal party-size >= ignore-tower)
+	(up-compare-goal foes <= 2)
+=>
+	(set-goal tower-min 0))
 ; A lost fight: step back towards home.
 (defrule
 	(goal tick 1)
@@ -182,7 +193,7 @@
 	(up-set-target-point enemy-x)
 	(up-remove-objects search-remote object-data-distance g:< target-min)
 	(up-set-target-point tower-x)
-	(up-remove-objects search-remote object-data-distance < tower-reach)
+	(up-remove-objects search-remote object-data-distance g:< tower-min)
 	(up-get-search-state local-total)
 	(up-modify-goal targets g:= remote-total)
 	(up-modify-goal engaged g:= targets))
@@ -214,7 +225,7 @@
 	(up-set-target-point enemy-x)
 	(up-remove-objects search-remote object-data-distance g:< target-min)
 	(up-set-target-point tower-x)
-	(up-remove-objects search-remote object-data-distance < tower-reach)
+	(up-remove-objects search-remote object-data-distance g:< tower-min)
 	(up-get-search-state local-total)
 	(up-modify-goal targets g:= remote-total)
 	(up-modify-goal engaged g:= targets))
@@ -232,7 +243,7 @@
 	(up-set-target-point enemy-x)
 	(up-remove-objects search-remote object-data-distance g:< target-min)
 	(up-set-target-point tower-x)
-	(up-remove-objects search-remote object-data-distance < tower-reach)
+	(up-remove-objects search-remote object-data-distance g:< tower-min)
 	(up-get-search-state local-total)
 	(up-modify-goal targets g:= remote-total)
 	(up-modify-goal engaged g:= targets))
@@ -253,7 +264,7 @@
 	(up-set-target-point enemy-x)
 	(up-remove-objects search-remote object-data-distance g:< target-min)
 	(up-set-target-point tower-x)
-	(up-remove-objects search-remote object-data-distance < tower-reach)
+	(up-remove-objects search-remote object-data-distance g:< tower-min)
 	(up-get-search-state local-total)
 	(up-modify-goal targets g:= remote-total)
 	(up-modify-goal engaged g:= targets))
