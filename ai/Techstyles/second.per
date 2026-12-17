@@ -764,6 +764,49 @@
 =>
 	(up-modify-goal melee-front-2 g:= melee-2)
 	(set-goal melee-2 0))
+(defrule
+	(true)
+=>
+	(set-goal stones 0)
+	(set-goal stone-ready -1))
+(defrule
+	(goal dodging 1)
+	(up-compare-goal front-size-2 >= 1)
+=>
+	(up-full-reset-search)
+	(up-set-target-point group-x-2)
+	(up-filter-distance c: -1 c: 13)
+	(up-find-remote c: mangonel-line c: 5)
+	(up-set-target-point group-x-2)
+	(up-clean-search search-remote object-data-next-attack search-order-desc)
+	(up-get-search-state local-total)
+	(up-modify-goal stones g:= remote-total))
+(defrule
+	(up-compare-goal stones >= 1)
+	(up-set-target-object search-remote c: 0)
+=>
+	(up-get-point position-object stone-x)
+	(up-get-object-data object-data-next-attack stone-ready))
+(defrule
+	(up-compare-goal stones >= 1)
+	(up-compare-goal stone-ready >= 4200)
+	(up-timer-status dodge-timer != timer-running)
+=>
+	(disable-timer dodge-timer)
+	(enable-timer dodge-timer 4)
+	(up-modify-goal dodge-x g:= group-x-2)
+	(up-modify-goal dodge-y g:= group-y-2)
+	(up-cross-tiles dodge-x stone-x g: dodge-step)
+	(up-bound-point dodge-x dodge-x)
+	(up-modify-goal dodge-step c:* -1)
+	(up-full-reset-search)
+	(up-set-target-point group-x-2)
+	(up-filter-distance c: -1 c: 6)
+	(up-find-local g: front-a c: 120)
+	(up-find-local g: front-b c: 120)
+	(up-remove-objects search-local object-data-group-flag != front-group-2)
+	(up-target-point dodge-x action-move -1 stance-defensive)
+	(up-chat-data-to-self "second: step-2 aside, the next stone comes in %d ms" g: stone-ready))
 
 ; safety.per
 (defrule

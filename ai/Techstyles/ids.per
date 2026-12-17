@@ -232,6 +232,14 @@
 (defconst tower-kind-2 276)
 (defconst gold-on 277)
 (defconst gold-only 278)           ; 1: the group only goes where he mines gold
+(defconst dodging 279)
+(defconst stones 280)               ; mangonels close to the group, where one is, and the milliseconds until its next shot
+(defconst stone-x 281)
+(defconst stone-y 282)
+(defconst stone-ready 283)
+(defconst dodge-x 284)
+(defconst dodge-y 285)
+(defconst dodge-step 286)           ; so many tiles to the side, left and right by turns
 (defconst tries 270)                ; tiles further out, because there was no room
 (defconst army-room 271)            ; how far from the spot a military building may go
 (defconst holding 232)              ; 1: too few to go out and meet the raid
@@ -264,6 +272,7 @@
 (defconst food-timer 51)
 (defconst aim-timer 52)
 (defconst place-timer 53)
+(defconst dodge-timer 55)
 (defconst gold-timer 54)             ; running: there are enemies at our mine
 (defconst fight-timer-2 50)
 
@@ -374,6 +383,7 @@
 (defconst search-local 1)
 (defconst search-remote 2)
 (defconst search-order-asc 1)
+(defconst search-order-desc 2)
 (defconst find-closest 2)
 (defconst research-available 1)
 (defconst research-pending 2)
