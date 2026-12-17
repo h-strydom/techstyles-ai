@@ -11,9 +11,11 @@
 - Where the grid has no way out, the game looks for it.
 - With archers or skirmishers close behind us, home more than 22 tiles away and the estimate at 0.6 or better, she turns round and fights. With them that close she only breaks off below 0.7 instead of 0.9.
 - Villagers aren't a mangonel's escort.
+- A post that some of ours just had to leave gets no new guards for two minutes: on map 2007 two at a time went to the same farms twelve times.
+- Guards also shoot villagers who stand in his town centre's reach, from outside it.
 
 **Pass mark** on maps 2004 to 2013: seven wins of ten, and no group standing still for a minute.
 
 ## Result
 
-Without the game, 154 situations: 1977 lost and 2440 killed, against 2124 and 2468. In the game: not played yet.
+Without the game, 154 situations: 1910 lost and 2425 killed, against 2124 and 2468. In the game: not played yet.
