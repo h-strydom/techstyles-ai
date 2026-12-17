@@ -47,3 +47,17 @@ Map 2013, 20261217-223642, AI 9673a8f, won at 34:42 with 63 villagers and 37 sol
 **Changed:** back to four on wood once the barracks is placed, and during the click eight instead of eleven: there were 349 wood and 9 food at 10:00.
 
 Two wins out of two, and both of them the archers'. If the next one isn't quicker, the drush costs more than it brings, and opening 3 is the better version of the same plan.
+
+## Match 4: no gold, no knights (into a fast castle)
+
+Map 2013, 20261217-224120, AI 9673a8f, ended at 26:13 as a loss, with 41 villagers and four soldiers against 48 and 17. The town centre was still working and nobody's AI gives up, so it was probably
+ended by hand. It was going nowhere anyway.
+
+- The third militia at 8:52, the click at 10:05, the Castle Age at 19:32, against 9:25 and 19:08 without a drush (experiment 63, match 5). The militia killed nobody.
+- He came at 17:00 with skirmishers and spearmen and stayed. From 18:00 on nobody mined gold: 28 gold from 20:00 to the end, so one knight. **Against his skirmishers a knight was worth four to ten times its price**, says the
+  threat matrix.
+- 400 to 700 wood and some 30 food lay there meanwhile. 18 skirmishers came out one by one and died one by one.
+
+**Changed:** off the gold in the Castle Age, she sells wood from 350 on; with less than 100 food and 250 wood, half the lumberjacks farm.
+
+Still open: a first fighting force before the Castle Age when he's already at the door, and whether the drush does anything at all.

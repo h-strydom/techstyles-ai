@@ -202,6 +202,17 @@
 	(can-sell-commodity wood)
 =>
 	(sell-commodity wood))
+; Off the gold altogether: every bit counts. 28 gold from 20:00 to the end, with 400 to 700 wood, when knights were worth ten times what he had (experiment 64).
+(defrule
+	(goal tick 1)
+	(goal pivoting 1)
+	(up-compare-goal phase >= 5)
+	(building-type-count market >= 1)
+	(wood-amount >= 350)
+	(gold-amount < 100)
+	(can-sell-commodity wood)
+=>
+	(sell-commodity wood))
 ; No food, and the others lie around: wood into gold, gold into food.
 (defrule
 	(goal tick 1)

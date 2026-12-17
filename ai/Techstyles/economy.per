@@ -298,6 +298,14 @@
 	(wood-amount >= 500)
 =>
 	(up-modify-goal wood-wanted c:/ 2))
+; Earlier when there's nothing to eat: 30 food and 500 wood for four minutes, and the lumberjacks went to and fro around that line (experiment 64).
+(defrule
+	(goal tick 1)
+	(up-compare-goal phase >= 3)
+	(wood-amount >= 250)
+	(food-amount < 100)
+=>
+	(up-modify-goal wood-wanted c:/ 2))
 (defrule
 	(goal tick 1)
 =>
