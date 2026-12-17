@@ -26,3 +26,16 @@ Until 19:00 she lost ten scouts for two villagers, three skirmishers and four sp
 - **Standing still:** a hurt scout got no new order for 30 seconds because the next step was less than 1.5 tiles away.
 
 In the simulator the new flight costs something against four spearmen: 17 villagers for two scouts, where it was 22 for one.
+
+## Match 2: they live, and do nothing
+
+Map 2013, 20261217-190711, stopped at 30 minutes, undecided. The stable 54 seconds earlier (9:42), the first scout at 11:06, three out at 12:56. Two scouts lost
+by 20:00, and only two villagers killed.
+
+- **Running from his army:** "away from it" meant ahead of it, for two minutes and up to our own base, while his villagers were alone. Now they go around it.
+- **Villagers who hit back:** two scouts attacked fifteen lumberjacks and died in seconds. Those who attack us now count as soldiers.
+- **No food:** a scout a minute instead of two, with 571 gold lying around at 20:00. Gold now waits until 30 villagers, which also lets the second lumber camp come sooner:
+  it waited for the mine until 15:51, with 17 on one camp.
+- Two scouts stood at home from 11:20 to 12:56 waiting for a third: two are enough while he has no soldiers.
+
+Still open: 1,705 wood and no Castle Age at 30 minutes.
