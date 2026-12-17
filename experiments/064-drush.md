@@ -35,3 +35,15 @@ The user saw it as it happened. Two causes:
 estimate, and tells the script what knights, archers, skirmishers and spearmen are worth against the army it knows of. Below 70% no more knights, below 40% no more than five skirmishers.
 
 The formula names the same winner as simulated fights in 64 of 66 pairings. It doesn't know about running away and shooting, so archers against anyone on foot are better than it says.
+
+## Match 3: the militia in time, the rest late (into archers)
+
+Map 2013, 20261217-223642, AI 9673a8f, won at 34:42 with 63 villagers and 37 soldiers against 12 and 1. 17 archers, three militia and two skirmishers lost.
+
+- The barracks at 6:58 instead of 8:44 and the third militia at 8:31 instead of 9:48: one second late.
+- They killed one villager and one of them died by 12:00. So as many as were lost, which passes, but it's no success. At 10:29 they ran into six of his, and from then on they were on the run.
+- **The price: the click at 9:35**, 109 seconds later than in match 1. The mark was 60 seconds later than opening 3's 7:17. The first four archers at 14:52 instead of 13:21.
+
+**Changed:** back to four on wood once the barracks is placed, and during the click eight instead of eleven: there were 349 wood and 9 food at 10:00.
+
+Two wins out of two, and both of them the archers'. If the next one isn't quicker, the drush costs more than it brings, and opening 3 is the better version of the same plan.

@@ -527,6 +527,15 @@
 	(set-goal want-barracks 1)
 	(set-goal want-militia 3)
 	(set-goal fighters 3))
+; The barracks is paid for: three militia and the next age are 650 food.
+(defrule
+	(goal tick 1)
+	(or	(goal plan 7)
+	(goal plan 8))
+	(up-compare-goal phase <= 2)
+	(building-type-count-total barracks >= 1)
+=>
+	(set-goal dark-wood 4))
 (defrule
 	(goal tick 1)
 	(goal plan 7)
@@ -540,8 +549,8 @@
 	(goal plan 7)
 	(up-compare-goal phase == 2)
 =>
-	(set-goal count-wood 11)
-	(set-goal count-gold 4))
+	(set-goal count-wood 8) ; with eleven there were 349 wood and 9 food at 10:00 (experiment 64)
+	(set-goal count-gold 5))
 (defrule
 	(goal tick 1)
 	(goal plan 7)
