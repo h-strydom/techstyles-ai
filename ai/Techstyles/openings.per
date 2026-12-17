@@ -103,7 +103,8 @@
 	(set-goal want-farms 40)
 	(set-goal want-blacksmith 1))
 
-; --- 1. Scout rush: a stable the moment the Feudal Age is there, scouts without a break, then knights ------------------
+; --- 1. Scout rush: a stable the moment the Feudal Age is there, six scouts, then the army of the archer rush ----------
+; Not into knights: he answers riders with spearmen, fourteen at a time, and she sent him three to nine knights at a time (experiment 61, match 6).
 (defrule
 	(goal tick 1)
 	(goal plan 1)
@@ -116,75 +117,56 @@
 	(goal plan 1)
 	(up-compare-goal phase >= 2)
 =>
-	(set-goal fighters 2))
+	(set-goal fighters 2)
+	(set-goal forward 14))
 (defrule
 	(goal tick 1)
 	(goal plan 1)
 	(up-compare-goal phase >= 3)
 =>
 	(set-goal want-stables 1)
-	(set-goal want-scouts 8)
-	(set-goal count-wood 8)
-	(set-goal castle-at 32))
+	(set-goal want-scouts 6)
+	(set-goal count-wood 8))
+; From here on as in the archer rush. The scouts keep raiding (raid.lua), and lost ones are replaced while there's food.
 (defrule
 	(goal tick 1)
 	(goal plan 1)
 	(up-compare-goal phase >= 3)
-	(up-compare-goal villagers >= 27)
+	(building-type-count stable >= 1)
+(or	(up-compare-goal villagers >= 25)
+	(building-type-count-total archery-range >= 1))
 =>
-	(set-goal count-gold 2)) ; 819 food at 20:00 waited six minutes for 200 gold (match 5)
+	(set-goal fighters 1)
+	(set-goal want-ranges 1)
+	(set-goal want-archers 40)
+	(set-goal want-scouts 5)
+	(set-goal count-wood 11)
+	(set-goal count-gold 4))
 (defrule
 	(goal tick 1)
 	(goal plan 1)
+	(goal fighters 1)
 	(up-compare-goal phase >= 3)
-	(up-compare-goal villagers >= 30) ; with five on gold from 26 on: 571 gold and 15 food at 20:00 (experiment 61)
+	(up-compare-goal villagers >= 29)
 =>
-	(set-goal count-gold 3)
-	(set-goal count-wood 9)
+	(set-goal want-ranges 2))
+(defrule
+	(goal tick 1)
+	(goal plan 1)
+	(goal fighters 1)
+	(up-compare-goal phase >= 3)
+	(building-type-count archery-range >= 2)
+=>
+	(set-goal count-gold 8)
+	(set-goal count-wood 10)
 	(set-goal want-blacksmith 1))
 (defrule
 	(goal tick 1)
 	(goal plan 1)
-	(up-compare-goal phase >= 4)
-=>
-	(set-goal count-gold 8)
-	(set-goal want-stables 2)
-	(set-goal share-gold 30)
-	(set-goal share-wood 25))
-(defrule
-	(goal tick 1)
-	(goal plan 1)
 	(up-compare-goal phase >= 5)
 =>
-	(set-goal want-knights 40)
-	(set-goal fighters 4)
+	(set-goal want-ranges 3)
 	(set-goal want-scouts 0))
-; Skirmishers at home from one range, and a market for the wood that's left: his soldiers stood on her gold for twenty minutes, and with 6,000 wood
-; she could pay for nothing (experiment 61, match 4).
-(defrule
-	(goal tick 1)
-	(goal plan 1)
-	(up-compare-goal phase >= 3)
-	(up-compare-goal villagers >= 28)
-	(unit-type-count-total scout-cavalry-line >= 5)
-=>
-	(set-goal want-ranges 1)
-	(set-goal want-skirms 6))
-(defrule
-	(goal tick 1)
-	(goal plan 1)
-	(up-compare-goal phase >= 5)
-=>
-	(set-goal want-ranges 1)
-	(set-goal want-skirms 12))
-(defrule
-	(goal tick 1)
-	(goal plan 1)
-	(up-compare-goal phase >= 5)
-	(wood-amount >= 500)
-=>
-	(set-goal want-ranges 2)
-	(set-goal want-skirms 40))
 
 ; --- 2. Archer rush: one range, then two, archers without a break -----------------------------------------------------
 (defrule

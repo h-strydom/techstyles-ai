@@ -79,3 +79,14 @@ Map 2013, 20261217-193730, to the end, lost at 59:48. Three scouts lost by 25:05
 
 Simulator, 14 knights: the same as before against 6, 12 and 18 defenders; against 24 they kill 46 for one knight instead of 31 for two. That scene is too easy to show the
 massacre itself, so the match has to. Match 6 also plays with the late army of experiment 60, as he reaches the Imperial Age and she didn't.
+
+## Match 6: the wrong army after the raid
+
+Map 2013, 20261217-195005, with the late army, to the end, lost at 58:24. The Castle Age at about 28:00. He had 14 spearmen when the first knights arrived at 32:00, and
+she kept sending three to nine at a time: 32 knights lost by 41:00. Holding to one decision didn't help, there was no good one to make.
+
+So no knights after the scouts. This built-in AI answers cavalry with spearmen, and Artemis beats it with archers and skirmishers on map after map. From 25 villagers on she now runs
+the archer rush's economy, ranges and army, while up to six scouts go on raiding. That makes openings 1 and 4 nearly the same; knights come back with opening 6, where
+they arrive before he has an answer.
+
+**Lesson for the other openings:** look at what he makes against it before tuning how the soldiers fight.
