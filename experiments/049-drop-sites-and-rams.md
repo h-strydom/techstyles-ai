@@ -24,4 +24,7 @@ Without the game, 36 situations (`army_sweep.py`: his and our numbers, with and 
 
 It costs soldiers, nearly all where archers alone meet six or more skirmishers. The simulation trains no skirmishers for us, the game does. Rams: his town centre down 96 seconds after the first two set off.
 
-In the game: being played. **Pass mark** on map 2013: rams leave within a minute of the second one, fewer than five guards lost to single skirmishers, and a win before 36:26.
+In the game (`20261217-115522`, map 2013): **lost**, ended at 18:54. 21 of ours lost for 2 of his from 15:25 on; 5 shooters against 11 at 18:00. It never got to the guards or the rams, so neither is tested. Same opening as the
+match before, which she won: one match says little either way. What went wrong is experiment 50.
+
+**Pass mark**, still open, on map 2013: rams leave within a minute of the second one, fewer than five guards lost to single skirmishers, and a win before 36:26.

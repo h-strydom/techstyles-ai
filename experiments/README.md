@@ -128,4 +128,5 @@ Artemis defends; when one gets better, the other has to catch up.
 | [46](046-stay-on-his-gold.md) | Win the first fight, then stay on his gold | His army: 36 killed for 14 lost by 26:00. His economy survived. Third version being played |
 | [47](047-scouting.md) | Where should the scout ride? | Built and tested without the game; played once: 75% of our side at 3:00, the scout survived |
 | [48](048-between-tower-and-town-centre.md) | Stuck between a tower and a town centre | Reproduced and solved without the game: 69 deaths to 1. In the game: first match won, 36:26 |
-| [49](049-drop-sites-and-rams.md) | His drop-off sites in order, and the rams | 498 kills against 202 without the game, at more losses. Being played |
+| [49](049-drop-sites-and-rams.md) | His drop-off sites in order, and the rams | 498 kills against 202 without the game, at more losses. Lost its one match before guards or rams came into it |
+| [50](050-hills-and-retreats.md) | Hills, retreats, and the boar nobody fetched | Small gains without the game; not played yet |
