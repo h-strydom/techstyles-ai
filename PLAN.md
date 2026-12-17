@@ -93,6 +93,20 @@ doesn't lose a long game against PromiDE with more villagers than he has.
 games she loses are lost because she has nothing after the rush. So the 9 of 10 marks are measured for all ten openings at the end, not before the next
 one begins. Each new opening still gets its one or two matches to look at first.
 
+**2026-12-17, a roster and not a list.** The user: "We don't need to force styles we just want a nice rounded roster so we can play most civs". So an opening earns its place by what it
+adds, and one that loses to another doing the same job goes. What the roster has to cover:
+
+| For | Opening | Stands at |
+|---|---|---|
+| Archer civilizations | 3 men-at-arms into archers, 2 archer rush | both win |
+| A strong unique unit | 9 fast castle into it | two wins on one map |
+| Cavalry civilizations | 6 fast castle into knights, and the better of 1 and 4 | 6 has won once, 1 wins some, 4 not yet |
+| Infantry civilizations | nothing of their own yet, 3 and 9 come closest | open |
+| Booming civilizations | 5 fast castle into a boom | lost three times |
+| Water | 10 | after the land ones |
+
+The drushes (7 and 8) are out for now: 7 does what 3 does, slower, and 8 what 6 does, later ([experiment 64](experiments/064-drush.md)).
+
 **Then a person tries to break them.** When the ten are done, the user plays against them, looking for ways to abuse
 them. Each way becomes a test first. Then we tweak until it passes, and it stays in the suite.
 
