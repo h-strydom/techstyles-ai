@@ -105,7 +105,7 @@ noted here, and a match lost to it alone doesn't hold up an opening. What every 
 out of town centre fire, going to the right place.
 
 - Mangonels: dodge the shot, spread out, or run right up to them (34 skirmishers lost in one minute on map 2004).
-- Knights against archers: 12 to 16 of them beat her shooters on map 2008.
+- Knights against archers: 12 to 16 of them beat her shooters on map 2008, and 24 archers died to eleven in one minute on map 2014 (20261217-204815): she had counted six.
 
 ## Stage 3: they play each other
 

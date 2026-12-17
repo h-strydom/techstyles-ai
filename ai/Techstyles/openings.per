@@ -107,21 +107,24 @@
 ; Not into knights: he answers riders with spearmen, fourteen at a time, and she sent him three to nine knights at a time (experiment 61, match 6).
 (defrule
 	(goal tick 1)
-	(goal plan 1)
+	(or	(goal plan 1)
+	(goal plan 4))
 	(up-compare-goal phase == 2)
 =>
 	(set-goal want-farms 4)
 	(set-goal count-wood 10))
 (defrule
 	(goal tick 1)
-	(goal plan 1)
+	(or	(goal plan 1)
+	(goal plan 4))
 	(up-compare-goal phase >= 2)
 =>
 	(set-goal fighters 2)
 	(set-goal forward 14))
 (defrule
 	(goal tick 1)
-	(goal plan 1)
+	(or	(goal plan 1)
+	(goal plan 4))
 	(up-compare-goal phase >= 3)
 =>
 	(set-goal want-stables 1)
@@ -130,7 +133,8 @@
 ; From here on as in the archer rush. The scouts keep raiding (raid.lua), and lost ones are replaced while there's food.
 (defrule
 	(goal tick 1)
-	(goal plan 1)
+	(or	(goal plan 1)
+	(goal plan 4))
 	(up-compare-goal phase >= 3)
 	(building-type-count stable >= 1)
 (or	(up-compare-goal villagers >= 25)
@@ -144,7 +148,8 @@
 	(set-goal count-gold 4))
 (defrule
 	(goal tick 1)
-	(goal plan 1)
+	(or	(goal plan 1)
+	(goal plan 4))
 	(goal fighters 1)
 	(up-compare-goal phase >= 3)
 	(up-compare-goal villagers >= 29)
@@ -152,7 +157,8 @@
 	(set-goal want-ranges 2))
 (defrule
 	(goal tick 1)
-	(goal plan 1)
+	(or	(goal plan 1)
+	(goal plan 4))
 	(goal fighters 1)
 	(up-compare-goal phase >= 3)
 	(building-type-count archery-range >= 2)
@@ -162,7 +168,8 @@
 	(set-goal want-blacksmith 1))
 (defrule
 	(goal tick 1)
-	(goal plan 1)
+	(or	(goal plan 1)
+	(goal plan 4))
 	(up-compare-goal phase >= 5)
 =>
 	(set-goal want-ranges 3)
@@ -274,71 +281,40 @@
 =>
 	(set-goal want-ranges 3))
 
-; --- 4. Scouts, then what beats the enemy: skirmishers against archers, otherwise archers, later on horseback ------------
-(defrule
-	(goal tick 1)
-	(goal plan 4)
-	(up-compare-goal phase == 2)
-=>
-	(set-goal count-wood 13))
-(defrule
-	(goal tick 1)
-	(goal plan 4)
-	(up-compare-goal phase >= 2)
-=>
-	(set-goal fighters 2))
+; --- 4. Scouts, then what beats the enemy: skirmishers against archers, otherwise archers -----------------------------
+; As opening 1, with three scouts and the range at 22 villagers. Skirmishers or archers is decided in rush.per (counter).
 (defrule
 	(goal tick 1)
 	(goal plan 4)
 	(up-compare-goal phase >= 3)
 =>
-	(set-goal want-stables 1)
-	(set-goal want-scouts 5)
-	(set-goal count-wood 9))
+	(up-modify-goal want-scouts c:min 3))
 (defrule
 	(goal tick 1)
 	(goal plan 4)
 	(up-compare-goal phase >= 3)
-	(up-compare-goal villagers >= 25)
+	(building-type-count stable >= 1)
+	(up-compare-goal villagers >= 22)
 =>
+	(set-goal fighters 1)
 	(set-goal want-ranges 1)
 	(set-goal want-archers 40)
-	(set-goal count-wood 10)
-	(set-goal count-gold 6)
-	(set-goal want-blacksmith 1))
+	(set-goal count-wood 11)
+	(set-goal count-gold 4))
 (defrule
 	(goal tick 1)
 	(goal plan 4)
 	(up-compare-goal phase >= 3)
-	(up-compare-goal villagers >= 25)
-	(up-compare-goal enemy-archers >= 4)
-=>
-	(set-goal want-archers 0)
-	(set-goal want-skirms 40)
-	(set-goal count-gold 2))
-(defrule
-	(goal tick 1)
-	(goal plan 4)
-	(up-compare-goal phase >= 3)
-	(up-compare-goal villagers >= 30)
+	(building-type-count archery-range >= 1)
+	(up-compare-goal villagers >= 26)
 =>
 	(set-goal want-ranges 2))
 (defrule
 	(goal tick 1)
 	(goal plan 4)
-	(up-compare-goal phase >= 3)
-	(up-compare-goal shooters >= 6)
-=>
-	(set-goal fighters 1))
-(defrule
-	(goal tick 1)
-	(goal plan 4)
 	(up-compare-goal phase >= 5)
 =>
-	(set-goal want-cav-archers 40)
-	(set-goal want-archers 0)
-	(set-goal want-ranges 3)
-	(set-goal share-gold 30))
+	(set-goal want-ranges 3))
 
 ; --- 5, 6, 8, 9. Fast castle: the same way up; what follows differs ---------------------------------------------------
 ; No soldiers on the way but what defending asks for (experiment 63).
@@ -572,7 +548,8 @@
 	(up-compare-goal phase >= 3)
 =>
 	(set-goal fighters 3)
-	(set-goal want-ranges 2)
+	(set-goal forward 14)
+	(set-goal want-ranges 1) ; from here on as opening 3, which won
 	(set-goal want-archers 40)
 	(set-goal count-wood 10)
 	(set-goal count-gold 7))
@@ -580,25 +557,23 @@
 	(goal tick 1)
 	(goal plan 7)
 	(up-compare-goal phase >= 3)
-	(up-compare-goal enemy-archers >= 4)
+	(up-compare-goal villagers >= 24)
 =>
-	(set-goal want-archers 0)
-	(set-goal want-skirms 40)
-	(set-goal count-gold 2))
-(defrule
-	(goal tick 1)
-	(goal plan 7)
-	(up-compare-goal phase >= 3)
-	(up-compare-goal villagers >= 25)
-=>
+	(set-goal want-ranges 2)
 	(set-goal want-blacksmith 1))
 (defrule
 	(goal tick 1)
 	(goal plan 7)
 	(up-compare-goal phase >= 3)
-	(up-compare-goal shooters >= 6)
+	(unit-type-count archer-line >= 6)
 =>
 	(set-goal fighters 1))
+(defrule
+	(goal tick 1)
+	(goal plan 7)
+	(up-compare-goal phase >= 5)
+=>
+	(set-goal want-ranges 3))
 
 ; More villagers before the Feudal click than the opening says (experiment 21).
 (defrule

@@ -112,3 +112,13 @@ Neither has to do with the raid, so the changes hold for every opening: a mining
 his; skirmishers from wood and food that nobody asks for; the late army on (experiment 60). The same two maps play again.
 
 **The win on 2013 was partly luck of the map.** One map is for looking, not for judging.
+
+## Match 9: the same two maps, one win
+
+20261217-204815, AI 31bddb5, late army on.
+
+- **2015: won at 47:34**, 86 villagers and 94 soldiers against 53 and 2. The mining camp at 17:30 instead of 28:54, rams from 32:42, Imperial Age around 41:00.
+- **2014: lost at 47:49.** Even until 31:54, when 22 archers left against six knights she knew of. There were eleven, and 24 archers died at 33:00. He went on through her villagers.
+  Knights against archers is on the list for after the ten (PLAN.md).
+
+One win on each of two maps with this army behind the raid. Scouts lost and villagers killed by 20:00 were still about even: the raid itself doesn't pay yet.
