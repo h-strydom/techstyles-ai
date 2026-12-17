@@ -850,6 +850,9 @@
 	(resource-found food)
 	(unit-type-count villager >= mill-villagers)
 	(building-type-count-total mill < 1)
+(or	(up-compare-goal want-militia <= 0) ; a drush: the barracks first, it stood at 8:44 (experiment 64)
+(or	(building-type-count-total barracks >= 1)
+	(unit-type-count villager >= 16)))
 	(can-build mill)
 =>
 	(build mill))

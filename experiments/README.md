@@ -143,4 +143,4 @@ Artemis defends; when one gets better, the other has to catch up.
 | [61](061-riders-raid.md) | Scout rush: riders that raid | With the archer rush's army behind it: won 2013 and 2015, 2014 undecided and lost. The raid itself doesn't pay yet |
 | [62](062-men-at-arms.md) | Men-at-arms into archers | Won 3 of 3 (2013, 2014, 2015), at 27:53 to 33:47 |
 | [63](063-fast-castle.md) | Fast castle: into a boom, and into knights | Two booms lost, knights undecided. The way up works (18:07, 17:59), what follows does not yet |
-| [64](064-drush.md) | Drush: into archers, and into a fast castle | Written, plays next |
+| [64](064-drush.md) | Drush: into archers, and into a fast castle | Into archers won its first match at 33:06, but the militia came too late to do anything |

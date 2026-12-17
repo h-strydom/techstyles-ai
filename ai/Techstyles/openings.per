@@ -515,14 +515,14 @@
 	(goal plan 8))
 	(up-compare-goal phase >= 1)
 =>
-	(set-goal dark-wood 4)
+	(set-goal dark-wood 6)
 	(set-goal loom-first 0))
 (defrule
 	(goal tick 1)
 	(or	(goal plan 7)
 	(goal plan 8))
 	(up-compare-goal phase <= 2)
-	(up-compare-goal villagers >= 10)
+	(up-compare-goal villagers >= 9)
 =>
 	(set-goal want-barracks 1)
 	(set-goal want-militia 3)
