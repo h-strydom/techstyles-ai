@@ -20,4 +20,4 @@ centre's reach. When little is left, it goes back to what matters there, longest
 Without the game (`scout_test.py`, on the recorded map): our side 74% at 3:00, his side 67% at 7:00 and 84% at 8:00. On map 2006: 65%, 66% and 76%. Leaving home at 3:20 or 3:45 gives 82 to 88% at home, and costs a
 minute at his.
 
-In the game: match `20261217-114226`. 75% of our side at 3:00 (pass). Of his side 61% at 7:00 and 87% at 10:00; at 8:00 wasn't measured. The scout was alive and unhurt at 15:00 (pass). All three gold piles on our side by 2:07, his main gold at 6:06.
+In the game: match `20261217-114226`. 75% of our side at 3:00 (pass). Of his side 61% at 7:00 and 87% at 10:00; at 8:00 67%, under the pass mark of 75%. The scout was alive and unhurt at 15:00 (pass). All three gold piles on our side by 2:07, his main gold at 6:06.
