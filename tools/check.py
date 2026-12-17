@@ -122,10 +122,22 @@ def check(main: Path) -> list[str]:
     return problems
 
 
+def check_borrowed(main: Path) -> list[str]:
+    """Zeus is written for every map and difficulty at once, with #load-if around its constants, so only the brackets and the files are checked."""
+    problems = []
+    for path in [main, *sorted((main.parent / main.stem).glob("*.per"))]:
+        for form in parse(path, problems):
+            if isinstance(form, list) and form[1:2] == ["load"]:
+                target = main.parent / (form[2].strip('"').replace("\\", "/") + ".per")
+                if not target.exists():
+                    problems.append(f"{path.name}:{form[0]}: there's no {form[2]}")
+    return problems
+
+
 def main() -> None:
     failed = subprocess.run([sys.executable, str(ROOT / "tools" / "second_party.py"), "--check"]).returncode != 0
     for path in sorted((ROOT / "ai").glob("*.per")):
-        problems = check(path)
+        problems = check_borrowed(path) if path.stem == "Zeus" else check(path)
         failed |= bool(problems)
         print(f"{path.stem}: " + ("fine" if not problems else f"{len(problems)} problems"))
         print("".join(f"  {p}\n" for p in problems), end="")

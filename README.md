@@ -8,6 +8,10 @@ keep the army alive, look after the villagers, and not fall for the same trick t
 | **Artemis** | archers | being built: archer rush |
 | **Athena** | infantry | being built: men-at-arms into archers |
 | **Poseidon** | cavalry | being built: scout rush |
+| **Zeus** | everything | the built-in AI as a starting point, being changed step by step |
+
+Zeus starts from the AI that comes with the game, written by Promiskuitiv and owned by Microsoft. What's ours in it: everything after its first commit
+(`git log ai/Zeus`). How it thinks: [docs/built-in-ai.md](docs/built-in-ai.md).
 
 ## Install
 

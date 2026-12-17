@@ -1,35 +1,35 @@
-(load "Promisory\defaultConstants")
-(load "Promisory\finalingConstants")
-(load "Promisory\customConstants")
+(load "Zeus\defaultConstants")
+(load "Zeus\finalingConstants")
+(load "Zeus\customConstants")
 #load-if-not-defined BATTLE-ROYALE
-(load "Promisory\init")
-(load "Promisory\threats")
-(load "Promisory\escrow")
-(load "Promisory\dawn")
-(load "Promisory\gatherers")
-(load "Promisory\scoutcontrol")
-(load "Promisory\tsa")
-(load "Promisory\watercontrol")
-(load "Promisory\general")
-(load "Promisory\orb")
+(load "Zeus\init")
+(load "Zeus\threats")
+(load "Zeus\escrow")
+(load "Zeus\dawn")
+(load "Zeus\gatherers")
+(load "Zeus\scoutcontrol")
+(load "Zeus\tsa")
+(load "Zeus\watercontrol")
+(load "Zeus\general")
+(load "Zeus\orb")
 #load-if-not-defined DIFFICULTY-EASIEST
 #load-if-not-defined DIFFICULTY-EASY
 #load-if-not-defined DIFFICULTY-MODERATE
 #load-if-not-defined INFINITE-RESOURCES-START
-(load "Promisory\boarhunting")
+(load "Zeus\boarhunting")
 #end-if
 #end-if
 #end-if
 #end-if
-(load "Promisory\researches")
-(load "Promisory\interaction")
-(load "Promisory\buildings")
-(load "Promisory\units")
-(load "Promisory\trade")
-(load "Promisory\resign")
+(load "Zeus\researches")
+(load "Zeus\interaction")
+(load "Zeus\buildings")
+(load "Zeus\units")
+(load "Zeus\trade")
+(load "Zeus\resign")
 #else
-(load "Promisory\finaling")
+(load "Zeus\finaling")
 #end-if
-(load "Promisory\event")
+(load "Zeus\event")
 (include "ailib/GoalArrayOps.xs")
 (include "ailib/Geometry.xs")

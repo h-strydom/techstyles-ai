@@ -1,6 +1,6 @@
 # How the built-in AI decides
 
-The game ships its own AI as plain text, in the folder `resources/_common/ai/Promisory`: 38 files, 119,000 lines. This is what it does on Hardest, in our words, none of its code. Read on 2026-12-17; a patch of the game can
+The game ships its own AI as plain text, in the folder `resources/_common/ai/Promisory`: 38 files, 119,000 lines. This is what it does on Hardest, in our words. Our copy of it is `ai/Zeus`. Read on 2026-12-17; a patch of the game can
 change it. **Checked** means the rule was looked up twice, **read** means once, and **guess** is a conclusion nobody has tested.
 
 ## One number runs its army (checked)
@@ -56,7 +56,7 @@ Not before 10 to 14 minutes, and not with 66 people or more. Against another AI 
 3. Show it five riders, and come with archers.
 4. Four archers at its gold: too few for the alarm, too many for its villagers. Then come back to the same gold.
 
-## How to round its edges (if we improve a copy)
+## How to round its edges (Zeus)
 
 | Edge | Fix | Test |
 |---|---|---|
