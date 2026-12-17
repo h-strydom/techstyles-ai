@@ -10,7 +10,6 @@
 (or	(wood-amount >= 235)
 (and	(goal building-due 0)
 	(up-compare-goal phase != 2)))
-	(goal mine-due 0)
 	(can-build farm)
 =>
 	(build farm))
@@ -30,7 +29,6 @@
 	(up-pending-objects c: farm < 3)))
 	(building-type-count-total farm g:< food-people)
 	(building-type-count-total farm g:< want-farms)
-	(goal mine-due 0)
 	(can-build farm)
 =>
 	(build farm))
@@ -40,7 +38,6 @@
 	(idle-farm-count < 2)
 	(up-pending-objects c: farm < 3)
 	(building-type-count-total farm g:< want-farms)
-	(goal mine-due 0)
 	(can-build farm)
 =>
 	(build farm))

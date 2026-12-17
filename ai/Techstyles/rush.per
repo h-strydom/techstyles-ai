@@ -188,20 +188,3 @@
 =>
 	(disable-timer strike-timer)
 	(set-goal strike 0))
-
-; The range stands and there's no mine yet: farms took the wood for it until 12:42, four miners carried their gold twelve tiles to the town
-; centre, and the fourth archer came at 14:10 (experiment 56).
-(defrule
-	(goal tick 1)
-=>
-	(set-goal mine-due 0))
-(defrule
-	(goal tick 1)
-	(goal rush-on 1)
-	(goal phase 3)
-	(up-compare-goal mine-seen >= 1)
-	(building-type-count-total archery-range >= 1)
-	(building-type-count-total mining-camp < 1)
-	(up-compare-goal raiders <= 1)
-=>
-	(set-goal mine-due 1))
