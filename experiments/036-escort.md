@@ -14,3 +14,10 @@ three scouts seen, they walk along with the archers.
 spearmen against 6 knights, ten maps), with a 95% range that leaves out 0.
 
 ## Result
+
+**First drill: no good, twice.** Version `765a630`, maps 2004 and 2005 (`20261217-093241` without, `20261217-093326` with).
+
+- Map 2005: the knights stood 8 to 10 tiles from the spearmen, and nobody of ours ever saw them. Nothing happened, with or without. Now they stand in the archers' way, 24 tiles from his town
+  centre.
+- Map 2004: the spearmen went for the knights in both versions. With the new orders they then followed the archers up to his town centre, attacked houses and lumberjacks there, and
+  three of six died. Now they stay five tiles behind the archers.
