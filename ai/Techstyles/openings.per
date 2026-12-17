@@ -341,6 +341,7 @@
 	(set-goal share-gold 30))
 
 ; --- 5, 6, 8, 9. Fast castle: the same way up; what follows differs ---------------------------------------------------
+; No soldiers on the way but what defending asks for (experiment 63).
 (defrule
 	(goal tick 1)
 	(or	(goal plan 5)
@@ -351,7 +352,27 @@
 =>
 	(set-goal feudal-at 24)
 	(set-goal castle-at 26)
-	(set-goal fighters 4))
+	(set-goal fighters 1)
+	(set-goal forward 14))
+; The rush's economy puts everything into the first range. Here it begins with the Castle Age.
+(defrule
+	(goal tick 1)
+	(or	(goal plan 5)
+	(or	(goal plan 6)
+	(or	(goal plan 8)
+	(goal plan 9))))
+	(up-compare-goal phase <= 4)
+=>
+	(set-goal rush-on 0))
+(defrule
+	(goal tick 1)
+	(or	(goal plan 5)
+	(or	(goal plan 6)
+	(or	(goal plan 8)
+	(goal plan 9))))
+	(up-compare-goal phase >= 5)
+=>
+	(set-goal rush-on play-rush))
 (defrule
 	(goal tick 1)
 	(or	(goal plan 5)
@@ -370,9 +391,10 @@
 	(goal plan 9))))
 	(up-compare-goal phase == 2)
 =>
-	(set-goal count-wood 8)
-	(set-goal count-gold 5)
-	(set-goal want-farms 8))
+	(set-goal count-wood 10)
+	(set-goal count-gold 3)
+	(set-goal want-farms 6))
+; Two buildings for the next age that get used afterwards: a blacksmith, and a stable or a range. Not a market.
 (defrule
 	(goal tick 1)
 	(or	(goal plan 5)
@@ -381,12 +403,20 @@
 	(goal plan 9))))
 	(up-compare-goal phase == 3)
 =>
-	(set-goal count-wood 6)
-	(set-goal count-gold 6)
+	(set-goal count-wood 8)
+	(set-goal count-gold 5)
 	(set-goal want-blacksmith 1)
-	(set-goal want-market 1)
-	(set-goal villagers-max 26)
-	(set-goal want-farms 14))
+	(set-goal want-ranges 1)
+	(set-goal villagers-max 28)
+	(set-goal want-farms 12))
+(defrule
+	(goal tick 1)
+	(or	(goal plan 6)
+	(goal plan 8))
+	(up-compare-goal phase == 3)
+=>
+	(set-goal want-ranges 0)
+	(set-goal want-stables 1))
 (defrule
 	(goal tick 1)
 	(or	(goal plan 5)
@@ -395,28 +425,10 @@
 	(goal plan 9))))
 	(up-compare-goal phase == 4)
 =>
-	(set-goal count-wood 8)
+	(set-goal count-wood 9)
 	(set-goal count-gold 7)
+	(set-goal want-blacksmith 1)
 	(set-goal want-farms 16))
-; 5: into a boom, 6: into knights, 9: into a castle and its unique unit.
-(defrule
-	(goal tick 1)
-	(goal plan 5)
-	(up-compare-goal phase >= 5)
-=>
-	(set-goal share-wood 35)
-	(set-goal share-gold 15)
-	(set-goal fighters 4))
-(defrule
-	(goal tick 1)
-	(goal plan 5)
-	(up-compare-goal phase >= 5)
-	(up-compare-goal villagers >= 60)
-=>
-	(set-goal want-stables 3)
-	(set-goal want-knights 60)
-	(set-goal share-gold 30)
-	(set-goal share-wood 25))
 (defrule
 	(goal tick 1)
 	(or	(goal plan 6)
@@ -425,7 +437,29 @@
 =>
 	(set-goal want-stables 2)
 	(set-goal count-gold 9)
-	(set-goal count-wood 6))
+	(set-goal count-wood 7))
+; 5: into a boom, 6: into knights, 9: into a castle and its unique unit. After that all of them lean on the army that's proven, crossbowmen and
+; skirmishers: he answers more than a few knights with spearmen (experiment 61).
+(defrule
+	(goal tick 1)
+	(goal plan 5)
+	(up-compare-goal phase >= 5)
+=>
+	(set-goal want-ranges 2)
+	(set-goal want-archers 40)
+	(set-goal want-blacksmith 1)
+	(set-goal share-wood 33)
+	(set-goal share-gold 20))
+(defrule
+	(goal tick 1)
+	(goal plan 5)
+	(up-compare-goal phase >= 5)
+	(up-compare-goal villagers >= 60)
+=>
+	(set-goal want-ranges 4)
+	(set-goal want-archers 60)
+	(set-goal share-gold 28)
+	(set-goal share-wood 27))
 (defrule
 	(goal tick 1)
 	(or	(goal plan 6)
@@ -433,19 +467,22 @@
 	(up-compare-goal phase >= 5)
 =>
 	(set-goal want-stables 2)
-	(set-goal want-knights 60)
-	(set-goal count-gold 10)
-	(set-goal count-wood 7)
+	(set-goal want-knights 6)
+	(set-goal count-gold 11)
+	(set-goal count-wood 8)
 	(set-goal share-gold 33)
-	(set-goal share-wood 23))
+	(set-goal share-wood 25)
+	(set-goal want-town-centers 1))
 (defrule
 	(goal tick 1)
 	(or	(goal plan 6)
 	(goal plan 8))
 	(up-compare-goal phase >= 5)
-	(unit-type-count knight-line < 4)
+	(unit-type-count-total knight-line >= 4)
 =>
-	(set-goal want-town-centers 1))
+	(set-goal want-ranges 2)
+	(set-goal want-archers 40)
+	(set-goal want-town-centers 2))
 (defrule
 	(goal tick 1)
 	(goal plan 9)

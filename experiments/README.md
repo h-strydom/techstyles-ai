@@ -142,3 +142,4 @@ Artemis defends; when one gets better, the other has to catch up.
 | [60](060-an-army-to-lean-on.md) | An army to lean on when the opening does not win: one unit paid in gold, two that cost none | Written, plays after 59 |
 | [61](061-riders-raid.md) | Scout rush: can a few riders live off villagers? | Being checked |
 | [62](062-men-at-arms.md) | Do three men-at-arms buy time for the archers? | Written, plays after 61 |
+| [63](063-fast-castle.md) | Fast castle: into a boom, and into knights | Written, plays next |
