@@ -363,7 +363,9 @@
 	(goal plan 9))))
 	(up-compare-goal phase <= 4)
 =>
-	(set-goal rush-on 0))
+	(set-goal rush-on 0)
+	(set-goal fast 1)
+	(set-goal army-least 25))
 (defrule
 	(goal tick 1)
 	(or	(goal plan 5)
@@ -372,7 +374,18 @@
 	(goal plan 9))))
 	(up-compare-goal phase >= 5)
 =>
-	(set-goal rush-on play-rush))
+	(set-goal rush-on play-rush)
+	(set-goal fast 0)
+	(set-goal army-least 8))
+; A boom stays home until it's done.
+(defrule
+	(goal tick 1)
+	(goal plan 5)
+	(up-compare-goal phase >= 5)
+	(up-compare-goal villagers < 60)
+=>
+	(set-goal rush-on 0)
+	(set-goal army-least 25))
 (defrule
 	(goal tick 1)
 	(or	(goal plan 5)

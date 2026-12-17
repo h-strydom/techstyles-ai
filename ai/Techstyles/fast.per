@@ -1,0 +1,70 @@
+; On the way to the Castle Age without an army: openings 5, 6, 8 and 9. Loaded after late.per, so it has the last word. Experiment 63.
+; It takes 800 food, 200 gold and two buildings. The first version had four farms and 19 lumberjacks at 14:00, and 700 gold at 18:00.
+(defrule
+	(goal tick 1)
+	(goal fast 1)
+	(goal phase 2)
+=>
+	(set-goal count-gold 2)
+	(set-goal count-wood 11))
+(defrule
+	(goal tick 1)
+	(goal fast 1)
+	(goal phase 2)
+	(building-type-count-total barracks >= 1)
+	(building-type-count-total farm < 6)
+=>
+	(set-goal farms-due 1))
+; Eight farms, the blacksmith, the range or stable, and then the other farms.
+(defrule
+	(goal tick 1)
+	(goal fast 1)
+	(goal phase 3)
+=>
+	(set-goal want-blacksmith 1)
+	(set-goal count-gold 2)
+	(set-goal count-wood 10)
+	(set-goal want-farms 14)
+	(set-goal farms-due 0)
+	(set-goal want-archers 0))
+(defrule
+	(goal tick 1)
+	(goal fast 1)
+	(goal phase 3)
+	(building-type-count-total farm < 8)
+=>
+	(set-goal farms-due 1))
+(defrule
+	(goal tick 1)
+	(goal fast 1)
+	(goal phase 3)
+	(building-type-count-total blacksmith >= 1)
+(or	(building-type-count-total archery-range >= 1)
+	(building-type-count-total stable >= 1))
+=>
+	(set-goal count-wood 7)
+	(set-goal farms-due 1))
+; Soldiers only when his are here.
+(defrule
+	(goal tick 1)
+	(goal fast 1)
+	(goal phase 3)
+	(up-compare-goal raiders <= 2)
+=>
+	(set-goal want-skirms 0)
+	(set-goal want-spears 0))
+(defrule
+	(goal tick 1)
+	(goal fast 1)
+	(goal phase 3)
+(or	(goal plan 5)
+	(goal plan 9))
+=>
+	(up-modify-goal want-ranges c:min 1))
+(defrule
+	(goal tick 1)
+	(goal fast 1)
+	(goal phase 4)
+=>
+	(up-modify-goal want-ranges c:max 1)
+	(up-modify-goal want-skirms c:max 8))
