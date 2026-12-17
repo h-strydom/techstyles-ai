@@ -43,7 +43,7 @@ the rest: more than a hundred skirmishers lost from 37:00 to 46:00. The twenty s
 
 Map 2013, 20261217-204012, AI 31bddb5, undecided at 60:00: 78 villagers and 10 soldiers against 128 and 55. The Castle Age at 17:59, the first knight after 20:00, five of them at 25:00.
 
-**It was there to be won.** From 25:00 to 34:00 he had between one and five soldiers, she up to 22 archers and skirmishers and six knights. About twenty of his villagers died from 25:00 to 30:00. He still grew from
+**It was there to be won.** From 25:00 to 34:00 he had between one and five soldiers, she up to 22 archers and skirmishers and six knights. Fifteen of his villagers died from 25:00 to 30:00. He still grew from
 44 to 63 villagers, she from 37 to 55.
 
 - The pivot again, at 17:59: ranges first, so the second town centre stood at 31:15.
