@@ -18,7 +18,8 @@ choose again every four seconds. The attackers' rule compares the right numbers,
 
 **Test:** two new drills, ten maps each, before (`607dcc2`) and after:
 
-- `home-defence`: 14 archers at home, 8 archers and 6 skirmishers 14 tiles from her town centre
+- `home-defence`: 14 archers at home, 8 archers and 6 skirmishers 14 tiles from her town centre (with `go-odds 100 stay-odds 130`, or she
+  starts by leaving)
 - `archers-v-mixed`: 14 archers at the enemy's door, 8 archers and 6 skirmishers at home
 
 **Pass mark, set before the matches:** "enemy soldiers killed minus own lost" goes up in both drills, with a 95% range that leaves out 0 in at
