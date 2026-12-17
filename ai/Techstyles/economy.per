@@ -732,6 +732,7 @@
 (or	(goal own-camp-spot 0)
 	(unit-type-count villager >= 10)))
 	(dropsite-min-distance wood < 60)
+	(goal wood-ok 0)
 	(up-pending-objects c: lumber-camp <= 0)
 	(building-type-count-total lumber-camp < 8)
 (or	(building-type-count-total lumber-camp < 1)

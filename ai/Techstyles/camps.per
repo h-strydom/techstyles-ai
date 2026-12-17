@@ -86,3 +86,137 @@
 =>
 	(set-strategic-number sn-placement-zone-size 20)
 	(disable-self))
+
+; --- Every later lumber camp: a wood behind or beside us, not on their side. The game put the second one on map 2013 31 tiles towards them, with
+; soldiers next to it for 389 seconds, while two woods stood 13 tiles behind the town centre (experiment 40) ------------------
+; The same search, ring by ring. Each wood costs its distance from home, and once more every tile it lies towards the enemy. The cheapest wins.
+(defrule
+	(true)
+=>
+	(set-goal wood-from 9)
+	(set-goal wood-tree 0)
+	(set-goal wood-best 99)
+	(set-goal wood-ok 0)
+	(set-goal wood-scan safe-wood)
+	(disable-self))
+(defrule
+	(goal wood-scan 1)
+	(building-type-count lumber-camp >= 1)
+=>
+	(up-modify-goal scan-to g:= wood-from)
+	(up-modify-goal scan-to c:+ 2)
+	(set-goal trees-around 0)
+	(set-goal trees 0)
+	(up-full-reset-search)
+	(set-strategic-number sn-focus-player-number 0)
+	(up-set-target-point home-x)
+	(up-filter-distance g: wood-from g: scan-to)
+	(up-find-remote c: tree-class c: 40)
+	(up-clean-search search-remote object-data-id search-order-asc)
+	(up-get-search-state local-total)
+	(up-modify-goal trees g:= remote-total)
+	(up-modify-sn sn-focus-player-number g:= enemy-number))
+(defrule
+	(goal wood-scan 1)
+	(up-compare-goal trees g:> wood-tree)
+	(up-set-target-object search-remote g: wood-tree)
+=>
+	(up-get-point position-object tree-x)
+	(up-full-reset-search)
+	(set-strategic-number sn-focus-player-number 0)
+	(up-set-target-point tree-x)
+	(up-filter-distance c: -1 c: 4)
+	(up-find-remote c: tree-class c: 40)
+	(up-get-search-state local-total)
+	(up-modify-goal trees-around g:= remote-total)
+	(up-modify-sn sn-focus-player-number g:= enemy-number)
+	(up-set-target-point tree-x)
+	(up-filter-distance c: -1 c: 8)
+	(up-find-local c: lumber-camp c: 10)
+	(up-get-search-state local-total)
+	(up-get-point-distance home-x enemy-x wood-cost)
+	(up-get-point-distance tree-x enemy-x sum)
+	(up-modify-goal wood-cost g:- sum)
+	(up-modify-goal wood-cost c:max 0)
+	(up-get-point-distance home-x tree-x sum)
+	(up-modify-goal wood-cost g:+ sum))
+(defrule
+	(goal wood-scan 1)
+	(up-compare-goal trees-around >= wood-size)
+	(up-compare-goal local-total <= 0)
+	(up-compare-goal wood-cost g:< wood-best)
+=>
+	(up-modify-goal wood-best g:= wood-cost)
+	(up-modify-goal best-x g:= tree-x)
+	(up-modify-goal best-y g:= tree-y)
+	(up-lerp-tiles best-x home-x c: 2))
+(defrule
+	(goal wood-scan 1)
+	(building-type-count lumber-camp >= 1)
+=>
+	(up-modify-goal wood-tree c:+ 3))
+(defrule
+	(goal wood-scan 1)
+	(building-type-count lumber-camp >= 1)
+	(up-compare-goal wood-tree g:>= trees)
+=>
+	(set-goal wood-tree 0)
+	(up-modify-goal wood-from c:+ 2))
+; All rings seen: keep the best, and look again in a minute. Trees run out, and the scout finds more.
+(defrule
+	(goal wood-scan 1)
+	(up-compare-goal wood-from >= 33)
+	(up-compare-goal wood-best < 99)
+=>
+	(set-goal wood-ok 1)
+	(up-modify-goal next-wood-x g:= best-x)
+	(up-modify-goal next-wood-y g:= best-y))
+(defrule
+	(goal wood-scan 1)
+	(up-compare-goal wood-from >= 33)
+=>
+	(set-goal wood-scan 2)
+	(set-goal wood-from 9)
+	(set-goal wood-best 99)
+	(disable-timer wood-timer)
+	(enable-timer wood-timer 60))
+(defrule
+	(goal wood-scan 2)
+	(timer-triggered wood-timer)
+=>
+	(disable-timer wood-timer)
+	(set-goal wood-scan 1))
+(defrule
+	(goal wood-ok 1)
+	(dropsite-min-distance wood > 3)
+	(building-type-count lumber-camp >= 1)
+	(building-type-count-total lumber-camp < 8)
+	(up-pending-objects c: lumber-camp <= 0)
+	(up-compare-goal phase != 2)
+	(can-build lumber-camp)
+=>
+	(set-strategic-number sn-placement-zone-size 4)
+	(up-set-target-point next-wood-x)
+	(up-build place-point 0 c: lumber-camp)
+	(set-goal wood-ok 2)
+	(up-get-point-distance home-x next-wood-x sum)
+	(up-chat-data-to-self "camp: the next wood is %d tiles away" g: sum))
+; Placed, or no room there: other buildings get their normal room again, and a new search starts.
+(defrule
+	(goal wood-ok 2)
+	(up-pending-placement c: lumber-camp)
+	(up-timer-status wood-place-timer == timer-disabled)
+=>
+	(enable-timer wood-place-timer 20))
+(defrule
+	(goal wood-ok 2)
+(or	(timer-triggered wood-place-timer)
+(and	(up-timer-status wood-place-timer != timer-disabled)
+	(not	(up-pending-placement c: lumber-camp))))
+=>
+	(disable-timer wood-place-timer)
+	(up-reset-placement c: lumber-camp)
+	(set-strategic-number sn-placement-zone-size 20)
+	(set-goal wood-ok 0)
+	(disable-timer wood-timer)
+	(set-goal wood-scan 1))

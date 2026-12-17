@@ -119,3 +119,4 @@ Artemis defends; when one gets better, the other has to catch up.
 | [37](037-easy-kills.md) | Villagers in the open: shoot them in passing? | Built, waiting for matches |
 | [38](038-catch-up.md) | He is an age ahead: stay home and catch up? | Two maps: staying home helps, catching up needs food (39) |
 | [39](039-farms-first.md) | Farms before the second range? | Being checked |
+| [40](040-safe-wood.md) | Lumber camps behind us? | Being checked |
