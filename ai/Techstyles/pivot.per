@@ -79,6 +79,8 @@
 	(up-compare-goal phase >= 3)
 	(up-compare-goal their-army >= 500)
 	(up-compare-goal their-army g:> our-army)
+(or	(up-compare-goal plan != 1) ; raiders are always fewer than his army: only when he's in our base (experiment 61)
+	(up-compare-goal raiders >= 4))
 =>
 	(set-goal pressed 1)
 	(up-modify-goal sum g:= their-army)
@@ -100,6 +102,14 @@
 	(up-modify-goal sum c:/ 100)
 	(up-chat-data-to-self "pivot: over, we have %d" g: sum))
 
+(defrule
+	(goal tick 1)
+	(goal plan 1)
+	(goal pressed 1)
+	(up-compare-goal raiders <= 0)
+=>
+	(set-goal pressed 0))
+
 ; A third range at 28 villagers, a fourth at 36. The soldiers the ranges can already train come first, a range only waits for wood.
 (defrule
 	(goal tick 1)
@@ -111,6 +121,7 @@
 (defrule
 	(goal tick 1)
 	(goal pressed 1)
+	(up-compare-goal plan != 1) ; one is enough to defend with: her army comes from the stables
 	(up-compare-goal want-ranges >= 1)
 	(up-compare-goal villagers >= 28)
 =>
@@ -118,6 +129,7 @@
 (defrule
 	(goal tick 1)
 	(goal pressed 1)
+	(up-compare-goal plan != 1) ; one is enough to defend with: her army comes from the stables
 	(up-compare-goal want-ranges >= 1)
 	(up-compare-goal villagers >= 36)
 =>

@@ -39,3 +39,13 @@ by 20:00, and only two villagers killed.
 - Two scouts stood at home from 11:20 to 12:56 waiting for a third: two are enough while he has no soldiers.
 
 Still open: 1,705 wood and no Castle Age at 30 minutes.
+
+## Match 3: the raid works, the game after it doesn't
+
+Map 2013, 20261217-191522, stopped at 26 minutes, undecided. Two scouts left at 11:50. By 20:00 six villagers and a few spearmen died for two scouts; his range came 90 seconds
+later than in match 2 and his fourth skirmisher four minutes later. At 26:00 she had 47 villagers to his 42.
+
+- **Still in the Feudal Age at 26:00.** Around 18:00 his army was larger than hers, and then everything goes into ranges and skirmishers (experiment 29). A raider's army is
+  always the smaller one, so for this opening that now only happens while four or more of his are in our base, it ends when they're gone, and it stays at one range.
+- **Around the spearmen meant through them** where there was no room: two scouts lost at 22:47. They now check the next steps first.
+- They go home at 18 hit points instead of 13: a spearman takes up to 18 at once.
