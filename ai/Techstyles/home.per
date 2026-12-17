@@ -69,6 +69,19 @@
 (defrule
 	(goal tick 1)
 	(goal holding 0)
+	(goal aiming 0)
+	(up-compare-goal raiders >= 1)
+=>
+	(up-find-local c: all-units-class c: 40)
+	(up-remove-objects search-local object-data-group-flag == front-group)
+	(up-remove-objects search-local object-data-group-flag == front-group-2)
+	(up-remove-objects search-local object-data-action == actionid-attack)
+	(up-remove-objects search-local object-data-target >= 0)
+	(up-get-search-state local-total))
+(defrule
+	(goal tick 1)
+	(goal holding 0)
+	(goal aiming 1)
 	(up-compare-goal raiders >= 1)
 =>
 	(up-find-local c: infantry-class c: 40)
@@ -87,7 +100,7 @@
 =>
 	(up-target-objects 0 action-default -1 stance-aggressive))
 
-; Archers at home aim together, like the front group: closest raiders first, skirmishers last, and they choose again every four seconds. Left
+; With aim-together 1, archers at home aim together, like the front group: closest raiders first, skirmishers last, and they choose again every four seconds. Left
 ; to themselves they shot the skirmishers in front, four arrows out of five, and 17 of them died for 4 raiders (experiment 26).
 (defrule
 	(goal tick 1)
@@ -96,6 +109,7 @@
 (defrule
 	(goal tick 1)
 	(goal holding 0)
+	(goal aiming 1)
 	(up-compare-goal raiders >= 1)
 =>
 	(up-full-reset-search)

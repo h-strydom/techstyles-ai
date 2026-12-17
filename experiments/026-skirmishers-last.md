@@ -26,3 +26,26 @@ choose again every four seconds. The attackers' rule compares the right numbers,
 least one of them and in neither a range below 0.
 
 ## Result
+
+**Failed: no difference.** Ten maps each, `607dcc2` before and `7c4ef1a` after, "enemy soldiers killed minus own lost":
+
+| Drill | Before | After | Change, 95% range | Batches |
+|---|---|---|---|---|
+| `home-defence` | +1.4 | 0.0 | -1.4 (-7.3 to +4.9) | `20261217-073228`, `20261217-073602` |
+| `archers-v-mixed` | +1.5 | +1.1 | -0.4 (-4.9 to +4.2) | `20261217-073938`, `20261217-074314` |
+
+The range is wide, so a small difference either way is still possible. It stays in the AI behind `aim-together`, off.
+
+**Why not?** More of the shots do go to archers, but the archers don't shoot much to begin with (`shots.py` in the harness: only archers with an enemy within 8
+tiles count, seconds per match):
+
+| | In range with a target | Walking away from them | Walking towards them |
+|---|---|---|---|
+| Ours, `archers-v-mixed`, before | 266 of 684 | 163 | 81 without a target, 133 with one |
+| Ours, after | 238 of 727 | 218 | 78 and 125 |
+| Built-in AI, same drills | 60 of 187, 33 of 109 | 9 and 5 | |
+
+Walking away is the rule that pulls back from a fight we're losing. Archers run as fast as the archers behind them, so they only get shot. That's
+[experiment 28](028-no-pulling-back.md).
+
+The fight on map 2007 that started this was one fight. The bugs were real, but the conclusion was too quick.

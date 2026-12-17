@@ -245,6 +245,7 @@
 (defrule
 	(goal tick 1)
 	(goal fighters 1)
+	(goal aiming 1)
 	(up-compare-goal foes g:> skirmishers)
 =>
 	(up-remove-objects search-remote object-data-type == skirmisher-type)
@@ -385,7 +386,8 @@
 	(goal refresh 1)
 (or	(up-compare-goal skirmishers <= 0)
 (or	(up-compare-goal foes g:== skirmishers)
-	(up-compare-goal fighters != 1)))
+(or	(goal aiming 0)
+	(up-compare-goal fighters != 1))))
 =>
 	(up-remove-objects search-local object-data-target == archery-class))
 (defrule
