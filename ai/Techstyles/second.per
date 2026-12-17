@@ -66,6 +66,7 @@
 	(set-goal towers-2 0)
 	(set-goal tower-x-2 0)
 	(set-goal tower-y-2 0)
+	(set-goal tower-garrison-2 0)
 	(set-goal tower-distance-2 99))
 (defrule
 	(goal tick 1)
@@ -85,7 +86,38 @@
 	(up-set-target-object search-remote c: 0)
 =>
 	(up-get-point position-object tower-x-2)
+	(up-get-object-data object-data-garrison-count tower-garrison-2)
 	(up-get-point-distance group-x-2 tower-x-2 tower-distance-2))
+(defrule
+	(goal tick 1)
+	(up-compare-goal front-size-2 >= 1)
+	(up-compare-goal towers-2 >= 1)
+=>
+	(up-get-point-distance trail-x-2 tower-x-2 half-2))
+(defrule
+	(goal tick 1)
+	(up-compare-goal front-size-2 >= 1)
+	(up-compare-goal towers-2 >= 1)
+	(up-compare-goal half-2 < 14)
+=>
+	(up-modify-goal trail-x-2 g:= old-trail-x-2)
+	(up-modify-goal trail-y-2 g:= old-trail-y-2)
+	(up-modify-goal old-trail-x-2 g:= home-x)
+	(up-modify-goal old-trail-y-2 g:= home-y))
+(defrule
+	(goal tick 1)
+	(up-compare-goal front-size-2 >= 1)
+	(up-compare-goal towers-2 >= 1)
+=>
+	(up-get-point-distance old-trail-x-2 tower-x-2 half-2))
+(defrule
+	(goal tick 1)
+	(up-compare-goal front-size-2 >= 1)
+	(up-compare-goal towers-2 >= 1)
+	(up-compare-goal half-2 < 14)
+=>
+	(up-modify-goal old-trail-x-2 g:= home-x)
+	(up-modify-goal old-trail-y-2 g:= home-y))
 (defrule
 	(goal tick 1)
 	(up-compare-goal front-size-2 >= 1)
@@ -154,6 +186,7 @@
 (defrule
 	(goal tick 1)
 	(up-compare-goal party-size-2 >= ignore-tower)
+	(up-compare-goal tower-garrison-2 <= 0)
 	(up-compare-goal foes-2 <= 2)
 =>
 	(set-goal tower-min-2 0))

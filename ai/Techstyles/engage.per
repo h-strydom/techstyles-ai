@@ -9,6 +9,7 @@
 	(set-goal towers 0)
 	(set-goal tower-x 0)
 	(set-goal tower-y 0)
+	(set-goal tower-garrison 0)
 	(set-goal tower-distance 99))
 (defrule
 	(goal tick 1)
@@ -28,7 +29,40 @@
 	(up-set-target-object search-remote c: 0)
 =>
 	(up-get-point position-object tower-x)
+	(up-get-object-data object-data-garrison-count tower-garrison)
 	(up-get-point-distance group-x tower-x tower-distance))
+; The way back must not lead to a spot in that tower's reach. The last one is often saved just before the tower comes into sight, and then she
+; was sent to where she stood already, for five minutes (experiment 25). So: the one before it, or else home.
+(defrule
+	(goal tick 1)
+	(up-compare-goal front-size >= 1)
+	(up-compare-goal towers >= 1)
+=>
+	(up-get-point-distance trail-x tower-x half))
+(defrule
+	(goal tick 1)
+	(up-compare-goal front-size >= 1)
+	(up-compare-goal towers >= 1)
+	(up-compare-goal half < 14)
+=>
+	(up-modify-goal trail-x g:= old-trail-x)
+	(up-modify-goal trail-y g:= old-trail-y)
+	(up-modify-goal old-trail-x g:= home-x)
+	(up-modify-goal old-trail-y g:= home-y))
+(defrule
+	(goal tick 1)
+	(up-compare-goal front-size >= 1)
+	(up-compare-goal towers >= 1)
+=>
+	(up-get-point-distance old-trail-x tower-x half))
+(defrule
+	(goal tick 1)
+	(up-compare-goal front-size >= 1)
+	(up-compare-goal towers >= 1)
+	(up-compare-goal half < 14)
+=>
+	(up-modify-goal old-trail-x g:= home-x)
+	(up-modify-goal old-trail-y g:= home-y))
 
 (defrule
 	(goal tick 1)
@@ -94,7 +128,8 @@
 =>
 	(up-modify-goal limit c:* start-odds)
 	(up-modify-goal limit c:/ 100))
-; A tower takes about twelve seconds per archer. A big group with nobody to stop it doesn't go out of its way for one.
+; A tower takes about twelve seconds per archer. A big group with nobody to stop it doesn't go out of its way for one,
+; unless people are inside: each of them adds an arrow.
 (defrule
 	(goal tick 1)
 =>
@@ -102,6 +137,7 @@
 (defrule
 	(goal tick 1)
 	(up-compare-goal party-size >= ignore-tower)
+	(up-compare-goal tower-garrison <= 0)
 	(up-compare-goal foes <= 2)
 =>
 	(set-goal tower-min 0))
