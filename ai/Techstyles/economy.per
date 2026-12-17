@@ -43,6 +43,17 @@
 	(up-modify-goal stone-wanted g:= villagers)
 	(up-modify-goal stone-wanted g:* share-stone)
 	(up-modify-goal stone-wanted c:/ 100))
+; Until the first Feudal building stands, as many on wood as during the click.
+(defrule
+	(goal tick 1)
+	(goal phase 3)
+	(up-compare-goal villagers < 30)
+(or	(up-compare-goal want-ranges >= 1)
+	(up-compare-goal want-stables >= 1))
+	(building-type-count archery-range < 1)
+	(building-type-count stable < 1)
+=>
+	(up-modify-goal wood-wanted c:max 12))
 ; No food for the next villager, while there's wood to spare: a third of the woodcutters go farming, and some miners. The
 ; numbers in openings.per assume the berries last; on maps where they don't, the town centre would stand still.
 (defrule
@@ -143,10 +154,14 @@
 	(up-compare-goal sum >= 1)
 =>
 	(up-remove-objects search-local object-data-index g:>= sum)
+	(set-strategic-number sn-focus-player-number 0)
 	(up-filter-distance c: -1 c: 10)
 	(up-find-remote c: tree-class c: 20)
 	(up-target-objects 0 action-default -1 -1)
-	(up-chat-data-to-self "wood: %d people over" g: sum))
+	(up-get-search-state local-total)
+	(up-modify-sn sn-focus-player-number g:= enemy-number)
+	(up-chat-data-to-self "wood: %d people over" g: sum)
+	(up-chat-data-to-self "wood: %d trees" g: remote-total))
 (defrule
 	(goal to-wood 1)
 =>
