@@ -51,15 +51,15 @@
 =>
 	(up-modify-goal wood-wanted c:- 3)
 	(up-modify-goal wood-wanted c:max 4))
-; Until the first Feudal building stands, as many on wood as during the click.
+; Until the first Feudal building is paid for, as many on wood as during the click.
 (defrule
 	(goal tick 1)
 	(goal phase 3)
 	(up-compare-goal villagers < 30)
 (or	(up-compare-goal want-ranges >= 1)
 	(up-compare-goal want-stables >= 1))
-	(building-type-count archery-range < 1)
-	(building-type-count stable < 1)
+	(building-type-count-total archery-range < 1)
+	(building-type-count-total stable < 1)
 =>
 	(up-modify-goal wood-wanted c:max 12))
 ; No food for the next villager, while there's wood to spare: a third of the woodcutters go farming, and some miners. The
