@@ -134,3 +134,11 @@
 	(up-compare-goal worth-spears >= 150)
 =>
 	(up-modify-goal want-spears c:max 12))
+; The castle stands: enough stone for two town centres, and the others farm. 1123 stone lay there at 36:00, with 23 food (experiment 66).
+(defrule
+	(goal tick 1)
+	(building-type-count castle >= 1)
+	(stone-amount >= 200)
+=>
+	(set-goal count-stone 0)
+	(set-goal share-stone 0))
