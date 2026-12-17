@@ -264,7 +264,7 @@
    (up-modify-goal minimum-boar-target-time c:+ 150)
 )
 
-#load-if-defined DIFFICULTY-EXTREME
+#load-if-defined DE-AVAILABLE
 (defrule
    (goal boar-hunting-stage 3)
    (up-set-target-by-id g: current-boar-id)
@@ -358,7 +358,7 @@
 )
 #end-if
 
-#load-if-not-defined DIFFICULTY-EXTREME
+#load-if-not-defined DE-AVAILABLE
 
 (defrule
 	(true)
