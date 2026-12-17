@@ -147,3 +147,4 @@ Artemis defends; when one gets better, the other has to catch up.
 | [65](065-scouts-into-archers.md) | Scouts into archers or skirmishers | Both matches lost: skirmishers into knights, and then not one knight where they'd have won |
 | [66](066-unique-unit.md) | Fast castle into a unique unit | Won both matches on 2013, at 42:42 without a castle (nobody mined stone) and at 37:00 with 32 shotels |
 | [67](067-hitting-back.md) | Which stance for whom | Riders and militia were told not to attack, since experiment 61. Fixed. But most soldiers without a target walk past him on our own orders |
+| [68](068-zeus-extreme.md) | Zeus with the unit control of Extreme | Running |
