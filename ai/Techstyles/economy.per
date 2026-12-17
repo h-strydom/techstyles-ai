@@ -712,6 +712,7 @@
 	(up-assign-builders c: house c: 3)
 	(disable-self))
 (defrule
+	(goal hands 0)
 	(current-age == dark-age)
 	(building-type-count-total house < 2)
 	(can-build house)
@@ -758,6 +759,7 @@
 =>
 	(build house))
 (defrule
+	(goal hands 0)
 	(resource-found wood)
 	(unit-type-count villager >= 7)
 	(dropsite-min-distance wood > 3)
@@ -815,6 +817,7 @@
 	(up-get-search-state local-total)
 	(up-modify-goal mine-near g:= local-total))
 (defrule
+	(goal hands 0)
 	(goal tick 1)
 	(up-compare-goal mine-seen >= 1)
 	(up-compare-goal mine-near <= 0)
@@ -837,6 +840,7 @@
 	(disable-timer mine-timer)
 	(up-reset-placement c: mining-camp))
 (defrule
+	(goal hands 0)
 	(resource-found gold)
 	(up-compare-goal mine-seen <= 0)
 	(strategic-number sn-gold-gatherer-percentage > 0)

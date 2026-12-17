@@ -93,3 +93,17 @@
 	(up-get-search-state local-total)
 	(up-modify-goal shooters g:= local-total)
 	(up-modify-goal enemy-archers g:max remote-total))
+; Lua counts along with our clock while it's there. Half a minute of silence, and the script does everything itself (experiment 44).
+(defrule
+	(goal tick 1)
+	(goal hands 1)
+=>
+	(up-modify-goal sum g:= now)
+	(up-modify-goal sum g:- hands-beat))
+(defrule
+	(goal tick 1)
+	(goal hands 1)
+	(up-compare-goal sum > 30)
+=>
+	(set-goal hands 0)
+	(up-chat-data-to-self "hands: Lua is gone at %d" g: now))

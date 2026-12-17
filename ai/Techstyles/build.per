@@ -83,6 +83,7 @@
 	(up-lerp-tiles army-x enemy-x g: forward)
 	(up-bound-point army-x army-x))
 (defrule
+	(goal hands 0)
 	(building-type-count-total barracks g:< want-barracks)
 	(can-build barracks)
 =>
@@ -90,6 +91,7 @@
 	(up-set-target-point army-x)
 	(up-build place-point 0 c: barracks))
 (defrule
+	(goal hands 0)
 	(building-type-count-total stable g:< want-stables)
 (or	(goal saving 0)
 	(wood-amount >= 235))
@@ -99,6 +101,7 @@
 	(up-set-target-point army-x)
 	(up-build place-point 0 c: stable))
 (defrule
+	(goal hands 0)
 	(building-type-count-total archery-range g:< want-ranges)
 (or	(goal saving 0)
 	(wood-amount >= 235))
@@ -109,6 +112,7 @@
 	(up-build place-point 0 c: archery-range))
 ; The Castle Age needs two Feudal buildings, so these go up while saving as well.
 (defrule
+	(goal hands 0)
 	(building-type-count-total blacksmith g:< want-blacksmith)
 	(can-build blacksmith)
 =>
@@ -120,6 +124,7 @@
 	(build market))
 ; Two Feudal buildings no matter what, or there is no Castle Age.
 (defrule
+	(goal hands 0)
 	(goal saving 1)
 	(building-type-count-total blacksmith < 1)
 	(can-build blacksmith)

@@ -69,6 +69,7 @@
 	(set-goal scan-from 9)
 	(set-goal scan-tree 0))
 (defrule
+	(goal hands 0)
 	(goal own-camp-spot 1)
 	(up-compare-goal spot-distance < 99)
 	(unit-type-count villager >= 7)
@@ -186,6 +187,7 @@
 	(disable-timer wood-timer)
 	(set-goal wood-scan 1))
 (defrule
+	(goal hands 0)
 	(goal wood-ok 1)
 	(dropsite-min-distance wood > 3)
 	(building-type-count lumber-camp >= 1)
