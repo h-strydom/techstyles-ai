@@ -115,6 +115,6 @@ Artemis defends; when one gets better, the other has to catch up.
 | [33](033-finish.md) | His army is gone: how does she end it? | Being checked |
 | [34](034-deny-gold.md) | Does standing on his gold stop the knights and archers? | Built, waiting for matches |
 | [35](035-mangonels.md) | Can archers step aside from a mangonel's shot? | First drill: she sees the shot, but stepping aside didn't help |
-| [36](036-escort.md) | Spearmen as bodyguards for the archers? | Built, drill first |
+| [36](036-escort.md) | Spearmen as bodyguards for the archers? | First drill on two maps: all knights die, but most archers too |
 | [37](037-easy-kills.md) | Villagers in the open: shoot them in passing? | Built, waiting for matches |
 | [38](038-catch-up.md) | He is an age ahead: stay home and catch up? | Being checked |

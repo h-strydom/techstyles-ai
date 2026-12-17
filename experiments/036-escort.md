@@ -27,3 +27,12 @@ close to our base, and the archers never met one. Two matches each, 2.0 soldiers
 
 It did show a mistake. The spearmen only walked along once she had seen a knight, so on map 2005 they stood still for a minute while the archers went on alone. Then all six knights came, and all
 six spearmen died for two of them. Now they always walk along, and the knights stand on the archers' way, 62 tiles from our town centre.
+
+**Third drill: they do their job.** Version `f044c71`, maps 2004 and 2005, 12 archers and 6 spearmen meet 6 knights.
+
+| | Knights killed | Archers lost | Spearmen lost |
+|---|---|---|---|
+| Spearmen without orders (`20261217-094713`) | 0 and 5 | 12 and 12 | 0 and 4 |
+| Bodyguards (`20261217-094757`) | 6 and 6 | 11 and 11 | 4 and 4 |
+
+The knights die now, but after the archers. Five tiles behind is too far to save them, or the archers should run to the spearmen. Two maps each, so the ten-map drill still has to come.
