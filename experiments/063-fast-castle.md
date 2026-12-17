@@ -53,3 +53,15 @@ Map 2013, 20261217-204012, AI 31bddb5, undecided at 60:00: 78 villagers and 10 s
 
 **Changed:** the pivot counts his army only in our base until she has fifty villagers; from 450 gold on, with food or wood short, four miners are enough; the market is built and buys food and wood.
 Still open: when he has next to nobody, everyone should go together, knights included.
+
+## Match 4: the town centres again (into a boom)
+
+Map 2013, 20261217-211331, AI 808007f, lost at 47:12. The Castle Age at 19:43, the second town centre at 31:30, the third at 35:29. Villagers against his: 33 and 42 at 22:00, 47 and 80 at 31:00.
+
+- **The click came at 17:02** with 827 food and 339 gold already there at 15:00. The range was started at 15:06 and finished at 17:02: his archers drove the builder off, and nobody was sent back to it while
+  two or more of his were anywhere in our base.
+- **The pivot counted them in our base at 19:44**, as it was told to in match 2: ranges again, with 516 wood there for a town centre. An elite skirmisher upgrade after that.
+- At 37:00 she lost 36 soldiers in one minute, most of them from one group of 26 against eleven of his, with two siege weapons of his on the map.
+
+**Changed:** no pivot at all in the boom, skirmishers from one range instead, eight to fifteen; the first town centre before any upgrade; a deserted foundation gets a builder unless his soldiers stand next to
+it.
