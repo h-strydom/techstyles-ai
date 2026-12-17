@@ -199,24 +199,27 @@
 	(up-set-target-point next-wood-x)
 	(up-build place-point 0 c: lumber-camp)
 	(set-goal wood-ok 2)
+	(disable-timer wood-place-timer)
+	(enable-timer wood-place-timer 15)
 	(up-get-point-distance home-x next-wood-x sum)
 	(up-chat-data-to-self "camp: the next wood is %d tiles away" g: sum))
-; Placed, or no room there: other buildings get their normal room again, and a new search starts.
+; After fifteen seconds, placed or not: other buildings get their normal room again, and a new search starts.
 (defrule
 	(goal wood-ok 2)
+	(timer-triggered wood-place-timer)
 	(up-pending-placement c: lumber-camp)
-	(up-timer-status wood-place-timer == timer-disabled)
 =>
-	(enable-timer wood-place-timer 20))
+	(up-reset-placement c: lumber-camp)
+	(up-chat-data-to-self "camp: no room, %d camps in sight" g: local-total))
 (defrule
 	(goal wood-ok 2)
-(or	(timer-triggered wood-place-timer)
-(and	(up-timer-status wood-place-timer != timer-disabled)
-	(not	(up-pending-placement c: lumber-camp))))
+	(timer-triggered wood-place-timer)
 =>
 	(disable-timer wood-place-timer)
-	(up-reset-placement c: lumber-camp)
 	(set-strategic-number sn-placement-zone-size 20)
 	(set-goal wood-ok 0)
 	(disable-timer wood-timer)
+	(set-goal wood-from 9)
+	(set-goal wood-tree 0)
+	(set-goal wood-best 99)
 	(set-goal wood-scan 1))
