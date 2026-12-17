@@ -13,12 +13,10 @@
 	(set-goal building-due 1))
 (defrule
 	(building-type-count-total stable g:< want-stables)
-	(building-available stable)
 =>
 	(set-goal building-due 1))
 (defrule
 	(building-type-count-total archery-range g:< want-ranges)
-	(building-available archery-range)
 =>
 	(set-goal building-due 1))
 (defrule

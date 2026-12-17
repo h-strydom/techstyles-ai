@@ -103,12 +103,54 @@
 	(up-modify-sn sn-stone-gatherer-percentage g:= stone-wanted))
 
 ; Going up, everyone moves at once: left to itself the game takes a minute to send people from food to wood.
+; The game's own order for that (up-retask-gatherers) does nothing for a minute, so the people closest to the lumber camp get
+; a tree each.
 (defrule
 	(goal tick 1)
 	(goal phase 2)
+	(goal to-wood 0)
+	(up-research-status c: feudal-age-research >= research-pending)
+	(building-type-count lumber-camp >= 1)
 =>
-	(up-retask-gatherers food c: 12)
-	(disable-self))
+	(up-full-reset-search)
+	(up-set-target-point home-x)
+	(up-find-local c: lumber-camp c: 1)
+	(up-get-search-state local-total))
+(defrule
+	(goal tick 1)
+	(goal phase 2)
+	(goal to-wood 0)
+	(up-research-status c: feudal-age-research >= research-pending)
+	(building-type-count lumber-camp >= 1)
+	(up-compare-goal local-total >= 1)
+	(up-set-target-object search-local c: 0)
+=>
+	(up-get-point position-object wood-x)
+	(up-full-reset-search)
+	(up-set-target-point wood-x)
+	(up-find-local c: villager-class c: 60)
+	(up-remove-objects search-local object-data-distance <= 9)
+	(up-get-search-state local-total)
+	(up-modify-goal sum g:= local-total)
+	(up-modify-goal sum g:- villagers)
+	(up-modify-goal sum g:+ count-wood)
+	(up-remove-objects search-local object-data-action == actionid-build)
+	(up-remove-objects search-local object-data-action == actionid-enter)
+	(up-clean-search search-local object-data-distance search-order-asc)
+	(set-goal to-wood 1))
+(defrule
+	(goal to-wood 1)
+	(up-compare-goal sum >= 1)
+=>
+	(up-remove-objects search-local object-data-index g:>= sum)
+	(up-filter-distance c: -1 c: 10)
+	(up-find-remote c: tree-class c: 20)
+	(up-target-objects 0 action-default -1 -1)
+	(up-chat-data-to-self "wood: %d people over" g: sum))
+(defrule
+	(goal to-wood 1)
+=>
+	(set-goal to-wood 2))
 
 ; --- Villagers and ages -----------------------------------------------------------------------------------------------
 ; In the Dark Age it stops at the number to click up with, so Loom and the Feudal Age aren't stuck in the queue.
@@ -523,8 +565,7 @@
 	(up-pending-objects c: mining-camp <= 0)
 	(building-type-count-total mining-camp < 4)
 (or	(goal building-due 0)
-(or	(building-type-count-total mining-camp < 1)
-	(wood-amount >= 275)))
+	(wood-amount >= 275))
 (or	(up-compare-goal phase != 2)
 	(building-type-count-total barracks >= 1))
 	(can-build mining-camp)
