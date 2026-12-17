@@ -1,0 +1,110 @@
+; The rush: attack early, spend everything, and don't stop. With play-rush 0 nothing here does anything (experiment 43).
+; Loaded after pivot.per, so it has the last word on what is trained and built.
+
+; --- The post: between our gold and the enemy. Whoever waits stands there, and whoever pulls back goes there, not behind the town centre --------
+(defrule
+	(goal tick 1)
+	(goal rush-on 1)
+	(up-timer-status post-timer != timer-running)
+=>
+	(disable-timer post-timer)
+	(enable-timer post-timer 5)
+	(up-modify-goal post-x g:= home-x)
+	(up-modify-goal post-y g:= home-y)
+	(up-lerp-tiles post-x enemy-x c: 12)
+	(up-full-reset-search)
+	(up-set-target-point home-x)
+	(up-filter-distance c: -1 c: 30)
+	(up-find-local c: mining-camp c: 5)
+	(up-clean-search search-local object-data-distance search-order-asc)
+	(up-get-search-state local-total)
+	(set-goal fall-near 1))
+(defrule
+	(goal fall-near 1)
+	(up-compare-goal local-total >= 1)
+	(up-set-target-object search-local c: 0)
+=>
+	(up-get-point position-object post-x)
+	(up-lerp-tiles post-x enemy-x c: 4))
+(defrule
+	(goal fall-near 1)
+=>
+	(set-goal fall-near 0)
+	(up-bound-point post-x post-x))
+; Whoever waits too far from the post walks there, when nobody raids us. group.per gives the order.
+(defrule
+	(goal tick 1)
+	(goal rush-on 1)
+	(up-get-point-distance old-trail-x home-x fall-near)
+	(up-compare-goal fall-near <= 10)
+=>
+	(up-modify-goal old-trail-x g:= post-x)
+	(up-modify-goal old-trail-y g:= post-y))
+(defrule
+	(goal tick 1)
+=>
+	(set-goal fall-near 0))
+
+; --- What to train. Knights: archers, as many as possible. He can't pay for knights and skirmishers at the same time, and spearmen don't win a rush -----
+(defrule
+	(goal tick 1)
+	(goal rush-on 1)
+	(goal fighters 1)
+	(up-compare-goal phase >= 3)
+=>
+	(up-modify-goal want-archers c:* 2)
+	(set-goal want-blacksmith 0)
+	(set-goal want-stables 0))
+(defrule
+	(goal tick 1)
+	(goal rush-on 1)
+	(goal fighters 1)
+	(up-compare-goal phase >= 3)
+	(building-type-count-total archery-range >= 2)
+=>
+	(set-goal want-blacksmith 1))
+(defrule
+	(goal tick 1)
+	(goal rush-on 1)
+	(goal fighters 1)
+	(up-compare-goal phase >= 3)
+	(up-compare-goal enemy-knights >= 2)
+=>
+	(set-goal counter 0)
+	(set-goal want-archers 80)
+	(set-goal want-skirms 0)
+	(set-goal want-spears 0))
+; Wood for another range, and the ranges she has can't spend it: one more, up to six.
+(defrule
+	(goal tick 1)
+	(goal rush-on 1)
+	(goal fighters 1)
+	(up-compare-goal phase >= 3)
+	(building-type-count-total blacksmith >= 1)
+	(up-pending-objects c: archery-range <= 0)
+	(wood-amount >= 275)
+(or	(gold-amount >= 150)
+	(goal counter 1))
+=>
+	(up-get-fact building-type-count-total archery-range sum)
+	(up-modify-goal sum c:+ 1)
+	(up-modify-goal sum c:min 6)
+	(up-modify-goal want-ranges g:max sum))
+
+; --- The moment he's in the Castle Age: two minutes in which everybody goes ---------------------------------------------
+(defrule
+	(goal tick 1)
+	(goal rush-on 1)
+	(goal strike-told 0)
+	(players-current-age any-enemy >= castle-age)
+=>
+	(set-goal strike-told 1)
+	(set-goal strike 1)
+	(disable-timer strike-timer)
+	(enable-timer strike-timer 120)
+	(up-chat-data-to-self "strike: he's in the Castle Age, we have %d shooters" g: shooters))
+(defrule
+	(timer-triggered strike-timer)
+=>
+	(disable-timer strike-timer)
+	(set-goal strike 0))

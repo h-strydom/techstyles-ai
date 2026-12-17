@@ -16,6 +16,13 @@
 	(set-goal raiding 0)
 	(set-goal min-from-tc 7)
 	(set-goal camps-on 1))
+; The rush leaves with four: at that moment he has three soldiers, and every minute makes it worse.
+(defrule
+	(goal tick 1)
+	(goal fighters 1)
+	(goal rush-on 1)
+=>
+	(set-goal launch 4))
 ; Scouts: after villagers, away from spearmen.
 (defrule
 	(goal tick 1)

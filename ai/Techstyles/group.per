@@ -103,6 +103,11 @@
 	(enable-timer retreat-timer retreat-seconds))
 (defrule
 	(goal tick 1)
+	(goal rush-on 1)
+=>
+	(up-modify-goal need c:min 10))
+(defrule
+	(goal tick 1)
 	(goal raiding 0)
 	(up-compare-goal front-size g:< need)
 =>
@@ -143,9 +148,17 @@
 (defrule
 	(goal tick 1)
 	(up-compare-goal strays >= 1)
+	(goal rush-on 0)
 =>
 	(set-goal strays 0)
 	(up-target-point army-x action-move -1 stance-defensive))
+(defrule
+	(goal tick 1)
+	(up-compare-goal strays >= 1)
+	(goal rush-on 1)
+=>
+	(set-goal strays 0)
+	(up-target-point post-x action-move -1 stance-defensive))
 (defrule
 	(goal tick 1)
 =>
@@ -209,6 +222,49 @@
 	(up-modify-group-flag 0 c: front-group)
 	(up-modify-goal half c:/ 100)
 	(up-chat-data-to-self "front: home, their army counts for %d" g: half))
+; He has just reached the Castle Age: 800 food and 200 gold that aren't soldiers, and no upgrade or knight yet. Everybody goes, now.
+(defrule
+	(goal tick 1)
+	(goal strike 1)
+	(goal raiding 0)
+=>
+	(set-goal launch 4)
+	(set-goal need 0))
+; Whoever waits next to the group, or meets it on the way, belongs to it: four new skirmishers fought twelve alone while the others walked past them.
+(defrule
+	(goal tick 1)
+	(goal rush-on 1)
+	(goal raiding 0)
+	(up-compare-goal front-size >= 1)
+	(up-compare-goal waiting-archers >= 1)
+=>
+	(up-full-reset-search)
+	(up-set-target-point group-x)
+	(up-filter-distance c: -1 c: 14)
+	(up-find-local g: front-a c: 40)
+	(up-find-local g: front-b c: 40)
+	(up-remove-objects search-local object-data-group-flag == front-group)
+	(up-remove-objects search-local object-data-group-flag == front-group-2)
+	(up-get-search-state local-total)
+	(up-modify-goal join-count g:= local-total))
+(defrule
+	(goal tick 1)
+	(up-compare-goal join-count >= 1)
+=>
+	(up-create-group 0 0 c: front-group)
+	(up-modify-group-flag 1 c: front-group)
+	(up-chat-data-to-self "front: %d join" g: join-count)
+	(set-goal join-count 0))
+(defrule
+	(goal tick 1)
+=>
+	(up-full-reset-search)
+	(up-find-local g: front-a c: 40)
+	(up-find-local g: front-b c: 40)
+	(up-remove-objects search-local object-data-group-flag == front-group)
+	(up-remove-objects search-local object-data-group-flag == front-group-2)
+	(up-get-search-state local-total)
+	(up-modify-goal waiting-archers g:= local-total))
 ; An age behind: home, and nobody leaves (experiment 38).
 (defrule
 	(goal tick 1)

@@ -84,7 +84,6 @@
 (defrule
 	(building-type-count lumber-camp >= 1)
 =>
-	(set-strategic-number sn-placement-zone-size 20)
 	(disable-self))
 
 ; --- Every later lumber camp: a wood behind or beside us, not on their side. The game put the second one on map 2013 31 tiles towards them, with
@@ -216,7 +215,6 @@
 	(timer-triggered wood-place-timer)
 =>
 	(disable-timer wood-place-timer)
-	(set-strategic-number sn-placement-zone-size 20)
 	(set-goal wood-ok 0)
 	(disable-timer wood-timer)
 	(set-goal wood-from 9)

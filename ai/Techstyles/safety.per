@@ -12,6 +12,12 @@
 	(up-modify-goal sum g:- party-size))
 (defrule
 	(goal tick 1)
+	(goal rush-on 1)
+	(up-compare-goal party-size g:> sum)
+=>
+	(set-goal sum 0))
+(defrule
+	(goal tick 1)
 	(goal raiding 0)
 	(up-compare-goal foes <= 0)
 	(up-compare-goal front-size >= 4)

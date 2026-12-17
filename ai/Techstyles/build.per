@@ -88,8 +88,7 @@
 =>
 	(up-modify-sn sn-placement-zone-size g:= army-room)
 	(up-set-target-point army-x)
-	(up-build place-point 0 c: barracks)
-	(set-strategic-number sn-placement-zone-size 20))
+	(up-build place-point 0 c: barracks))
 (defrule
 	(building-type-count-total stable g:< want-stables)
 (or	(goal saving 0)
@@ -98,8 +97,7 @@
 =>
 	(up-modify-sn sn-placement-zone-size g:= army-room)
 	(up-set-target-point army-x)
-	(up-build place-point 0 c: stable)
-	(set-strategic-number sn-placement-zone-size 20))
+	(up-build place-point 0 c: stable))
 (defrule
 	(building-type-count-total archery-range g:< want-ranges)
 (or	(goal saving 0)
@@ -108,8 +106,7 @@
 =>
 	(up-modify-sn sn-placement-zone-size g:= army-room)
 	(up-set-target-point army-x)
-	(up-build place-point 0 c: archery-range)
-	(set-strategic-number sn-placement-zone-size 20))
+	(up-build place-point 0 c: archery-range))
 ; The Castle Age needs two Feudal buildings, so these go up while saving as well.
 (defrule
 	(building-type-count-total blacksmith g:< want-blacksmith)
@@ -156,8 +153,7 @@
 =>
 	(up-modify-sn sn-placement-zone-size g:= army-room)
 	(up-set-target-point army-x)
-	(up-build place-point 0 c: siege-workshop)
-	(set-strategic-number sn-placement-zone-size 20))
+	(up-build place-point 0 c: siege-workshop))
 
 ; --- Upgrades that pay for themselves come before the next villager ---------------------------------------------------
 ; Waiting for food to be left over, they came minutes late or never: villagers eat every 50. From 18 minutes on ours brought in 13 to 24% less
@@ -266,12 +262,16 @@
 	(up-research-status c: ri-elite-skirmisher == research-available)
 	(unit-type-count skirmisher-line >= 6)
 	(gold-amount >= 100)
+(or	(goal rush-on 0)
+(or	(unit-type-count archer-line < 4)
+	(up-research-status c: ri-bodkin-arrow >= research-pending)))
 =>
 	(set-goal range-kept 1))
 ; Farms are due: four archers are enough for now.
 (defrule
 	(goal tick 1)
 	(goal farms-due 1)
+	(goal rush-on 0)
 	(up-compare-goal shooters >= 4)
 =>
 	(set-goal range-kept 2))
@@ -343,11 +343,12 @@
 ; --- Soldiers ---------------------------------------------------------------------------------------------------------
 ; While saving for the Castle Age, only with what is left over: 800 food and 200 gold. With pivot 1 skirmishers go on while there is wood for
 ; them: on two maps she had just beaten the enemy, and then trained nobody for two minutes with 500 wood in the bank.
-; A few spearmen when raiders come, whatever the opening.
+; A few spearmen when scouts come, whatever the opening. One lone scout looking around is no raid: she made three spearmen for it (experiment 43).
 (defrule
 	(current-age >= feudal-age)
 	(unit-type-count-total spearman-line < 3)
-	(up-compare-goal raiders >= 1)
+	(up-compare-goal raiders >= 2)
+	(up-compare-goal enemy-scouts >= 3)
 	(up-compare-goal raid-archers <= 1)
 	(can-train spearman-line)
 =>
@@ -390,7 +391,9 @@
 (defrule
 	(unit-type-count-total archer-line g:< want-archers)
 	(or	(goal saving 0)
-	(gold-amount >= 245))
+	(or	(gold-amount >= 245)
+	(and	(goal rush-on 1)
+		(food-amount < 650))))
 	(goal range-kept 0)
 	(can-train archer-line)
 =>
@@ -399,8 +402,10 @@
 	(unit-type-count-total skirmisher-line g:< want-skirms)
 	(or	(goal saving 0)
 	(or	(food-amount >= 825)
+	(or	(and	(goal rush-on 1)
+		(food-amount < 650))
 	(and	(goal pivoting 1)
-		(wood-amount >= 200))))
+		(wood-amount >= 200)))))
 	(goal range-kept 0)
 	(can-train skirmisher-line)
 =>
@@ -560,6 +565,8 @@
 	(goal saving 0)
 	(current-age >= castle-age)
 	(up-compare-goal shooters >= 14)
+(or	(goal rush-on 0)
+	(up-research-status c: ri-ballistics >= research-pending))
 	(can-research ri-leather-archer-armor)
 =>
 	(research ri-leather-archer-armor))
@@ -619,3 +626,57 @@
 	(can-research ri-plate-barding)
 =>
 	(research ri-plate-barding))
+
+; --- A rush is won with range and armour: those upgrades come before the next villager, in this order --------------------
+; fletching, padded armour; then crossbow, bodkin, elite skirmisher, ballistics, leather armour (experiment 43).
+(defrule
+	(goal tick 1)
+	(goal rush-on 1)
+	(goal phase 3)
+	(building-type-count blacksmith >= 1)
+	(up-compare-goal shooters >= 4)
+	(up-research-status c: ri-fletching >= research-pending)
+	(up-research-status c: ri-padded-archer-armor == research-available)
+	(food-amount < 100)
+=>
+	(set-goal food-kept 1))
+(defrule
+	(goal rush-on 1)
+	(goal phase 3)
+	(up-compare-goal shooters >= 4)
+	(can-research ri-fletching)
+=>
+	(research ri-fletching))
+(defrule
+	(goal rush-on 1)
+	(goal phase 3)
+	(up-compare-goal shooters >= 4)
+	(up-research-status c: ri-fletching >= research-pending)
+	(can-research ri-padded-archer-armor)
+=>
+	(research ri-padded-archer-armor))
+(defrule
+	(goal tick 1)
+	(goal rush-on 1)
+	(up-compare-goal phase >= 5)
+	(up-compare-goal shooters >= 6)
+	(up-research-status c: ri-bodkin-arrow == research-available)
+	(food-amount < 200)
+=>
+	(set-goal food-kept 1))
+(defrule
+	(goal rush-on 1)
+	(current-age >= castle-age)
+	(up-compare-goal shooters >= 6)
+	(up-research-status c: ri-bodkin-arrow >= research-pending)
+	(building-type-count-total university < 1)
+	(can-build university)
+=>
+	(build university))
+(defrule
+	(goal rush-on 1)
+	(current-age >= castle-age)
+	(up-compare-goal shooters >= 10)
+	(can-research ri-ballistics)
+=>
+	(research ri-ballistics))

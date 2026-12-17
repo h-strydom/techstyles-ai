@@ -77,6 +77,7 @@
 	(goal phase 3)
 	(up-compare-goal villagers < 30)
 	(up-compare-goal gold-wanted >= 5)
+	(goal rush-on 0)
 =>
 	(up-modify-goal gold-wanted g:= villagers)
 	(up-modify-goal gold-wanted c:/ 5)
@@ -141,6 +142,7 @@
 (defrule
 	(goal tick 1)
 	(goal farms-due 1)
+	(goal rush-on 0)
 =>
 	(up-modify-goal gold-wanted c:min 3))
 ; Under pressure the army pays with wood: at least 42 in 100 cut it, and against skirmishers, whose answer costs no gold, only one in ten mines.
@@ -174,6 +176,29 @@
 	(goal pressed 1)
 	(food-amount >= 300)
 	(wood-amount < 150)
+=>
+	(up-modify-goal sum g:= villagers)
+	(up-modify-goal sum c:/ 8)
+	(up-modify-goal wood-wanted g:+ sum))
+; A rush spends everything: food in the bank means too many people farm. Archers want gold first, skirmishers wood.
+(defrule
+	(goal tick 1)
+	(goal rush-on 1)
+	(up-compare-goal phase >= 3)
+	(goal saving 0)
+	(food-amount >= 350)
+	(goal counter 0)
+=>
+	(up-modify-goal sum g:= villagers)
+	(up-modify-goal sum c:/ 8)
+	(up-modify-goal gold-wanted g:+ sum))
+(defrule
+	(goal tick 1)
+	(goal rush-on 1)
+	(up-compare-goal phase >= 3)
+	(goal saving 0)
+	(food-amount >= 350)
+	(wood-amount < 200)
 =>
 	(up-modify-goal sum g:= villagers)
 	(up-modify-goal sum c:/ 8)
@@ -528,6 +553,8 @@
 	(up-remove-objects search-local object-data-index >= 8)
 	(up-remove-objects search-local object-data-target-id g:== boar-id)
 	(up-remove-objects search-local object-data-id g:== lurer)
+	(up-remove-objects search-local object-data-type == builder-man)
+	(up-remove-objects search-local object-data-type == builder-woman)
 	(up-remove-objects search-local object-data-type == lumberjack-man)
 	(up-remove-objects search-local object-data-type == lumberjack-woman)
 	(up-remove-objects search-local object-data-action == actionid-enter)
@@ -598,6 +625,10 @@
 	(up-find-local c: villager-class c: 40)
 	(up-remove-objects search-local object-data-hitpoints < 25)
 	(up-remove-objects search-local object-data-action == actionid-build)
+	(up-remove-objects search-local object-data-type == builder-man)
+	(up-remove-objects search-local object-data-type == builder-woman)
+	(up-remove-objects search-local object-data-type == lumberjack-man)
+	(up-remove-objects search-local object-data-type == lumberjack-woman)
 	(up-set-target-point boar-x)
 	(up-clean-search search-local object-data-distance search-order-asc)
 	(up-remove-objects search-local object-data-index >= 1)
@@ -693,7 +724,8 @@
 	(disable-self))
 
 ; An order for a house can get stuck: the game says it's coming, and nobody builds it (experiment 15). When there has been
-; no room to speak of for too long, the order is cleared and given again.
+; no room to speak of for too long, the order is cleared and given again. Not in the first minute: there's no room then because the first two
+; houses are still going up, and she built a third (experiment 43).
 (defrule
 	(goal tick 1)
 (or	(housing-headroom >= 3)
@@ -702,6 +734,7 @@
 	(disable-timer house-timer))
 (defrule
 	(goal tick 1)
+	(up-compare-goal now >= 60)
 	(housing-headroom < 3)
 	(population-headroom > 0)
 	(up-timer-status house-timer == timer-disabled)
@@ -748,8 +781,64 @@
 	(can-build mill)
 =>
 	(build mill))
+; The gold closest to us without a camp of ours next to it. Knights burned the mining camp on map 2013, and the game's own distance to it
+; never asked for a new one: for sixteen minutes up to 21 miners carried their gold twelve tiles to the town centre (experiment 43).
+(defrule
+	(goal tick 1)
+	(up-compare-goal phase >= 2)
+	(strategic-number sn-gold-gatherer-percentage > 0)
+=>
+	(set-goal mine-seen 0)
+	(set-goal mine-near 1)
+	(up-full-reset-search)
+	(set-strategic-number sn-focus-player-number 0)
+	(up-set-target-point home-x)
+	(up-filter-status c: 3 c: 0)
+	(up-filter-distance c: -1 c: 34)
+	(up-find-resource c: gold c: 40)
+	(up-clean-search search-remote object-data-distance search-order-asc)
+	(up-get-search-state local-total)
+	(up-modify-goal mine-seen g:= remote-total)
+	(up-modify-sn sn-focus-player-number g:= enemy-number))
+(defrule
+	(goal tick 1)
+	(up-compare-goal phase >= 2)
+	(strategic-number sn-gold-gatherer-percentage > 0)
+	(up-compare-goal mine-seen >= 1)
+	(up-set-target-object search-remote c: 0)
+=>
+	(up-get-point position-object mine-x)
+	(up-full-reset-search)
+	(up-set-target-point mine-x)
+	(up-filter-distance c: -1 c: 8)
+	(up-find-local c: mining-camp c: 5)
+	(up-get-search-state local-total)
+	(up-modify-goal mine-near g:= local-total))
+(defrule
+	(goal tick 1)
+	(up-compare-goal mine-seen >= 1)
+	(up-compare-goal mine-near <= 0)
+	(up-compare-goal raiders <= 1)
+	(up-pending-objects c: mining-camp <= 0)
+(or	(up-compare-goal phase != 2)
+	(building-type-count-total barracks >= 1))
+	(can-build mining-camp)
+=>
+	(up-lerp-tiles mine-x home-x c: 2)
+	(up-set-target-point mine-x)
+	(up-build place-point 0 c: mining-camp)
+	(disable-timer mine-timer)
+	(enable-timer mine-timer 20)
+	(up-get-point-distance home-x mine-x sum)
+	(up-chat-data-to-self "mine: a camp at the gold %d tiles away" g: sum))
+(defrule
+	(timer-triggered mine-timer)
+=>
+	(disable-timer mine-timer)
+	(up-reset-placement c: mining-camp))
 (defrule
 	(resource-found gold)
+	(up-compare-goal mine-seen <= 0)
 	(strategic-number sn-gold-gatherer-percentage > 0)
 	(dropsite-min-distance gold > 3)
 	(dropsite-min-distance gold < 60)

@@ -7,14 +7,43 @@
 	(set-goal scout-goes 1)
 	(disable-self))
 (defrule
-	(goal scout-home 1)
+	(up-compare-goal scout-home >= 1)
 	(up-compare-goal scout-step < 16)
 =>
 	(set-strategic-number sn-number-explore-groups 0)
 	(set-strategic-number sn-total-number-explorers 0))
+; A rush has to know where his woodcutters and miners are: once around his town centre now, and again in the Feudal Age, when his mine is up.
+(defrule
+	(goal scout-home 1)
+	(goal rush-on 1)
+	(up-compare-goal scout-step >= 16)
+=>
+	(up-chat-data-to-self "scout: to the enemy after %d seconds" g: now)
+	(set-goal scout-home 2)
+	(set-goal scout-goes 1)
+	(set-goal scout-step 0))
+(defrule
+	(goal rush-on 1)
+	(goal phase 3)
+	(goal scout-home 0)
+	(unit-type-count scout-cavalry-line >= 1)
+=>
+	(up-chat-data-to-self "scout: to the enemy again at %d" g: now)
+	(set-goal scout-home 2)
+	(set-goal scout-goes 1)
+	(set-goal scout-step 0)
+	(disable-self))
+(defrule
+	(goal scout-home 2)
+	(up-compare-goal scout-step >= 8)
+=>
+	(set-goal scout-home 1)
+	(set-goal scout-step 17))
 (defrule
 	(goal scout-home 1)
 	(up-compare-goal scout-step >= 16)
+(or	(goal rush-on 0)
+	(up-compare-goal scout-step >= 17))
 =>
 	(set-strategic-number sn-number-explore-groups 1)
 	(set-strategic-number sn-total-number-explorers 1)
@@ -23,15 +52,14 @@
 ; There, or it can't get there: on to the next point. Sixteen points: eight close by, eight further out.
 (defrule
 	(goal tick 1)
-	(goal scout-home 1)
+	(up-compare-goal scout-home >= 1)
 =>
 	(up-full-reset-search)
-	(up-filter-include cmdid-military -1 -1 -1)
-	(up-find-local c: all-units-class c: 1)
+	(up-find-local c: scout-class c: 1)
 	(up-get-search-state local-total))
 (defrule
 	(goal tick 1)
-	(goal scout-home 1)
+	(up-compare-goal scout-home >= 1)
 	(goal scout-goes 0)
 	(up-compare-goal local-total >= 1)
 	(up-set-target-object search-local c: 0)
@@ -41,7 +69,7 @@
 	(up-get-point-distance scout-at-x scout-x scout-left))
 (defrule
 	(goal tick 1)
-	(goal scout-home 1)
+	(up-compare-goal scout-home >= 1)
 	(goal scout-goes 0)
 	(up-compare-goal local-total >= 1)
 (or	(up-compare-goal scout-left <= 3)
@@ -116,7 +144,7 @@
 	(set-goal scout-y -7))
 (defrule
 	(goal tick 1)
-	(goal scout-home 1)
+	(up-compare-goal scout-home >= 1)
 	(goal scout-goes 1)
 	(up-compare-goal scout-step < 8)
 =>
@@ -124,7 +152,7 @@
 	(up-modify-goal scout-y c:* near-ring))
 (defrule
 	(goal tick 1)
-	(goal scout-home 1)
+	(up-compare-goal scout-home >= 1)
 	(goal scout-goes 1)
 	(up-compare-goal scout-step >= 8)
 =>
@@ -132,7 +160,7 @@
 	(up-modify-goal scout-y c:* far-ring))
 (defrule
 	(goal tick 1)
-	(goal scout-home 1)
+	(up-compare-goal scout-home >= 1)
 	(goal scout-goes 1)
 	(up-compare-goal scout-step < 16)
 	(up-compare-goal local-total >= 1)
@@ -140,9 +168,39 @@
 	(up-modify-goal scout-x c:/ 10)
 	(up-modify-goal scout-y c:/ 10)
 	(up-modify-goal scout-x g:+ home-x)
-	(up-modify-goal scout-y g:+ home-y)
+	(up-modify-goal scout-y g:+ home-y))
+; Around him: twice as wide as the first circle, out of his town centre's reach.
+(defrule
+	(goal tick 1)
+	(goal scout-home 2)
+	(goal scout-goes 1)
+	(up-compare-goal local-total >= 1)
+=>
+	(up-modify-goal scout-x g:- home-x)
+	(up-modify-goal scout-y g:- home-y)
+	(up-modify-goal scout-x c:* 2)
+	(up-modify-goal scout-y c:* 2)
+	(up-modify-goal scout-x g:+ enemy-x)
+	(up-modify-goal scout-y g:+ enemy-y))
+(defrule
+	(goal tick 1)
+	(up-compare-goal scout-home >= 1)
+	(goal scout-goes 1)
+	(up-compare-goal scout-step < 16)
+	(up-compare-goal local-total >= 1)
+=>
 	(up-bound-point scout-x scout-x)
 	(up-target-point scout-x action-move -1 -1)
 	(disable-timer scout-timer)
 	(enable-timer scout-timer 20)
 	(set-goal scout-goes 0))
+; The way there is long.
+(defrule
+	(goal tick 1)
+	(goal scout-home 2)
+	(goal scout-step 0)
+	(goal scout-goes 0)
+	(up-compare-goal scout-left >= 30)
+=>
+	(disable-timer scout-timer)
+	(enable-timer scout-timer 20))

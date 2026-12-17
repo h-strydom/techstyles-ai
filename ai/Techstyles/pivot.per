@@ -132,26 +132,37 @@
 =>
 	(set-goal saving 1))
 
-; Pushed off the gold, or never enough of it, and food to spare: sell some, so the Castle Age doesn't wait for gold.
+; Pushed off the gold, or never enough of it, and food or wood to spare: sell some. In any age: 2400 food and 1000 wood lay around in the Castle Age on
+; map 2013, with 18 gold (experiment 43).
 (defrule
 	(goal tick 1)
 	(goal pivoting 1)
-	(goal phase 3)
+	(up-compare-goal phase >= 3)
 	(up-compare-goal villagers g:>= castle-at)
-	(food-amount >= 1000)
+	(food-amount >= 900)
 	(gold-amount < 250)
 =>
 	(set-goal want-market 1))
 (defrule
 	(goal tick 1)
 	(goal pivoting 1)
-	(goal phase 3)
+	(up-compare-goal phase >= 3)
 	(building-type-count market >= 1)
-	(food-amount >= 1000)
+	(food-amount >= 900)
 	(gold-amount < 250)
 	(can-sell-commodity food)
 =>
 	(sell-commodity food))
+(defrule
+	(goal tick 1)
+	(goal pivoting 1)
+	(up-compare-goal phase >= 3)
+	(building-type-count market >= 1)
+	(wood-amount >= 700)
+	(gold-amount < 250)
+	(can-sell-commodity wood)
+=>
+	(sell-commodity wood))
 
 ; --- Their army is gone: end it. On map 2009 they had fewer than five soldiers for twelve minutes, and nobody brought a ram (experiment 33) ---
 ; A knight counts for two here. The first version started with ten skirmishers against four soldiers, and saved for the Castle Age while seven
@@ -291,6 +302,7 @@
 	(goal phase 3)
 	(goal pressed 0)
 	(up-compare-goal raiders <= 0)
+	(goal rush-on 0)
 	(building-type-count-total archery-range >= 1)
 	(building-type-count-total farm g:< sum)
 =>
@@ -310,3 +322,13 @@
 =>
 	(up-modify-goal want-stables c:max 1)
 	(up-modify-goal want-knights c:max 12))
+(defrule
+	(goal tick 1)
+	(goal phase 3)
+	(goal rush-on 1)
+	(up-compare-goal raiders <= 2)
+	(building-type-count-total archery-range >= 2)
+	(building-type-count-total blacksmith >= 1)
+	(building-type-count-total farm g:< sum)
+=>
+	(set-goal farms-due 1))

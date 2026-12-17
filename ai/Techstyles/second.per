@@ -555,7 +555,8 @@
 	(goal targets-2 -1)
 	(goal enemy-tc-seen 1)
 	(goal camps-on 1)
-	(up-compare-goal distance-to-enemy-2 <= 30)
+(or	(goal rush-on 1)
+	(up-compare-goal distance-to-enemy-2 <= 30))
 =>
 	(up-full-reset-search)
 	(up-find-remote c: mining-camp c: 10)
@@ -565,7 +566,8 @@
 	(goal gold-only 0)
 	(goal enemy-tc-seen 1)
 	(goal camps-on 1)
-	(up-compare-goal distance-to-enemy-2 <= 30)
+(or	(goal rush-on 1)
+	(up-compare-goal distance-to-enemy-2 <= 30))
 =>
 	(up-find-remote c: lumber-camp c: 10)
 	(up-find-remote c: mill c: 10))
@@ -573,7 +575,8 @@
 	(goal targets-2 -1)
 	(goal enemy-tc-seen 1)
 	(goal camps-on 1)
-	(up-compare-goal distance-to-enemy-2 <= 30)
+(or	(goal rush-on 1)
+	(up-compare-goal distance-to-enemy-2 <= 30))
 =>
 	(up-set-target-point enemy-x)
 	(up-remove-objects search-remote object-data-distance g:< min-from-tc)
@@ -625,7 +628,8 @@
 	(goal targets-2 -1)
 	(goal enemy-tc-seen 1)
 	(goal camps-on 1)
-	(up-compare-goal distance-to-enemy-2 <= 30)
+(or	(goal rush-on 1)
+	(up-compare-goal distance-to-enemy-2 <= 30))
 	(up-compare-goal camp-2 g:== camps-2)
 =>
 	(up-full-reset-search)
@@ -644,7 +648,8 @@
 	(goal targets-2 -1)
 	(goal enemy-tc-seen 1)
 	(goal camps-on 1)
-	(up-compare-goal distance-to-enemy-2 <= 30)
+(or	(goal rush-on 1)
+	(up-compare-goal distance-to-enemy-2 <= 30))
 	(up-compare-goal camp-2 g:== camps-2)
 	(up-set-target-object search-remote c: 0)
 =>
