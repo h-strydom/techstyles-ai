@@ -224,6 +224,17 @@
 	(can-research ri-fletching)
 =>
 	(research ri-fletching))
+; The same for arrows that hit us: one in four less damage from archers, a third less from a tower or skirmisher.
+(defrule
+	(goal saving 0)
+	(current-age >= feudal-age)
+	(up-compare-goal shooters >= 6)
+	(up-compare-goal enemy-archers >= 3)
+	(food-amount >= 150)
+	(up-research-status c: ri-fletching >= research-pending)
+	(can-research ri-padded-archer-armor)
+=>
+	(research ri-padded-archer-armor))
 (defrule
 	(goal saving 0)
 	(current-age >= feudal-age)

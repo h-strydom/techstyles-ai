@@ -1,7 +1,10 @@
 ; Farms come after the military buildings: they only get the wood that is left. On the way to the Feudal Age the wood for
 ; the first building there is kept as well, so it starts the moment she arrives.
 (defrule
-	(idle-farm-count < 1)
+(or	(idle-farm-count < 1)
+(and	(idle-farm-count < 3)
+(and	(wood-amount >= 150)
+	(food-amount < 150))))
 	(up-pending-objects c: farm < 3)
 	(building-type-count-total farm g:< want-farms)
 (or	(wood-amount >= 235)

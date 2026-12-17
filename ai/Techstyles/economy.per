@@ -43,6 +43,25 @@
 	(up-modify-goal stone-wanted g:= villagers)
 	(up-modify-goal stone-wanted g:* share-stone)
 	(up-modify-goal stone-wanted c:/ 100))
+; No food for the next villager, while there's wood to spare: a third of the woodcutters go farming, and some miners. The
+; numbers in openings.per assume the berries last; on maps where they don't, the town centre would stand still.
+(defrule
+	(goal tick 1)
+	(goal phase 3)
+	(food-amount < 100)
+	(wood-amount >= 150)
+=>
+	(up-modify-goal wood-wanted c:* 2)
+	(up-modify-goal wood-wanted c:/ 3))
+(defrule
+	(goal tick 1)
+	(goal phase 3)
+	(up-compare-goal villagers < 30)
+	(up-compare-goal gold-wanted >= 5)
+=>
+	(up-modify-goal gold-wanted g:= villagers)
+	(up-modify-goal gold-wanted c:/ 5)
+	(up-modify-goal gold-wanted g:min count-gold))
 ; More in the bank than she can spend: those people go to food, which everything needs.
 (defrule
 	(goal tick 1)

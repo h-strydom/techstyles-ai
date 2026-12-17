@@ -526,6 +526,7 @@
 	(goal tick 1)
 	(goal phase 3)
 	(up-compare-goal villagers g:>= castle-at)
+	(up-compare-goal raiders < 4)
 =>
 	(set-goal saving 1))
 
@@ -560,3 +561,16 @@
 	(up-modify-goal sum c:/ 2)
 	(up-modify-goal sum c:min 4)
 	(up-modify-goal want-spears g:max sum))
+; Archers and skirmishers on their side: skirmishers next to our own archers. They cost no gold, and arrows hardly hurt them.
+; From the food that's left over, or when there's no gold for archers anyway.
+(defrule
+	(goal tick 1)
+	(up-compare-goal phase >= 3)
+	(up-compare-goal enemy-archers >= 4)
+	(up-compare-goal want-archers >= 1)
+(or	(gold-amount < 45)
+	(food-amount >= 200))
+=>
+	(up-modify-goal sum g:= enemy-archers)
+	(up-modify-goal sum c:min 20)
+	(up-modify-goal want-skirms g:max sum))
