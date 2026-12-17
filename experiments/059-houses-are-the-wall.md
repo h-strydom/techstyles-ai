@@ -18,3 +18,14 @@ At 18:00 the houses stand 11 to 14 tiles from the town centre on average. Every 
 
 **Not known yet.** What the longer walk costs the builders, whether houses on his side get attacked, and whether buildings that only touch at a
 corner really stop everybody. Setting `lua-walls`, off by default. To be played: one match, then ten maps against the same ten without it.
+
+**Check matches** (map 2013, Ethiopians against PromiDE, `walls 2`). Three were played before it behaved:
+1. Houses didn't go on the line: the script's signal was only read at `walls 1`.
+2. The second range was placed over a farm that nobody had started, and lost. The game doesn't count unbuilt foundations, so the builders now do.
+   Production stood in a heap behind the front, and there was a hole on both sides of the gate.
+3. Barracks, gate, range, five houses, range, two houses and the blacksmith formed one line. The gate was placed at 17:08, the last palisades
+   were ordered at 20:22, and at 21:08 the game found no way in. So buildings that only touch at the corners do hold. She was ahead 18 soldiers
+   to 2 when it was stopped.
+
+Still open: the second range stood at 16:14, against 12:24 and 13:46 in the two matches without walls on this map. One match can't say whether
+the walls cause that.
