@@ -239,7 +239,8 @@
 	(up-chat-data-to-self "eco: %d on food" g: on-food))
 (defrule
 	(goal tick 1)
-	(up-compare-goal food-short >= 2)
+	(up-compare-goal phase >= 2)
+	(up-compare-goal food-min >= 1)
 =>
 	(up-full-reset-search)
 	(set-strategic-number sn-focus-player-number 0)
@@ -248,11 +249,12 @@
 	(up-find-remote c: forage-class c: 10)
 	(up-clean-search search-remote object-data-distance search-order-asc)
 	(up-modify-sn sn-focus-player-number g:= enemy-number)
-	(up-get-search-state local-total))
+	(up-get-search-state local-total)
+	(up-modify-goal bushes g:= remote-total))
 (defrule
 	(goal tick 1)
 	(up-compare-goal food-short >= 2)
-	(up-compare-goal remote-total >= 1)
+	(up-compare-goal bushes >= 1)
 	(up-set-target-object search-remote c: 0)
 =>
 	(up-get-point position-object wood-x)
