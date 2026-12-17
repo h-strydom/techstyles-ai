@@ -76,3 +76,14 @@ eleven skirmishers.
 - It took long: she stood at 30 villagers from 20:00 to 25:00, with 420 gold at 24:00 and 530 at 26:00 and about 130 and 60 food. The second town centre only came at 41:02.
 
 **Changed:** with knights first, 250 gold and less than 150 food, four miners are enough. Before, that began at 450.
+
+## Match 6: the boom comes in time, the army doesn't hold (into a boom)
+
+Map 2013, 20261217-225255, AI 9673a8f, lost at 53:47. **The Castle Age at 17:56 and the second town centre at 20:21**, instead of 19:43 and 31:30.
+
+- Villagers against his: 37 and 41 at 22:00, 66 and 65 at 28:00, 80 and 103 at 34:00. For the first time she kept up until 28:00. Then he had 18 more every three minutes, and she had 14.
+- The army left at 33:14 with 30. From 35:00 to 38:59 she lost 117 soldiers for 34 of his. They followed the first group in small parties, right into his archers and mangonels.
+- At 45:00 another 71 died for seven. The threat matrix put knights at two to three times their price all that time, and archers at a third. The unique unit it doesn't know.
+- 972 food and 784 gold at 32:00, with five wood.
+
+**Next:** a boom that comes in time still needs an army that fits. Not changed yet.
