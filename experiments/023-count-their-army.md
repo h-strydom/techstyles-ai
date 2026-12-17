@@ -15,7 +15,8 @@ sees that they're stronger, they're close enough to shoot her all the way home.
 **Change:**
 
 - `go-odds 100`: she leaves only with at least as many as their whole army. Each skirmisher of theirs counts for 1.8.
-- `stay-odds 130`: on the way, with nobody near, she comes home when 1.3 times their army is stronger than hers.
+- `stay-odds 130`: on the way, with nobody near, she comes home when their army is stronger than 1.3 times hers. (Until `c28b5a0` this was
+  written the wrong way round, and she left and turned back every three seconds.)
 - The number comes from the game, which tells an AI how many soldiers the other side has, seen or not. AI tournaments allow this.
 
 **Guess:** she loses far fewer soldiers, and gets to the Castle Age because she isn't replacing them.

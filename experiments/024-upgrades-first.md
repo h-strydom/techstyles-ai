@@ -24,3 +24,21 @@ of them is missing. In the Castle Age the ranges stop training until crossbow or
 fewer villagers and soldiers trained together.
 
 ## Result
+
+**First look, two maps** (`20261217-065751`, AI version `c28b5a0`, with `go-odds 100 stay-odds 130`, against `20261217-064541` without upgrades
+first). The axe starts at 9:44 and 9:42, horse collar at 12:59 and 12:03, fletching at 15:09 and 16:03, wheelbarrow at 18:19 and 19:42.
+
+| | Without | Upgrades first | Enemy, same matches |
+|---|---|---|---|
+| Per villager per minute, from 20, 22 and 24 minutes | 15.6, 14.3, 18.1 | 18.0, 16.8, 19.4 | 17.2, 16.5, 16.3 |
+| Soldiers at 22 minutes | 10.5 | 24.5 | 17 |
+| Villagers at 22 minutes | 45 | 35 | 43 |
+| Town centre idle by 22 minutes, seconds | 75 | 251 | 32 |
+| Spent by 22 minutes | 7414 | 7034 | 8003 |
+| Villagers lost in the whole match (30 minutes; without: 35) | 13 and 64 | 0 and 0 | 0 and 2 |
+
+Better income per villager and for the first time the larger army, but ten villagers fewer, and less spent: the town centre stands still while she
+saves for fletching and the wheelbarrow.
+
+**Change before the batch:** the wheelbarrow holds back villagers only from 100 food on, and with `food-share 45` at least 45% gather food from 26 to
+36 villagers.

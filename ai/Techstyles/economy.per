@@ -92,6 +92,25 @@
 	(up-modify-goal sum c:- food-floor)
 	(up-modify-goal sum c:max 4)
 	(up-modify-goal wood-wanted g:min sum))
+; From 26 villagers to 36, at least this share on food: a villager every 25 seconds eats 120 a minute, and upgrades come on top. Six of
+; every ten others go to wood.
+(defrule
+	(goal tick 1)
+	(goal phase 3)
+	(up-compare-goal villagers >= 26)
+	(up-compare-goal villagers < 36)
+=>
+	(up-modify-goal sum g:= villagers)
+	(up-modify-goal half c:= 100)
+	(up-modify-goal half c:- food-share)
+	(up-modify-goal sum g:* half)
+	(up-modify-goal sum c:/ 100)
+	(up-modify-goal half g:= sum)
+	(up-modify-goal half c:* 4)
+	(up-modify-goal half c:/ 10)
+	(up-modify-goal gold-wanted g:min half)
+	(up-modify-goal sum g:- gold-wanted)
+	(up-modify-goal wood-wanted g:min sum))
 ; Saving up, and the food is as good as there: gold now, and nobody new on the farms.
 (defrule
 	(goal tick 1)

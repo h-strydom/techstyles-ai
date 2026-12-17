@@ -191,15 +191,14 @@
 =>
 	(up-modify-goal sum g:= front-size)
 	(up-modify-goal sum g:+ waiting-archers)
-	(up-modify-goal sum c:* 100)
-	(up-modify-goal half g:= their-army)
-	(up-modify-goal half c:* stay-odds)
-	(up-modify-goal half c:/ 100))
+	(up-modify-goal sum c:* stay-odds)
+	(up-modify-goal half g:= their-army))
 (defrule
 	(goal tick 1)
 	(goal raiding 0)
 	(up-compare-goal front-size >= 1)
 	(up-compare-goal foes <= 0)
+	(up-compare-goal sum >= 1)
 	(up-compare-goal half g:> sum)
 =>
 	(up-full-reset-search)
