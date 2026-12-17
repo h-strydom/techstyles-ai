@@ -783,6 +783,20 @@
 	(build house)
 	(disable-timer house-timer))
 (defrule
+	(true)
+=>
+	(set-goal house-due 0))
+(defrule
+	(goal walls 1)
+	(up-compare-goal now >= 60)
+	(housing-headroom < 6) ; one more than without walls: the walk is longer
+(or	(up-compare-goal phase != 2)
+	(building-type-count-total barracks >= 1))
+	(population-headroom > 0)
+=>
+	(set-goal house-due 1))
+(defrule
+	(goal walls 0)
 	(up-compare-goal now >= 60)
 	(housing-headroom < 5)
 (or	(up-compare-goal phase != 2)
