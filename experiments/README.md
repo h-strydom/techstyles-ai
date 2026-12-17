@@ -112,3 +112,4 @@ Artemis defends; when one gets better, the other has to catch up.
 | [30](030-near-ranges.md) | Ranges in reach of the town centre? | Built, waiting for matches |
 | [31](031-work-on.md) | Villagers chased off: work elsewhere instead of hiding? | Built, waiting for matches |
 | [32](032-high-ground.md) | Does she know when she's fighting uphill? | Built, waiting for matches |
+| [33](033-finish.md) | His army is gone: how does she end it? | Being checked |

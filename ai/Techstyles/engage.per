@@ -2,7 +2,8 @@
 
 ; --- Enemy soldiers around the group ----------------------------------------------------------------------------------
 ; >>> both parties
-; --- The closest tower she knows: its arrows reach as far as a town centre's ------------------------------------------
+; --- The closest tower she knows: its arrows reach as far as a town centre's. Their second and third town centres count as towers: only the
+; first one has its own rules, and 26 of 29 archers died next to the second (experiment 33). -----------------------------
 (defrule
 	(goal tick 1)
 =>
@@ -10,6 +11,7 @@
 	(set-goal tower-x 0)
 	(set-goal tower-y 0)
 	(set-goal tower-garrison 0)
+	(set-goal tower-kind 0)
 	(set-goal tower-distance 99))
 (defrule
 	(goal tick 1)
@@ -19,6 +21,10 @@
 	(up-reset-filters)
 	(up-set-target-point group-x)
 	(up-find-remote c: tower-class c: 40)
+	(up-find-remote c: town-center c: 10)
+	(up-set-target-point enemy-x)
+	(up-remove-objects search-remote object-data-distance <= 3)
+	(up-set-target-point group-x)
 	(up-clean-search search-remote object-data-distance search-order-asc)
 	(up-get-search-state local-total)
 	(up-modify-goal towers g:= remote-total))
@@ -30,6 +36,7 @@
 =>
 	(up-get-point position-object tower-x)
 	(up-get-object-data object-data-garrison-count tower-garrison)
+	(up-get-object-data object-data-class tower-kind)
 	(up-get-point-distance group-x tower-x tower-distance))
 ; The way back must not lead to a spot in that tower's reach. The last one is often saved just before the tower comes into sight, and then she
 ; was sent to where she stood already, for five minutes (experiment 25). So: the one before it, or else home.
@@ -181,6 +188,7 @@
 	(goal tick 1)
 	(up-compare-goal party-size >= ignore-tower)
 	(up-compare-goal tower-garrison <= 0)
+	(up-compare-goal tower-kind == tower-class)
 	(up-compare-goal foes <= 2)
 =>
 	(set-goal tower-min 0))

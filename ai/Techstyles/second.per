@@ -67,6 +67,7 @@
 	(set-goal tower-x-2 0)
 	(set-goal tower-y-2 0)
 	(set-goal tower-garrison-2 0)
+	(set-goal tower-kind-2 0)
 	(set-goal tower-distance-2 99))
 (defrule
 	(goal tick 1)
@@ -76,6 +77,10 @@
 	(up-reset-filters)
 	(up-set-target-point group-x-2)
 	(up-find-remote c: tower-class c: 40)
+	(up-find-remote c: town-center c: 10)
+	(up-set-target-point enemy-x)
+	(up-remove-objects search-remote object-data-distance <= 3)
+	(up-set-target-point group-x-2)
 	(up-clean-search search-remote object-data-distance search-order-asc)
 	(up-get-search-state local-total)
 	(up-modify-goal towers-2 g:= remote-total))
@@ -87,6 +92,7 @@
 =>
 	(up-get-point position-object tower-x-2)
 	(up-get-object-data object-data-garrison-count tower-garrison-2)
+	(up-get-object-data object-data-class tower-kind-2)
 	(up-get-point-distance group-x-2 tower-x-2 tower-distance-2))
 (defrule
 	(goal tick 1)
@@ -229,6 +235,7 @@
 	(goal tick 1)
 	(up-compare-goal party-size-2 >= ignore-tower)
 	(up-compare-goal tower-garrison-2 <= 0)
+	(up-compare-goal tower-kind-2 == tower-class)
 	(up-compare-goal foes-2 <= 2)
 =>
 	(set-goal tower-min-2 0))

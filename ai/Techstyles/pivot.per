@@ -152,3 +152,46 @@
 	(can-sell-commodity food)
 =>
 	(sell-commodity food))
+
+; --- Their army is gone: end it. On map 2009 they had fewer than five soldiers for twelve minutes, and nobody brought a ram (experiment 33) ---
+(defrule
+	(goal tick 1)
+	(goal finish-on 1)
+	(goal finishing 0)
+	(up-compare-goal phase >= 3)
+	(up-compare-goal their-army <= 400)
+	(up-compare-goal our-army >= 1000)
+	(up-compare-goal raiders <= 2)
+	(up-compare-goal villagers >= 28)
+=>
+	(set-goal finishing 1)
+	(up-chat-data-to-self "finish: no army left, rams now, we have %d villagers" g: villagers))
+(defrule
+	(goal tick 1)
+	(goal finishing 1)
+	(up-compare-goal their-army >= 700)
+	(up-compare-goal their-army g:> our-army)
+=>
+	(set-goal finishing 0)
+	(up-chat-data-to-self "finish: off, theirs counts for %d" g: their-army))
+(defrule
+	(goal tick 1)
+	(goal finishing 1)
+	(goal phase 3)
+=>
+	(set-goal saving 1))
+(defrule
+	(goal tick 1)
+	(goal finishing 1)
+=>
+	(set-goal want-town-centers 1)
+	(set-goal want-stables 0)
+	(up-modify-goal want-ranges c:min 2)
+	(up-modify-goal want-farms c:min 24))
+(defrule
+	(goal tick 1)
+	(goal finishing 1)
+	(up-compare-goal phase >= 5)
+=>
+	(set-goal want-workshops 1)
+	(set-goal want-rams 4))
