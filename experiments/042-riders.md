@@ -9,3 +9,7 @@ them everyone within 12 tiles who shoots. Not in reach of a town centre or tower
 **Pass mark, set before the matches:** ten maps, killed minus lost up with a 95% range that leaves out 0, and more matches won.
 
 ## Result
+
+**From the game data:** a knight kills a mangonel in 5 hits (9 seconds) and an elite skirmisher in 4 (7 seconds). Arrows of elite skirmishers do 1 damage to a knight, so one needs 300 seconds.
+
+The drill is `knights-to-mangonels`: 14 archers and 6 knights against 2 mangonels and 8 skirmishers.

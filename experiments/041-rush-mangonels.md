@@ -17,3 +17,17 @@ and every second everyone close to it gets an order to leave.
 out 0. In matches: no minute with 20 soldiers near an enemy and nobody aiming.
 
 ## Result
+
+**First look at the drill: no difference.** Version `890a652`, maps 2004 and 2005: 14.5 archers lost without it (`20261217-101247`) and 14.0 with it (`20261217-101332`), 1.5 and 1.0 enemies killed.
+
+**Why:** read from the game data, before upgrades:
+
+| | Damage to a mangonel (50 health) | Hits | Seconds for one attacker |
+|---|---|---|---|
+| Archer, crossbowman | 1 | 50 | 100 |
+| Skirmisher, elite skirmisher | 1 | 50 | 150 |
+| Spearman | 3 | 17 | 51 |
+| Scout | 3 | 17 | 34 |
+| Knight | 10 | 5 | 9 |
+
+Fourteen archers can't do it in time. Thirty with one mangonel might: that's the `crowd-v-mangonel` drill, and it's the case from map 2013. Otherwise it's knights (experiment 42).
