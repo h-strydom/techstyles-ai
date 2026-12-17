@@ -82,8 +82,17 @@
 (defrule
 	(goal tick 1)
 	(goal raiding 0)
+	(up-timer-status fight-timer == timer-running)
 =>
 	(up-modify-goal limit c:* stand-ground)
+	(up-modify-goal limit c:/ 100))
+; Not fighting yet: only start what they can win. From a distance they still get away.
+(defrule
+	(goal tick 1)
+	(goal raiding 0)
+	(up-timer-status fight-timer != timer-running)
+=>
+	(up-modify-goal limit c:* start-odds)
 	(up-modify-goal limit c:/ 100))
 ; A tower takes about twelve seconds per archer. A big group with nobody to stop it doesn't go out of its way for one.
 (defrule
@@ -106,6 +115,14 @@
 	(disable-timer retreat-timer)
 	(enable-timer retreat-timer retreat-seconds)
 	(up-chat-data-to-self "front: pull back from power %d" g: foe-power))
+(defrule
+	(goal tick 1)
+	(up-compare-goal foes >= 1)
+	(up-compare-goal foe-power g:<= limit)
+	(up-timer-status retreat-timer != timer-running)
+=>
+	(disable-timer fight-timer)
+	(enable-timer fight-timer 5))
 ; Remember what it takes: a quarter more than they had. With less she doesn't come back (group.per).
 (defrule
 	(goal tick 1)

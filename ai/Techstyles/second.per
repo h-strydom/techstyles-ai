@@ -136,8 +136,16 @@
 (defrule
 	(goal tick 1)
 	(goal raiding 0)
+	(up-timer-status fight-timer-2 == timer-running)
 =>
 	(up-modify-goal limit c:* stand-ground)
+	(up-modify-goal limit c:/ 100))
+(defrule
+	(goal tick 1)
+	(goal raiding 0)
+	(up-timer-status fight-timer-2 != timer-running)
+=>
+	(up-modify-goal limit c:* start-odds)
 	(up-modify-goal limit c:/ 100))
 (defrule
 	(goal tick 1)
@@ -158,6 +166,14 @@
 	(disable-timer retreat-timer-2)
 	(enable-timer retreat-timer-2 retreat-seconds)
 	(up-chat-data-to-self "second: pull back from power %d" g: foe-power-2))
+(defrule
+	(goal tick 1)
+	(up-compare-goal foes-2 >= 1)
+	(up-compare-goal foe-power-2 g:<= limit)
+	(up-timer-status retreat-timer-2 != timer-running)
+=>
+	(disable-timer fight-timer-2)
+	(enable-timer fight-timer-2 5))
 (defrule
 	(goal tick 1)
 	(goal raiding 0)
