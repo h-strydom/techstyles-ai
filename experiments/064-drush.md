@@ -19,3 +19,19 @@ The barracks stood at 8:44 and the militia came at 9:06, 9:27 and 9:48, against 
 **Why so late:** four lumberjacks from 4:00 on, and of their wood the mill went first (100) and then two houses.
 
 **Changed:** six on wood, and the barracks before the mill unless there are sixteen villagers already.
+
+## Match 2: lost to camels (into a fast castle, opening 8)
+
+Map 2013, 20261217-212531, AI 44a744d, lost at 54:00. Byzantines on both sides. The third militia at 9:24, the click at 10:02, the Castle Age at 19:27, three knights by 20:28.
+
+His camel riders showed at 27:11. Over the whole match 26 of our knights died, against 20 knights and 12 camels of his; from 29:00 to 33:59 it was ten of ours for one knight and one camel. She went on training knights all that time.
+The user saw it as it happened. Two causes:
+
+- **Lua took a camel for a knight**, so every estimate of those fights was wrong. Worse: the game keeps the first type of a line after an upgrade. His crossbowmen counted as archers, his elite
+  skirmishers as skirmishers.
+- **The script never asks whether knights are still worth it.** The opening says six, so there were six.
+
+**Changed**, on the user's suggestion: a [threat matrix](../docs/threats.md) of every unit against every other, from the game's own numbers. Lua now tells upgrades apart by their hit points, uses those numbers in every
+estimate, and tells the script what knights, archers, skirmishers and spearmen are worth against the army it knows of. Below 70% no more knights, below 40% no more than five skirmishers.
+
+The formula names the same winner as simulated fights in 64 of 66 pairings. It doesn't know about running away and shooting, so archers against anyone on foot are better than it says.

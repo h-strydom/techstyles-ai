@@ -100,3 +100,37 @@
 	(building-type-count-total town-center < 2)
 =>
 	(set-goal saving 1))
+
+; --- The threat matrix (docs/threats.md): nothing that loses to what he has ----------------------------------------------------------------
+; No more knights into camels and spearmen: 26 died on map 2013, against his twelve camels and twenty knights over the whole match (experiment 64).
+(defrule
+	(goal tick 1)
+	(up-compare-goal phase >= 5)
+	(up-compare-goal worth-knights >= 1)
+	(up-compare-goal worth-knights < 70)
+	(up-compare-goal want-knights >= 1)
+=>
+	(set-goal want-knights 0)
+	(up-modify-goal want-ranges c:max 3)
+	(up-modify-goal want-archers c:max 40))
+; No skirmishers into knights: 33 died in two minutes for one knight (experiment 65).
+(defrule
+	(goal tick 1)
+	(up-compare-goal phase >= 5)
+	(up-compare-goal worth-skirms >= 1)
+	(up-compare-goal worth-skirms < 40)
+	(up-compare-goal worth-archers g:>= worth-skirms)
+=>
+	(up-modify-goal want-skirms c:min 5)
+	(up-modify-goal want-archers c:max 40))
+; Spearmen where they're worth it and the gold goes to riders anyway: Poseidon's openings.
+(defrule
+	(goal tick 1)
+	(or	(goal plan 1)
+	(or	(goal plan 4)
+	(or	(goal plan 6)
+	(goal plan 8))))
+	(up-compare-goal phase >= 5)
+	(up-compare-goal worth-spears >= 150)
+=>
+	(up-modify-goal want-spears c:max 12))
