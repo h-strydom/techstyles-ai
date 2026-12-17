@@ -125,4 +125,4 @@ Artemis defends; when one gets better, the other has to catch up.
 | [43](043-a-real-rush.md) | A rush that rushes: ten notes from a watched match | In, played with 44 |
 | [44](044-lua-buildings.md) | Can Lua place buildings better than the script? | Yes: nine to eleven tiles from home instead of 23 to 29 aside |
 | [45](045-lua-army.md) | Can Lua lead the army? | Better: his army gone by 22:45, but too many lost and nothing done with it |
-| [46](046-stay-on-his-gold.md) | Win the first fight, then stay on his gold | First version no: orders came too late. Second being played |
+| [46](046-stay-on-his-gold.md) | Win the first fight, then stay on his gold | His army: 40 killed for 15 lost by 26:00. His economy survived. Third version being played |
