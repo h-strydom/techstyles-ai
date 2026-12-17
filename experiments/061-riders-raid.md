@@ -49,3 +49,17 @@ later than in match 2 and his fourth skirmisher four minutes later. At 26:00 she
   always the smaller one, so for this opening that now only happens while four or more of his are in our base, it ends when they're gone, and it stays at one range.
 - **Around the spearmen meant through them** where there was no room: two scouts lost at 22:47. They now check the next steps first.
 - They go home at 18 hit points instead of 13: a spearman takes up to 18 at once.
+
+## Match 4: lost at 54:42, without gold
+
+Map 2013, 20261217-192458, to the end. Two scouts lost by 22:15, the Castle Age around 22:00 and knights at 24:00: what match 3 missed. Match 3 itself was turning
+her way when it was stopped at 36:00, with skirmishers from three ranges.
+
+- **From 24:00 to 44:00 his soldiers stood on her only gold.** Eight miners walked between the mine and the town centre, the gold stayed at 20, and she made four or five knights in
+  all. 6,317 wood lay around at the end.
+- Her army was paid in gold only. Now one range makes six skirmishers from 28 villagers on, twelve in the Castle Age, up to 40 from two ranges when wood lies around.
+- She had no market: now with 600 wood and little gold, and it sells from 700.
+- The riders raided on. Now they come home together when three or more of his stay in our base for eight seconds and all of ours there would win. In the simulator five
+  soldiers on our gold are all killed for at most one scout.
+
+Still open: a second mining camp elsewhere when the first gold is taken.

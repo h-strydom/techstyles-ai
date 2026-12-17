@@ -152,6 +152,32 @@
 	(set-goal want-knights 40)
 	(set-goal fighters 4)
 	(set-goal want-scouts 0))
+; Skirmishers at home from one range, and a market for the wood that's left: his soldiers stood on her gold for twenty minutes, and with 6,000 wood
+; she could pay for nothing (experiment 61, match 4).
+(defrule
+	(goal tick 1)
+	(goal plan 1)
+	(up-compare-goal phase >= 3)
+	(up-compare-goal villagers >= 28)
+	(unit-type-count-total scout-cavalry-line >= 5)
+=>
+	(set-goal want-ranges 1)
+	(set-goal want-skirms 6))
+(defrule
+	(goal tick 1)
+	(goal plan 1)
+	(up-compare-goal phase >= 5)
+=>
+	(set-goal want-ranges 1)
+	(set-goal want-skirms 12))
+(defrule
+	(goal tick 1)
+	(goal plan 1)
+	(up-compare-goal phase >= 5)
+	(wood-amount >= 500)
+=>
+	(set-goal want-ranges 2)
+	(set-goal want-skirms 40))
 
 ; --- 2. Archer rush: one range, then two, archers without a break -----------------------------------------------------
 (defrule

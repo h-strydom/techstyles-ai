@@ -151,8 +151,14 @@
 	(goal pivoting 1)
 	(up-compare-goal phase >= 3)
 	(up-compare-goal villagers g:>= castle-at)
-	(food-amount >= 900)
+(or	(food-amount >= 900)
+	(wood-amount >= 600))
 	(gold-amount < 250)
+=>
+	(set-goal want-market 1))
+(defrule
+	(goal tick 1)
+	(building-type-count-total market >= 1)
 =>
 	(set-goal want-market 1))
 (defrule
