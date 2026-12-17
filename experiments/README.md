@@ -113,3 +113,5 @@ Artemis defends; when one gets better, the other has to catch up.
 | [31](031-work-on.md) | Villagers chased off: work elsewhere instead of hiding? | Built, waiting for matches |
 | [32](032-high-ground.md) | Does she know when she's fighting uphill? | Built, waiting for matches |
 | [33](033-finish.md) | His army is gone: how does she end it? | Being checked |
+| [34](034-deny-gold.md) | Does standing on his gold stop the knights and archers? | Built, waiting for matches |
+| [35](035-mangonels.md) | Can archers step aside from a mangonel's shot? | Planned, drill first |

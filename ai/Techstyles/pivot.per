@@ -195,3 +195,20 @@
 =>
 	(set-goal want-workshops 1)
 	(set-goal want-rams 4))
+
+; Knights and archers are paid in gold. Against either, or when he has no army, the group stands where he mines, and leaves his wood and food alone
+; (experiment 34).
+(defrule
+	(goal tick 1)
+=>
+	(set-goal gold-only 0)
+	(up-modify-goal sum g:= enemy-archers)
+	(up-modify-goal sum g:- enemy-skirms))
+(defrule
+	(goal tick 1)
+	(goal gold-on 1)
+(or	(up-compare-goal enemy-knights >= 1)
+(or	(up-compare-goal sum >= 3)
+	(goal finishing 1)))
+=>
+	(set-goal gold-only 1))

@@ -47,9 +47,23 @@
 	(up-compare-goal distance-to-enemy <= 30)
 =>
 	(up-full-reset-search)
-	(up-find-remote c: lumber-camp c: 10)
 	(up-find-remote c: mining-camp c: 10)
-	(up-find-remote c: mill c: 10)
+	(up-get-search-state local-total))
+(defrule
+	(goal targets -1)
+	(goal gold-only 0)
+	(goal enemy-tc-seen 1)
+	(goal camps-on 1)
+	(up-compare-goal distance-to-enemy <= 30)
+=>
+	(up-find-remote c: lumber-camp c: 10)
+	(up-find-remote c: mill c: 10))
+(defrule
+	(goal targets -1)
+	(goal enemy-tc-seen 1)
+	(goal camps-on 1)
+	(up-compare-goal distance-to-enemy <= 30)
+=>
 	(up-set-target-point enemy-x)
 	(up-remove-objects search-remote object-data-distance g:< min-from-tc)
 	(up-remove-objects search-remote object-data-distance > 35)
@@ -64,6 +78,12 @@
 =>
 	(up-modify-goal places g:= camps)
 	(up-modify-goal places c:+ 2))
+; Cutting off his gold: no round on the ring.
+(defrule
+	(goal targets -1)
+	(goal gold-only 1)
+=>
+	(up-modify-goal places c:- 1))
 ; On to the next one when she's there and nobody is, or when the way there takes too long.
 (defrule
 	(goal targets -1)
