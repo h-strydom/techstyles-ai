@@ -574,3 +574,20 @@
 	(up-modify-goal sum g:= enemy-archers)
 	(up-modify-goal sum c:min 20)
 	(up-modify-goal want-skirms g:max sum))
+; Skirmishers are made to kill archers. Against many of them no more archers than we have use for, and our own skirmishers.
+(defrule
+	(goal tick 1)
+	(goal phase 3)
+	(up-compare-goal enemy-skirms >= 5)
+=>
+	(up-modify-goal sum g:= enemy-skirms)
+	(up-modify-goal sum c:* 2))
+(defrule
+	(goal tick 1)
+	(goal phase 3)
+	(up-compare-goal enemy-skirms >= 5)
+	(up-compare-goal sum g:>= enemy-archers)
+	(up-compare-goal want-archers >= 1)
+=>
+	(up-modify-goal want-archers c:min 10)
+	(up-modify-goal want-skirms c:max 20))
