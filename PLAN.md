@@ -108,6 +108,15 @@ adds, and one that loses to another doing the same job goes. What the roster has
 The drushes (7 and 8) are out for now: 7 does what 3 does, slower, and 8 what 6 does, later ([experiment 64](experiments/064-drush.md)). Their militia were told
 not to attack, though, so they get one more try with that fixed ([experiment 67](experiments/067-hitting-back.md)).
 
+**2026-12-17, Zeus.** The user: rounding the edges of the built-in AI may be worth more than nine more openings of our own, if it can be relied on for 95% of the cases. So there's a copy of it, **Zeus**: every civilization,
+every age, water too. It's kept whole in a repository of its own, which isn't public, because the files belong to Microsoft. [How it decides](docs/built-in-ai.md). The order of work:
+
+1. **Baseline:** the untouched copy against the original, ten maps from both sides. About half of them won, or something is wrong with the copy or the test.
+2. **What Extreme knows,** switched on for Hardest as well, against the original.
+3. **One edge at a time,** from what it does wrong in matches and from what the user finds to abuse. A change stays when it beats the version before it and gets no worse against Artemis.
+
+The openings above wait for that, except where Artemis is the sparring partner.
+
 **Then a person tries to break them.** When the ten are done, the user plays against them, looking for ways to abuse
 them. Each way becomes a test first. Then we tweak until it passes, and it stays in the suite.
 
