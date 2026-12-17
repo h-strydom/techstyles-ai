@@ -385,7 +385,12 @@
 	(up-compare-goal villagers < 60)
 =>
 	(set-goal rush-on 0)
-	(set-goal army-least 25))
+	(set-goal fast 2))
+(defrule
+	(goal tick 1)
+	(goal plan 5)
+=>
+	(set-goal army-least 30)) ; twenty left at 31:03, in parties of four (experiment 63)
 (defrule
 	(goal tick 1)
 	(or	(goal plan 5)

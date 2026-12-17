@@ -68,3 +68,25 @@
 =>
 	(up-modify-goal want-ranges c:max 1)
 	(up-modify-goal want-skirms c:max 8))
+; The boom: two more town centres before a second range and before more farms. Eight skirmishers and the walls hold until then.
+(defrule
+	(goal tick 1)
+	(goal fast 2)
+	(goal pressed 0)
+	(building-type-count-total town-center < 3)
+=>
+	(set-goal want-ranges 1)
+	(set-goal want-blacksmith 1)
+	(set-goal want-town-centers 3)
+	(set-goal want-archers 8)
+	(up-modify-goal want-skirms c:min 8)
+	(set-goal want-castles 0)
+	(set-goal farms-due 0))
+(defrule
+	(goal tick 1)
+	(goal fast 2)
+	(goal pressed 0)
+	(building-type-count-total town-center < 3)
+	(stone-amount < 100)
+=>
+	(set-goal count-stone 3))

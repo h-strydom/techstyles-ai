@@ -79,8 +79,9 @@
 	(up-compare-goal phase >= 3)
 	(up-compare-goal their-army >= 500)
 	(up-compare-goal their-army g:> our-army)
-	(goal fast 0) ; his five soldiers against none of ours stopped a fast castle at 14:23 (experiment 63)
-(or	(up-compare-goal fighters != 2) ; raiders are always fewer than his army: only when he's in our base (experiment 61)
+	(up-compare-goal fast != 1) ; his five soldiers against none of ours stopped a fast castle at 14:23 (experiment 63)
+(or	(and	(up-compare-goal fighters != 2) ; raiders are always fewer than his army: only when he's in our base (experiment 61)
+		(goal fast 0)) ; and a boom has fewer soldiers too: the second town centre came at 28:36 (experiment 63)
 	(up-compare-goal raiders >= 4))
 =>
 	(set-goal pressed 1)
@@ -105,7 +106,8 @@
 
 (defrule
 	(goal tick 1)
-	(goal fighters 2)
+	(or	(goal fighters 2)
+	(goal fast 2))
 	(goal pressed 1)
 	(up-compare-goal raiders <= 0)
 =>

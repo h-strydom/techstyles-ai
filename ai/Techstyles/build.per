@@ -30,6 +30,13 @@
 =>
 	(set-goal building-due 1))
 (defrule
+	(goal fast 2)
+	(building-type-count-total town-center g:< want-town-centers)
+	(building-available town-center)
+	(stone-amount >= 100)
+=>
+	(set-goal building-due 1))
+(defrule
 	(goal camp-due 1)
 =>
 	(set-goal building-due 1))

@@ -27,3 +27,14 @@ Map 2013, 20261217-202243, AI 4e0971f, lost at 48:42. The click at 9:28, the Feu
 
 **Changed:** `fast.per`. Until the Castle Age the pivot stays off; two miners; farms first, then the blacksmith, the range or stable, and more farms; soldiers only while his are here; the army stays
 home until it's 25 strong (boom) or 8 (the others). The match into knights had the same fault and was stopped after four minutes.
+
+## Match 2: the way up works, the boom doesn't (into a boom)
+
+Map 2013, 20261217-203243, AI 31bddb5, lost at 56:38. The Castle Age at 18:07, seven and a half minutes earlier than in match 1 and 37 seconds after the mark of 17:30. No villager lost
+until 24:00, and until 26:00 eleven of her soldiers and villagers for 25 of his: eight skirmishers and the walls hold his first attacks.
+
+Then the same rule as in match 1: on the second she arrived the pivot counted six of his against fewer of ours, so ranges instead of town centres. The second one came at 28:36. Villagers against
+his: 37 and 39 at 22:00, 50 and 69 at 28:00, 59 and 89 at 31:00. The mark (more villagers than he has at 25:00) was missed, 43 against 48. With that he was Imperial at 36:37, she at 43:26, and his siege did
+the rest: more than a hundred skirmishers lost from 37:00 to 46:00. The twenty soldiers that left at 31:03 split up into parties of four.
+
+**Changed:** in the boom the pivot only counts when four of his are in our base; two town centres before the second range and more farms; thirty soldiers before the army leaves.
