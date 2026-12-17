@@ -106,3 +106,4 @@ Artemis defends; when one gets better, the other has to catch up.
 | [24](024-upgrades-first.md) | Do upgrades before the next villager pay off? | Being checked |
 | [25](025-under-the-tower.md) | Should archers shoot villagers near a tower? | Built, waiting for matches |
 | [26](026-skirmishers-last.md) | Do archers win more when they leave skirmishers for last? | Being played |
+| [27](027-everything-together.md) | Do 23 to 26 together win more full matches? | Planned |
