@@ -105,7 +105,8 @@ adds, and one that loses to another doing the same job goes. What the roster has
 | Booming civilizations | 5 fast castle into a boom | lost three times |
 | Water | 10 | after the land ones |
 
-The drushes (7 and 8) are out for now: 7 does what 3 does, slower, and 8 what 6 does, later ([experiment 64](experiments/064-drush.md)).
+The drushes (7 and 8) are out for now: 7 does what 3 does, slower, and 8 what 6 does, later ([experiment 64](experiments/064-drush.md)). Their militia were told
+not to attack, though, so they get one more try with that fixed ([experiment 67](experiments/067-hitting-back.md)).
 
 **Then a person tries to break them.** When the ten are done, the user plays against them, looking for ways to abuse
 them. Each way becomes a test first. Then we tweak until it passes, and it stays in the suite.

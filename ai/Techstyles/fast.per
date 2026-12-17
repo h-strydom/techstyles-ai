@@ -123,6 +123,26 @@
 =>
 	(up-modify-goal want-skirms c:min 5)
 	(up-modify-goal want-archers c:max 40))
+; The other way round: knights when they're the answer. For thirty minutes they were worth 2.5 to 10 times their price on map 2013, and she made 172 skirmishers
+; and not one knight (experiment 65). Two stables before a third range, and gold for them.
+(defrule
+	(goal tick 1)
+	(or	(goal plan 1)
+	(or	(goal plan 4)
+	(or	(goal plan 6)
+	(goal plan 8))))
+	(up-compare-goal phase >= 5)
+	(goal late-saving 0)
+	(up-compare-goal worth-knights >= 150)
+	(up-compare-goal worth-knights g:>= worth-archers)
+=>
+	(up-modify-goal want-knights c:max 25)
+	(up-modify-goal want-stables c:max 2)
+	(up-modify-goal want-ranges c:min 2)
+	(up-modify-goal want-archers c:min 10)
+	(up-modify-goal want-skirms c:min 12)
+	(up-modify-goal count-gold c:max 14)
+	(up-modify-goal want-farms c:max 24))
 ; Spearmen where they're worth it and the gold goes to riders anyway: Poseidon's openings.
 (defrule
 	(goal tick 1)

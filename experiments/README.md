@@ -144,5 +144,6 @@ Artemis defends; when one gets better, the other has to catch up.
 | [62](062-men-at-arms.md) | Men-at-arms into archers | Won 3 of 3 (2013, 2014, 2015), at 27:53 to 33:47 |
 | [63](063-fast-castle.md) | Fast castle: into a boom, and into knights | Three booms lost. Knights: one undecided, one won at 42:54 |
 | [64](064-drush.md) | Drush: into archers, and into a fast castle | Into archers won both matches, at 33:06 and 34:42, thanks to the archers and not the drush. Into a fast castle lost twice: knights into camels, which led to the threat matrix, and no gold |
-| [65](065-scouts-into-archers.md) | Scouts into archers or skirmishers | First match all but lost: skirmishers into knights |
+| [65](065-scouts-into-archers.md) | Scouts into archers or skirmishers | Both matches lost: skirmishers into knights, and then not one knight where they'd have won |
 | [66](066-unique-unit.md) | Fast castle into a unique unit | Won both matches on 2013, at 42:42 without a castle (nobody mined stone) and at 37:00 with 32 shotels |
+| [67](067-hitting-back.md) | Which stance for whom | Riders and militia were told not to attack, since experiment 61. Fixed, not measured yet |
