@@ -145,4 +145,4 @@ Artemis defends; when one gets better, the other has to catch up.
 | [63](063-fast-castle.md) | Fast castle: into a boom, and into knights | Three booms lost. Knights: one undecided, one won at 42:54 |
 | [64](064-drush.md) | Drush: into archers, and into a fast castle | Into archers won its first match at 33:06, but the militia came too late to do anything. Into a fast castle lost: knights into camels, which led to the threat matrix |
 | [65](065-scouts-into-archers.md) | Scouts into archers or skirmishers | First match all but lost: skirmishers into knights |
-| [66](066-unique-unit.md) | Fast castle into a unique unit | Won both matches on 2013, at 42:42 without a castle (nobody mined stone) and at 37:01 with 32 shotels |
+| [66](066-unique-unit.md) | Fast castle into a unique unit | Won both matches on 2013, at 42:42 without a castle (nobody mined stone) and at 37:00 with 32 shotels |
