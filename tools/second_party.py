@@ -14,7 +14,7 @@ FIRST, LAST = "; >>> both parties", "; <<< both parties"  # what's between these
 OWN = """front-size party-size half foes foe-power my-power targets distance-to-enemy max-targets moved step engaged refresh
 skirmishers spearmen foe-archers sum trail-x trail-y old-trail-x old-trail-y stuck diving dive-size target-min camps camp
 group-x group-y ring-x ring-y safe-x safe-y old-x old-y camp-x camp-y half-way-x half-way-y half-way-distance camp-distance
-towers tower-x tower-y tower-distance tower-min camp-tower charged foe-x foe-y charge-timer fight-timer places gold-seen place-known melee melee-x melee-y kite-x kite-y melee-front
+towers tower-x tower-y tower-distance tower-min tower-hit camp-tower charged foe-x foe-y charge-timer fight-timer places gold-seen place-known melee melee-x melee-y kite-x kite-y melee-front
 retreat-timer walk-timer refresh-timer dive-timer camp-timer trail-timer front-group""".split()
 NAMES = re.compile(r"(?<![\w-])(" + "|".join(sorted(map(re.escape, OWN), key=len, reverse=True)) + r")(?![\w-])")
 

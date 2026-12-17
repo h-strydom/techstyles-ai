@@ -159,6 +159,16 @@
 	(set-goal tower-min-2 0))
 (defrule
 	(goal tick 1)
+=>
+	(up-modify-goal tower-hit-2 g:= tower-min-2))
+(defrule
+	(goal tick 1)
+	(goal raiding 0)
+=>
+	(up-modify-goal tower-hit-2 c:- over-reach)
+	(up-modify-goal tower-hit-2 c:max 0))
+(defrule
+	(goal tick 1)
 	(up-compare-goal front-size-2 >= 1)
 	(up-compare-goal foe-power-2 g:> limit)
 	(up-timer-status retreat-timer-2 != timer-running)
@@ -251,7 +261,7 @@
 	(up-set-target-point enemy-x)
 	(up-remove-objects search-remote object-data-distance g:< target-min-2)
 	(up-set-target-point tower-x-2)
-	(up-remove-objects search-remote object-data-distance g:< tower-min-2)
+	(up-remove-objects search-remote object-data-distance g:< tower-hit-2)
 	(up-get-search-state local-total)
 	(up-modify-goal targets-2 g:= remote-total)
 	(up-modify-goal engaged-2 g:= targets-2))
@@ -281,7 +291,7 @@
 	(up-set-target-point enemy-x)
 	(up-remove-objects search-remote object-data-distance g:< target-min-2)
 	(up-set-target-point tower-x-2)
-	(up-remove-objects search-remote object-data-distance g:< tower-min-2)
+	(up-remove-objects search-remote object-data-distance g:< tower-hit-2)
 	(up-get-search-state local-total)
 	(up-modify-goal targets-2 g:= remote-total)
 	(up-modify-goal engaged-2 g:= targets-2))
@@ -299,7 +309,7 @@
 	(up-set-target-point enemy-x)
 	(up-remove-objects search-remote object-data-distance g:< target-min-2)
 	(up-set-target-point tower-x-2)
-	(up-remove-objects search-remote object-data-distance g:< tower-min-2)
+	(up-remove-objects search-remote object-data-distance g:< tower-hit-2)
 	(up-get-search-state local-total)
 	(up-modify-goal targets-2 g:= remote-total)
 	(up-modify-goal engaged-2 g:= targets-2))
@@ -319,7 +329,7 @@
 	(up-set-target-point enemy-x)
 	(up-remove-objects search-remote object-data-distance g:< target-min-2)
 	(up-set-target-point tower-x-2)
-	(up-remove-objects search-remote object-data-distance g:< tower-min-2)
+	(up-remove-objects search-remote object-data-distance g:< tower-hit-2)
 	(up-get-search-state local-total)
 	(up-modify-goal targets-2 g:= remote-total)
 	(up-modify-goal engaged-2 g:= targets-2))

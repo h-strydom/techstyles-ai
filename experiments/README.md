@@ -104,3 +104,4 @@ Artemis defends; when one gets better, the other has to catch up.
 | [22](022-later-click.md) | Does a later click pay off by 26 minutes? | Being played |
 | [23](023-count-their-army.md) | Should she only leave home with at least as many as they have? | Works as meant on two maps, but then she never leaves. Waits for 24 |
 | [24](024-upgrades-first.md) | Do upgrades before the next villager pay off? | Being checked |
+| [25](025-under-the-tower.md) | Should archers shoot villagers near a tower? | Built, waiting for matches |

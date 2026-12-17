@@ -105,6 +105,17 @@
 	(up-compare-goal foes <= 2)
 =>
 	(set-goal tower-min 0))
+; Whom to hit near a tower: an archer stands a few tiles back from its target, and can hit what it wouldn't walk up to.
+(defrule
+	(goal tick 1)
+=>
+	(up-modify-goal tower-hit g:= tower-min))
+(defrule
+	(goal tick 1)
+	(goal raiding 0)
+=>
+	(up-modify-goal tower-hit c:- over-reach)
+	(up-modify-goal tower-hit c:max 0))
 ; A lost fight: step back towards home.
 (defrule
 	(goal tick 1)
@@ -210,7 +221,7 @@
 	(up-set-target-point enemy-x)
 	(up-remove-objects search-remote object-data-distance g:< target-min)
 	(up-set-target-point tower-x)
-	(up-remove-objects search-remote object-data-distance g:< tower-min)
+	(up-remove-objects search-remote object-data-distance g:< tower-hit)
 	(up-get-search-state local-total)
 	(up-modify-goal targets g:= remote-total)
 	(up-modify-goal engaged g:= targets))
@@ -242,7 +253,7 @@
 	(up-set-target-point enemy-x)
 	(up-remove-objects search-remote object-data-distance g:< target-min)
 	(up-set-target-point tower-x)
-	(up-remove-objects search-remote object-data-distance g:< tower-min)
+	(up-remove-objects search-remote object-data-distance g:< tower-hit)
 	(up-get-search-state local-total)
 	(up-modify-goal targets g:= remote-total)
 	(up-modify-goal engaged g:= targets))
@@ -260,7 +271,7 @@
 	(up-set-target-point enemy-x)
 	(up-remove-objects search-remote object-data-distance g:< target-min)
 	(up-set-target-point tower-x)
-	(up-remove-objects search-remote object-data-distance g:< tower-min)
+	(up-remove-objects search-remote object-data-distance g:< tower-hit)
 	(up-get-search-state local-total)
 	(up-modify-goal targets g:= remote-total)
 	(up-modify-goal engaged g:= targets))
@@ -281,7 +292,7 @@
 	(up-set-target-point enemy-x)
 	(up-remove-objects search-remote object-data-distance g:< target-min)
 	(up-set-target-point tower-x)
-	(up-remove-objects search-remote object-data-distance g:< tower-min)
+	(up-remove-objects search-remote object-data-distance g:< tower-hit)
 	(up-get-search-state local-total)
 	(up-modify-goal targets g:= remote-total)
 	(up-modify-goal engaged g:= targets))
