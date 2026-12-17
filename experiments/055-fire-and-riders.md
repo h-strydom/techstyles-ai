@@ -20,4 +20,9 @@
 
 ## Result
 
-Without the game, 154 situations: 2309 lost and 2257 killed, against 2358 and 2201. 45 lost under his town centre or tower, against 287. In the game: not played yet.
+Without the game, 154 situations: 2309 lost and 2257 killed, against 2358 and 2201. 45 lost under his town centre or tower, against 287.
+
+In the game, `20261217-132039`, stopped after five maps: **one win of five.** Won 2007 (42:30), lost 2004 (53:30), 2005 (56:30) and 2006 (55:30), and 2008 ran into the 60 minutes with 69 soldiers against 30. The first half of the pass mark holds on the
+maps looked at: 5 of 694 losses in reach of a town centre or tower on 2004 to 2007. The second half, seven wins, is out of reach.
+
+What the lost maps show: around 25:00 she is ahead (24 soldiers against 1 on map 2006) and he isn't hurt by it. He has three town centres and 100 villagers by 35:00. See experiment 57.
