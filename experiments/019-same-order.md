@@ -29,3 +29,8 @@ fewer orders.
 **What the recordings do show** (archers against targets without arrow armour, damage per second of aiming): our archers do about
 half of what the built-in AI's do at the same distance, 0.45 to 0.82 against 1.35 at 5 tiles. Most of the time there are five or more on
 one target, and then only the front row reaches it. That's [experiment 20](020-focus.md).
+
+**Second look, not planned beforehand:** that drill has hardly any archers to fight. In `archers-v-archers` (12 against 12,
+`20261217-033951` before, `20261217-033226` after, [data](data/019-archers.csv)) the rule does help: 4.7 instead of 6.5 own soldiers lost
+and 14.3 instead of 13.4 killed, a trade that is 2.7 better (+0.1 to +5.4). Just beyond luck, and found after the fact, so it counts as a
+hint rather than proof. Reason enough to keep it.
