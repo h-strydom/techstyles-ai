@@ -187,6 +187,11 @@
 (defconst foe-x 228)
 (defconst foe-y 229)
 (defconst guard 230)                ; soldiers at home who belong to no party
+(defconst food-people 231)          ; how many should gather food
+(defconst wood-people 233)
+(defconst on-food 234)
+(defconst food-short 235)
+(defconst food-min 236)
 (defconst holding 232)              ; 1: too few to go out and meet the raid
 (defconst building-due 183)         ; 1: the opening wants a building we haven't started yet
 (defconst fighters 172)             ; 1 archers, 2 scouts, 3 infantry, 4 knights
@@ -214,6 +219,7 @@
 (defconst charge-timer-2 47)
 (defconst hold-timer 48)
 (defconst fight-timer 49)
+(defconst food-timer 51)
 (defconst fight-timer-2 50)
 
 ; Group flags, kept on the units themselves
@@ -309,6 +315,8 @@
 (defconst elite-skirmisher-type 6)
 (defconst boar-class 910)
 (defconst tree-class 915)
+(defconst forage-class 907)
+(defconst villager-food 978)
 (defconst livestock-class 958)
 (defconst all-units-class -1)
 (defconst cmdid-military 4)
@@ -335,7 +343,8 @@
 (defconst object-data-target-id 23)
 (defconst object-data-distance 44)
 (defconst object-data-next-attack 55)
-(defconst object-data-target 7)     ; the class of what it aims at, -2 for nothing
+(defconst object-data-target 7)
+(defconst object-data-carry 16)     ; the class of what it aims at, -2 for nothing
 (defconst object-data-idling 49)
 (defconst object-data-group-flag 73)
 (defconst position-opposite 1)

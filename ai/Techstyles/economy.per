@@ -142,6 +142,14 @@
 	(up-modify-goal wood-wanted c:/ 2))
 (defrule
 	(goal tick 1)
+=>
+	(up-modify-goal food-people g:= villagers)
+	(up-modify-goal food-people g:- wood-wanted)
+	(up-modify-goal food-people g:- gold-wanted)
+	(up-modify-goal food-people g:- stone-wanted)
+	(up-modify-goal wood-people g:= wood-wanted))
+(defrule
+	(goal tick 1)
 	(up-compare-goal villagers >= 1)
 =>
 	(up-modify-goal wood-wanted c:* 100)
@@ -191,7 +199,7 @@
 	(up-get-search-state local-total)
 	(up-modify-goal sum g:= local-total)
 	(up-modify-goal sum g:- villagers)
-	(up-modify-goal sum g:+ count-wood)
+	(up-modify-goal sum g:+ wood-people)
 	(up-remove-objects search-local object-data-action == actionid-build)
 	(up-remove-objects search-local object-data-action == actionid-enter)
 	(up-clean-search search-local object-data-distance search-order-asc)
@@ -213,6 +221,55 @@
 	(goal to-wood 1)
 =>
 	(set-goal to-wood 2))
+
+; The game is in no hurry to send woodcutters to food either, so when at least two are missing, the closest ones get an order to
+; pick berries.
+(defrule
+	(goal tick 1)
+	(up-compare-goal phase >= 2)
+	(up-compare-goal food-min >= 1)
+	(up-timer-status food-timer != timer-running)
+=>
+	(disable-timer food-timer)
+	(enable-timer food-timer 10)
+	(up-get-fact unit-type-count villager-food on-food)
+	(up-modify-goal food-short g:= food-people)
+	(up-modify-goal food-short g:- on-food)
+	(up-chat-data-to-self "eco: %d wanted on food" g: food-people)
+	(up-chat-data-to-self "eco: %d on food" g: on-food))
+(defrule
+	(goal tick 1)
+	(up-compare-goal food-short >= 2)
+=>
+	(up-full-reset-search)
+	(set-strategic-number sn-focus-player-number 0)
+	(up-set-target-point home-x)
+	(up-filter-distance c: -1 c: 25)
+	(up-find-remote c: forage-class c: 10)
+	(up-clean-search search-remote object-data-distance search-order-asc)
+	(up-modify-sn sn-focus-player-number g:= enemy-number)
+	(up-get-search-state local-total))
+(defrule
+	(goal tick 1)
+	(up-compare-goal food-short >= 2)
+	(up-compare-goal remote-total >= 1)
+	(up-set-target-object search-remote c: 0)
+=>
+	(up-get-point position-object wood-x)
+	(up-set-target-point wood-x)
+	(up-reset-filters)
+	(up-find-local c: villager-class c: 60)
+	(up-remove-objects search-local object-data-target != tree-class)
+	(up-remove-objects search-local object-data-carry >= 6)
+	(up-clean-search search-local object-data-distance search-order-asc)
+	(up-remove-objects search-local object-data-index g:>= food-short)
+	(up-target-objects 0 action-default -1 -1)
+	(up-get-search-state local-total)
+	(up-chat-data-to-self "eco: %d from the wood to the berries" g: local-total))
+(defrule
+	(goal tick 1)
+=>
+	(set-goal food-short 0))
 
 ; --- Villagers and ages -----------------------------------------------------------------------------------------------
 ; In the Dark Age it stops at the number to click up with, so Loom and the Feudal Age aren't stuck in the queue.
