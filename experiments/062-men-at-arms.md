@@ -28,7 +28,7 @@ opening isn't changed on a guess.
 | 2014 | 27:53 | 54, 24 | 18, 0 | 11 archers, 2 militia, 2 skirmishers |
 | 2015 | 33:47 | 60, 49 | 14, 0 | 7 archers, 3 militia, 3 skirmishers |
 
-On 2014 the upgrade to men-at-arms was researched, on 2015 and 2013 it wasn't. By 16:00 eight of his villagers had died on 2014 for two militia, and he stayed between 22 and 28 villagers from then on. On the same two maps the
+On 2014 the upgrade to men-at-arms was researched, on 2015 and 2013 it wasn't. By 16:00 nine of his villagers had died on 2014 for two militia, and he stayed between 22 and 28 villagers from then on. On the same two maps the
 scout rush lost one and won the other at 47:34.
 
 **Why it works:** the militia kill their first villagers at 12:00 to 13:00 and the first four archers leave at about 14:15. His first soldiers have to come home, he builds and cuts wood late, and he never gets an army
