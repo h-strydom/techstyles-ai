@@ -46,3 +46,13 @@ around. Farms now wait for it from 150 food on.
 lumber camp was ever built. The scout rode past the woods, knew 29 trees when it left for his base at 3:00 (50 and 120 in two earlier matches), and
 only a wood with 14 trees close together counted. Now the scout stays until it has seen one, at most until 5:30, and after 3:30 a thin wood will do.
 The batch goes on from 2006 with that.
+
+**From map 2006 on:** 2006 won at 30:54 and 2007 at 34:12. 2008 stopped at 34:00, losing (26 archers and skirmishers against 19 knights): she had
+walled herself in.
+- The army's own route planning took the closed gate for a wall. Twelve soldiers stood behind the palisades from 26:15 to 29:00.
+- Houses and ranges had filled the front, so the gate came 20 tiles round the side.
+- New lumber camps outside pulled a second, wider ring around everything. Its gate was still the old one, now in the middle of the base.
+
+Changed: the army's map knows our gates and our walls. The spot for the gate that faces him is kept free before the first building goes on the line, and
+a second gate comes on the far side. What the wall goes around is fixed once the first gate is ordered. No palisade goes up while no gate leads out. On ten
+recorded maps the test now finds a way out through a gate and no other hole, also with a camp added outside later. Next: 2008 again.
