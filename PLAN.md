@@ -70,6 +70,22 @@ An opening is done when:
 - it beats the built-in AI on Hardest on 9 of 10 tuning maps and 9 of 10 held-out maps
 - it doesn't fall apart when the first attack fails: villagers keep being trained, and a second army follows
 
+### When the opening doesn't win: a late army to lean on
+
+A rush that is survived ends in a long game, and there the AIs have no plan. In three long matches of the archer rush she held 1,300 to 2,900
+food she couldn't spend at 45 minutes, once 8,150 at 55 minutes, and never reached the Imperial Age: archers and crossbowmen cost only wood and
+gold. So every AI gets a generic army for the Castle and Imperial Age, shared rules with its own units filled in. Every army has a main unit that
+costs gold, a partner that costs only food and wood (it spends the food, and still comes when the gold runs out), and siege against buildings.
+
+| AI | Main unit | Partner without gold | Siege | When he has mostly... |
+|---|---|---|---|---|
+| Artemis | arbalesters (cavalry archers where they're better) | halberdiers in front | trebuchets, rams | skirmishers: hussars or champions, then onagers |
+| Athena | champions, or the infantry unique unit | skirmishers behind, halberdiers | rams, trebuchets | archers: skirmishers and rams; champions stay |
+| Poseidon | cavaliers, paladins | hussars, skirmishers | trebuchets, rams | halberdiers: champions or skirmishers |
+
+Done when, from 30:00 on, less than 500 of each resource lies around on average, the Imperial Age comes before 42:00 in a long game, and she
+doesn't lose a long game against PromiDE with more villagers than he has.
+
 **Then a person tries to break them.** When the ten are done, the user plays against them, looking for ways to abuse
 them. Each way becomes a test first. Then we tweak until it passes, and it stays in the suite.
 
