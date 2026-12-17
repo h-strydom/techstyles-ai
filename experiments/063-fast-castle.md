@@ -38,3 +38,18 @@ his: 37 and 39 at 22:00, 50 and 69 at 28:00, 59 and 89 at 31:00. The mark (more 
 the rest: more than a hundred skirmishers lost from 37:00 to 46:00. The twenty soldiers that left at 31:03 split up into parties of four.
 
 **Changed:** in the boom the pivot only counts when four of his are in our base; two town centres before the second range and more farms; thirty soldiers before the army leaves.
+
+## Match 3: into knights
+
+Map 2013, 20261217-204012, AI 31bddb5, undecided at 60:00: 78 villagers and 10 soldiers against 128 and 55. The Castle Age at 17:59, the first knight after 20:00, five of them at 25:00.
+
+**It was there to be won.** From 25:00 to 34:00 he had between one and five soldiers, she up to 22 archers and skirmishers and six knights. About twenty of his villagers died from 25:00 to 30:00. He still grew from
+44 to 63 villagers, she from 37 to 55.
+
+- The pivot again, at 17:59: ranges first, so the second town centre stood at 31:15.
+- From 30:00 to 45:00 there were 460 to 1,600 gold in the bank and hardly any food or wood: up to sixteen miners, and no market. The rule for that asked for 700 gold and, on top, for less than 250
+  gold or 1,200 wood. It could hardly ever be true.
+- Rams came two or three at a time, at 32:00 and 36:00, and died at 38:00 and 39:00 when twelve soldiers were around them.
+
+**Changed:** the pivot counts his army only in our base until she has fifty villagers; from 450 gold on, with food or wood short, four miners are enough; the market is built and buys food and wood.
+Still open: when he has next to nobody, everyone should go together, knights included.

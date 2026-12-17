@@ -107,7 +107,7 @@
 (defrule
 	(goal tick 1)
 	(or	(goal fighters 2)
-	(goal fast 2))
+	(up-compare-goal fast >= 2))
 	(goal pressed 1)
 	(up-compare-goal raiders <= 0)
 =>
@@ -161,11 +161,19 @@
 	(up-compare-goal phase >= 3)
 	(up-compare-goal villagers g:>= castle-at)
 (or	(food-amount >= 900)
-(or	(wood-amount >= 600)
-(and	(gold-amount >= 700)
-	(food-amount < 200))))
+	(wood-amount >= 600))
 (or	(gold-amount < 250)
 	(wood-amount >= 1200))
+=>
+	(set-goal want-market 1))
+; The other way round: 500 to 1,600 gold from 30:00 to 45:00, with no food or wood to train anyone (experiment 63).
+(defrule
+	(goal tick 1)
+	(goal pivoting 1)
+	(up-compare-goal phase >= 5)
+	(gold-amount >= 600)
+(or	(food-amount < 250)
+	(wood-amount < 250))
 =>
 	(set-goal want-market 1))
 (defrule
@@ -214,6 +222,16 @@
 	(can-buy-commodity food)
 =>
 	(buy-commodity food))
+(defrule
+	(goal tick 1)
+	(goal pivoting 1)
+	(up-compare-goal phase >= 5)
+	(building-type-count market >= 1)
+	(wood-amount < 150)
+	(gold-amount >= 600)
+	(can-buy-commodity wood)
+=>
+	(buy-commodity wood))
 
 ; --- Their army is gone: end it. On map 2009 they had fewer than five soldiers for twelve minutes, and nobody brought a ram (experiment 33) ---
 ; A knight counts for two here. The first version started with ten skirmishers against four soldiers, and saved for the Castle Age while seven

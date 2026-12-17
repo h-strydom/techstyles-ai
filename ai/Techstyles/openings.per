@@ -377,6 +377,16 @@
 	(set-goal rush-on play-rush)
 	(set-goal fast 0)
 	(set-goal army-least 8))
+; The others are still growing as well: his army only counts when it's here.
+(defrule
+	(goal tick 1)
+	(or	(goal plan 6)
+	(or	(goal plan 8)
+	(goal plan 9)))
+	(up-compare-goal phase >= 5)
+	(up-compare-goal villagers < 50)
+=>
+	(set-goal fast 3))
 ; A boom stays home until it's done.
 (defrule
 	(goal tick 1)
@@ -496,7 +506,7 @@
 	(or	(goal plan 6)
 	(goal plan 8))
 	(up-compare-goal phase >= 5)
-	(unit-type-count-total knight-line >= 4)
+	(unit-type-count-total knight-line >= 3)
 =>
 	(set-goal want-ranges 2)
 	(set-goal want-archers 40)
