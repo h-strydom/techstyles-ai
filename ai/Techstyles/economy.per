@@ -146,6 +146,14 @@
 	(up-modify-goal sum g:= villagers)
 	(up-modify-goal sum c:/ 10)
 	(up-modify-goal gold-wanted g:min sum))
+; And nobody at all once there's enough for the Castle Age and an upgrade: 900 gold lay around on map 2013.
+(defrule
+	(goal tick 1)
+	(goal pivoting 1)
+	(goal counter 1)
+	(gold-amount >= 350)
+=>
+	(set-goal gold-wanted 0))
 (defrule
 	(goal tick 1)
 	(goal pressed 1)

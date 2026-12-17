@@ -2,6 +2,34 @@
 ; people on wood to pay for it. No saving for the Castle Age, no second town centre, until they're pushed back (experiment 29).
 ; Loaded after fighters.per, so it has the last word over openings.per.
 
+; What we've seen them have is the most at once, ever. But they can't have more than their whole army, so a lost army is forgotten: on map 2013
+; she beat 12 skirmishers, and then made 43 more against knights.
+(defrule
+	(goal tick 1)
+	(goal pivoting 1)
+=>
+	(up-get-target-fact military-population 0 sum)
+	(up-modify-goal enemy-skirms g:min sum)
+	(up-modify-goal enemy-archers g:min sum)
+	(up-full-reset-search)
+	(up-find-remote c: cavalry-class c: 40)
+	(up-get-search-state local-total)
+	(up-modify-goal enemy-knights g:max remote-total)
+	(up-modify-goal enemy-knights g:min sum))
+; Knights: three spearmen for every two, whatever the opening, and no more skirmishers than archers are needed for.
+(defrule
+	(goal tick 1)
+	(goal pivoting 1)
+	(up-compare-goal phase >= 3)
+	(up-compare-goal enemy-knights >= 2)
+=>
+	(up-modify-goal sum g:= enemy-knights)
+	(up-modify-goal sum c:* 3)
+	(up-modify-goal sum c:/ 2)
+	(up-modify-goal sum c:max 4)
+	(up-modify-goal sum c:min 20)
+	(up-modify-goal want-spears g:max sum))
+
 ; Are skirmishers half of what they shoot with? Then archers are the wrong answer, whatever the opening.
 (defrule
 	(goal tick 1)
