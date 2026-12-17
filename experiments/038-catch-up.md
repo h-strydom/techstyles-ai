@@ -29,3 +29,16 @@
 minus lost goes up with a 95% range that leaves out 0. Ten maps. First maps 2009 and 2013, to see whether it behaves.
 
 ## Result
+
+**First look: much better on map 2009, but no catching up.** Version `7598cba`, against the matches with every rule except this one:
+
+| | 2009 before | 2009 now (`20261217-094923`) | 2013 before | 2013 now (`20261217-095356`) |
+|---|---|---|---|---|
+| Soldiers killed | 28 | 74 | 42 | 51 |
+| Soldiers lost | 109 | 56 | 61 | 78 |
+| Castle Age, after his | 5:35 | 7:40 | 5:06 | 6:20 |
+| Elite skirmisher | 34:31 | 31:57 | never | never |
+
+- On map 2009 she stayed home with 13, left at 31:07 with 40, and had the upgrade a minute later. Killed minus lost was above 0 for the first time against this opponent: +18. No win.
+- On map 2013 she left eleven seconds after the Castle Age came, without the upgrade. 39 soldiers, 40 lost in two and a half minutes. Now she waits until it's there.
+- The Castle Age came even later, because of food: experiment 39.

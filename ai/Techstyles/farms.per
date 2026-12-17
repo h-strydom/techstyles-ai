@@ -32,3 +32,12 @@
 	(can-build farm)
 =>
 	(build farm))
+; Farms are due: they come before the second range, the blacksmith and more than four archers.
+(defrule
+	(goal farms-due 1)
+	(idle-farm-count < 2)
+	(up-pending-objects c: farm < 3)
+	(building-type-count-total farm g:< want-farms)
+	(can-build farm)
+=>
+	(build farm))

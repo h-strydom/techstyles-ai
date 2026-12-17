@@ -268,6 +268,13 @@
 	(gold-amount >= 100)
 =>
 	(set-goal range-kept 1))
+; Farms are due: four archers are enough for now.
+(defrule
+	(goal tick 1)
+	(goal farms-due 1)
+	(up-compare-goal shooters >= 4)
+=>
+	(set-goal range-kept 2))
 ; Finishing: the wood and gold for the workshop and the first two rams aren't for archers.
 (defrule
 	(goal tick 1)

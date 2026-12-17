@@ -137,6 +137,12 @@
 	(gold-amount < 300)
 =>
 	(up-modify-goal gold-wanted c:min 4))
+; Farms are due: no more than three on gold, the others farm.
+(defrule
+	(goal tick 1)
+	(goal farms-due 1)
+=>
+	(up-modify-goal gold-wanted c:min 3))
 ; Under pressure the army pays with wood: at least 42 in 100 cut it, and against skirmishers, whose answer costs no gold, only one in ten mines.
 (defrule
 	(goal tick 1)

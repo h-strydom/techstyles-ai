@@ -252,6 +252,22 @@
 	(up-compare-goal raiders <= 2)
 =>
 	(set-goal saving 1))
+; In the Castle Age, but the skirmishers aren't elite yet: on map 2013 35 of them left eleven seconds after the age came, the wood went to a stable, and they
+; died before the upgrade was paid for.
+(defrule
+	(goal tick 1)
+	(goal catching 1)
+	(goal fighters 1)
+	(current-age == castle-age)
+	(unit-type-count skirmisher-line >= 6)
+	(up-research-status c: ri-elite-skirmisher >= research-available)
+	(up-research-status c: ri-elite-skirmisher <= research-pending)
+=>
+	(set-goal behind 1)
+	(set-goal want-stables 0)
+	(set-goal want-town-centers 1)
+	(up-get-fact building-type-count-total farm sum)
+	(up-modify-goal want-farms g:min sum))
 (defrule
 	(goal tick 1)
 	(goal behind 1)
@@ -259,3 +275,25 @@
 =>
 	(set-goal behind-told 1)
 	(up-chat-data-to-self "behind: they're in the Castle Age, stay home with %d villagers" g: villagers))
+
+; --- Farms before the second range: she was in the Feudal Age first, had 4 farms at 16:00 to their 13, and no food for villagers for ten
+; minutes (experiment 39) ----------------------------------------------------------------------------------------------
+(defrule
+	(goal tick 1)
+=>
+	(set-goal farms-due 0)
+	(up-modify-goal sum g:= villagers)
+	(up-modify-goal sum c:* farm-first)
+	(up-modify-goal sum c:/ 100)
+	(up-modify-goal sum g:min want-farms))
+(defrule
+	(goal tick 1)
+	(goal phase 3)
+	(goal pressed 0)
+	(up-compare-goal raiders <= 0)
+	(building-type-count-total archery-range >= 1)
+	(building-type-count-total farm g:< sum)
+=>
+	(set-goal farms-due 1)
+	(set-goal want-blacksmith 0)
+	(up-modify-goal want-ranges c:min 1))
