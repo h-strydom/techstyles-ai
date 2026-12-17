@@ -71,7 +71,9 @@
 	(goal holding 0)
 	(up-compare-goal raiders >= 1)
 =>
-	(up-find-local c: all-units-class c: 40)
+	(up-find-local c: infantry-class c: 40)
+	(up-find-local c: cavalry-class c: 40)
+	(up-find-local c: scout-class c: 40)
 	(up-remove-objects search-local object-data-group-flag == front-group)
 	(up-remove-objects search-local object-data-group-flag == front-group-2)
 	(up-remove-objects search-local object-data-action == actionid-attack)
@@ -85,12 +87,94 @@
 =>
 	(up-target-objects 0 action-default -1 stance-aggressive))
 
+; Archers at home aim together, like the front group: closest raiders first, skirmishers last, and they choose again every four seconds. Left
+; to themselves they shot the skirmishers in front, four arrows out of five, and 17 of them died for 4 raiders (experiment 26).
+(defrule
+	(goal tick 1)
+=>
+	(set-goal guard-archers 0))
+(defrule
+	(goal tick 1)
+	(goal holding 0)
+	(up-compare-goal raiders >= 1)
+=>
+	(up-full-reset-search)
+	(up-set-target-point home-x)
+	(up-filter-distance c: -1 c: home-radius)
+	(up-find-remote c: skirmisher-line c: 40)
+	(up-get-search-state local-total)
+	(up-modify-goal raid-skirms g:= remote-total)
+	(up-reset-search 0 0 1 1)
+	(up-filter-include cmdid-military -1 -1 -1)
+	(up-find-remote c: all-units-class c: 40)
+	(up-reset-filters)
+	(up-filter-distance c: -1 c: 60)
+	(up-find-local c: archery-class c: 60)
+	(up-find-local c: cavalry-archer-class c: 60)
+	(up-remove-objects search-local object-data-group-flag == front-group)
+	(up-remove-objects search-local object-data-group-flag == front-group-2)
+	(up-set-target-point enemy-x)
+	(up-clean-search search-local object-data-distance search-order-asc)
+	(up-get-search-state local-total)
+	(up-modify-goal guard-archers g:= local-total)
+	(up-modify-goal half g:= local-total)
+	(up-modify-goal half c:/ 2))
+(defrule
+	(goal tick 1)
+	(up-compare-goal guard-archers >= 1)
+	(up-compare-goal raiders g:> raid-skirms)
+=>
+	(up-remove-objects search-remote object-data-type == skirmisher-type)
+	(up-remove-objects search-remote object-data-type == elite-skirmisher-type))
+(defrule
+	(goal tick 1)
+	(up-compare-goal guard-archers >= 1)
+	(up-set-target-object search-local g: half)
+=>
+	(up-get-point position-object guard-x)
+	(up-set-target-point guard-x)
+	(up-clean-search search-remote object-data-distance search-order-asc)
+	(up-modify-goal sum g:= guard-archers)
+	(up-modify-goal sum c:/ focus)
+	(up-modify-goal sum c:max 1)
+	(up-remove-objects search-remote object-data-index g:>= sum))
+(defrule
+	(goal tick 1)
+	(up-compare-goal guard-archers >= 1)
+	(up-timer-status aim-timer == timer-running)
+=>
+	(up-remove-objects search-local object-data-target >= 0))
+(defrule
+	(goal tick 1)
+	(up-compare-goal guard-archers >= 1)
+	(up-timer-status aim-timer != timer-running)
+=>
+	(disable-timer aim-timer)
+	(enable-timer aim-timer 4))
+(defrule
+	(goal tick 1)
+	(up-compare-goal guard-archers >= 1)
+=>
+	(up-get-search-state local-total))
+(defrule
+	(goal tick 1)
+	(up-compare-goal guard-archers >= 1)
+	(up-compare-goal local-total >= 1)
+	(up-compare-goal remote-total >= 1)
+=>
+	(up-target-objects 0 action-default -1 stance-defensive))
+
 ; Villagers near the raiders closest to the town centre. One lone scout is left to the soldiers.
 (defrule
 	(goal tick 1)
 	(up-compare-goal raiders >= 2)
 =>
-	(up-reset-search 1 1 0 0))
+	(up-full-reset-search)
+	(up-set-target-point home-x)
+	(up-filter-distance c: -1 c: home-radius)
+	(up-filter-include cmdid-military -1 -1 -1)
+	(up-find-remote c: all-units-class c: 40)
+	(up-clean-search search-remote object-data-distance search-order-asc))
 (defrule
 	(goal tick 1)
 	(up-compare-goal raiders >= 2)

@@ -103,6 +103,7 @@
 	(up-modify-goal foe-power g:+ sum)
 	(up-modify-goal skirmishers g:* skirm-weight)
 	(up-modify-goal foe-power g:+ skirmishers)
+	(up-modify-goal skirmishers g:/ skirm-weight)
 	(up-modify-goal spearmen g:* spear-weight)
 	(up-modify-goal foe-power g:+ spearmen)
 	(up-modify-goal my-power g:= party-size)
@@ -375,14 +376,24 @@
 	(goal refresh 0)
 =>
 	(up-remove-objects search-local object-data-target >= 0))
-; At a refresh, whoever shoots at a building gets something better, and whoever shoots at a villager while soldiers are near.
+; At a refresh, whoever shoots at a building gets something better, and whoever shoots at a villager while soldiers are near. An archer who
+; took a skirmisher by itself looks like one who shoots an archer, so with both around they all choose again.
+(defrule
+	(goal tick 1)
+	(goal charged 0)
+	(up-compare-goal engaged >= 1)
+	(goal refresh 1)
+(or	(up-compare-goal skirmishers <= 0)
+(or	(up-compare-goal foes g:== skirmishers)
+	(up-compare-goal fighters != 1)))
+=>
+	(up-remove-objects search-local object-data-target == archery-class))
 (defrule
 	(goal tick 1)
 	(goal charged 0)
 	(up-compare-goal engaged >= 1)
 	(goal refresh 1)
 =>
-	(up-remove-objects search-local object-data-target == archery-class)
 	(up-remove-objects search-local object-data-target == infantry-class)
 	(up-remove-objects search-local object-data-target == cavalry-class)
 	(up-remove-objects search-local object-data-target == scout-class)

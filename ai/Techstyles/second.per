@@ -157,6 +157,7 @@
 	(up-modify-goal foe-power-2 g:+ sum-2)
 	(up-modify-goal skirmishers-2 g:* skirm-weight)
 	(up-modify-goal foe-power-2 g:+ skirmishers-2)
+	(up-modify-goal skirmishers-2 g:/ skirm-weight)
 	(up-modify-goal spearmen-2 g:* spear-weight)
 	(up-modify-goal foe-power-2 g:+ spearmen-2)
 	(up-modify-goal my-power-2 g:= party-size-2)
@@ -410,8 +411,17 @@
 	(goal charged-2 0)
 	(up-compare-goal engaged-2 >= 1)
 	(goal refresh-2 1)
+(or	(up-compare-goal skirmishers-2 <= 0)
+(or	(up-compare-goal foes-2 g:== skirmishers-2)
+	(up-compare-goal fighters != 1)))
 =>
-	(up-remove-objects search-local object-data-target == archery-class)
+	(up-remove-objects search-local object-data-target == archery-class))
+(defrule
+	(goal tick 1)
+	(goal charged-2 0)
+	(up-compare-goal engaged-2 >= 1)
+	(goal refresh-2 1)
+=>
 	(up-remove-objects search-local object-data-target == infantry-class)
 	(up-remove-objects search-local object-data-target == cavalry-class)
 	(up-remove-objects search-local object-data-target == scout-class)
