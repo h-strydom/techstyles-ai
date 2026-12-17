@@ -37,3 +37,7 @@ the walls cause that.
 
 Changed: no site and no way there within reach of two of his soldiers, unless more of ours are there, and builders are called back. Barracks and
 first range within 14 tiles. Farms wait for a lumber camp that's due (`camp-due`). Next: this map again, then the ten.
+
+**Map 2004 again:** 45 villagers and 26 soldiers against 30 and 2 at 24:00, no villager lost, wall closed at 23:56 without a hole. He clicked up two
+minutes late and never came, so the safe builders weren't tested by him. The second range stood only at 17:42: farms took its wood while 250 food lay
+around. Farms now wait for it from 150 food on.
