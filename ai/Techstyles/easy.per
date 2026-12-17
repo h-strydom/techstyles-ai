@@ -1,0 +1,132 @@
+; Easy kills: villagers out in the open, with no soldier, tower or town centre near them. Whoever of us is close shoots them, whatever else the
+; group was told. Seven archers stood among 16 lumberjacks and walked on: new archers had joined at home, so the middle of the group was at home,
+; and only villagers around that middle counted (experiment 37). Loaded last, so these orders win.
+
+; --- Out there: around our archer closest to the enemy ---------------------------------------------------------------
+(defrule
+	(true)
+=>
+	(set-goal easy 0)
+	(set-goal easy-foes 0)
+	(set-goal easy-near 0))
+(defrule
+	(goal tick 1)
+	(goal easy-on 1)
+	(goal fighters 1)
+	(up-compare-goal front-size >= 1)
+=>
+	(up-full-reset-search)
+	(up-find-local c: archery-class c: 120)
+	(up-set-target-point enemy-x)
+	(up-clean-search search-local object-data-distance search-order-asc)
+	(up-get-search-state local-total)
+	(up-modify-goal easy-near g:= local-total))
+(defrule
+	(goal tick 1)
+	(up-compare-goal easy-near >= 3)
+	(up-set-target-object search-local c: 1)
+=>
+	(up-get-point position-object easy-x)
+	(set-goal easy 1))
+; --- At home: around his villager closest to our town centre, for whoever waits there --------------------------------
+(defrule
+	(goal tick 1)
+	(goal easy-on 1)
+	(goal fighters 1)
+	(goal easy 0)
+	(up-compare-goal raiders <= 0)
+	(up-compare-goal waiting-archers >= 5)
+=>
+	(up-full-reset-search)
+	(up-set-target-point home-x)
+	(up-filter-distance c: -1 c: 45)
+	(up-find-remote c: villager-class c: 40)
+	(up-set-target-point home-x)
+	(up-clean-search search-remote object-data-distance search-order-asc)
+	(up-get-search-state local-total)
+	(up-modify-goal easy-near g:= remote-total))
+(defrule
+	(goal tick 1)
+	(goal easy-on 1)
+	(goal fighters 1)
+	(goal easy 0)
+	(up-compare-goal raiders <= 0)
+	(up-compare-goal waiting-archers >= 5)
+	(up-compare-goal easy-near >= 1)
+	(up-set-target-object search-remote c: 0)
+=>
+	(up-get-point position-object easy-x)
+	(set-goal easy 2))
+; --- Is anything there that shoots back? One soldier doesn't count, usually that's the scout -------------------------
+(defrule
+	(goal tick 1)
+	(up-compare-goal easy >= 1)
+=>
+	(up-full-reset-search)
+	(up-set-target-point easy-x)
+	(up-filter-distance c: -1 c: 14)
+	(up-filter-include cmdid-military -1 -1 -1)
+	(up-find-remote c: all-units-class c: 40)
+	(up-get-search-state local-total)
+	(up-modify-goal easy-foes g:= remote-total)
+	(up-full-reset-search)
+	(up-set-target-point easy-x)
+	(up-filter-distance c: -1 c: 16)
+	(up-find-remote c: tower-class c: 40)
+	(up-find-remote c: town-center c: 10)
+	(up-get-search-state local-total)
+	(up-modify-goal remote-total c:* 10)
+	(up-modify-goal easy-foes g:+ remote-total))
+(defrule
+	(goal tick 1)
+	(up-compare-goal easy >= 1)
+	(up-compare-goal easy-foes >= 2)
+=>
+	(set-goal easy 0))
+; --- Shoot: one villager for every four archers, the closest first. Whoever has a target keeps it ----------------------
+(defrule
+	(goal tick 1)
+	(goal easy 1)
+=>
+	(up-full-reset-search)
+	(up-set-target-point easy-x)
+	(up-filter-distance c: -1 c: 9)
+	(up-find-local c: archery-class c: 40))
+(defrule
+	(goal tick 1)
+	(goal easy 2)
+=>
+	(up-full-reset-search)
+	(up-find-local c: archery-class c: 40)
+	(up-remove-objects search-local object-data-group-flag == front-group)
+	(up-remove-objects search-local object-data-group-flag == front-group-2))
+(defrule
+	(goal tick 1)
+	(up-compare-goal easy >= 1)
+=>
+	(up-get-search-state local-total)
+	(up-modify-goal easy-targets g:= local-total)
+	(up-modify-goal easy-targets c:/ 4)
+	(up-modify-goal easy-targets c:max 1)
+	(up-remove-objects search-local object-data-target == villager-class)
+	(up-set-target-point easy-x)
+	(up-filter-distance c: -1 c: 12)
+	(up-find-remote c: villager-class c: 40)
+	(up-set-target-point easy-x)
+	(up-clean-search search-remote object-data-distance search-order-asc)
+	(up-remove-objects search-remote object-data-index g:>= easy-targets)
+	(up-get-search-state local-total))
+(defrule
+	(goal tick 1)
+	(up-compare-goal easy >= 1)
+	(up-compare-goal remote-total >= 1)
+	(up-compare-goal local-total >= 1)
+=>
+	(up-target-objects 0 action-default -1 stance-defensive)
+	(up-modify-goal easy-count c:+ 1))
+(defrule
+	(goal tick 1)
+	(up-compare-goal easy-count >= 20)
+=>
+	(set-goal easy-count 0)
+	(up-chat-data-to-self "easy kills: 20 more orders, now %d archers" g: local-total))
