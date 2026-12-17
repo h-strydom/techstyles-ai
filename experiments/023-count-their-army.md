@@ -28,3 +28,9 @@ sees that they're stronger, they're close enough to shoot her all the way home.
 maps, the opening has to be faster, not braver.
 
 ## Result
+
+**First look, two maps** (`20261217-064541`, AI version `d3ff7a1`, 35 minutes). The rule does what it should: she never leaves with the smaller army,
+and 39 and 67 soldiers died instead of 72 and 80. But both matches are still far behind at the end, and the risk above came true on both
+maps: the enemy's army was always the stronger one, so she stayed home for all 35 minutes. On map 2007 she lost 64 villagers there.
+
+So counting isn't enough; she needs a bigger army. The ten maps wait until [experiment 24](024-upgrades-first.md) is done.

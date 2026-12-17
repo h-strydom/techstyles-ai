@@ -284,6 +284,7 @@
 (defrule
 	(current-age >= feudal-age)
 	(unit-type-count-total villager g:< villagers-max)
+	(goal food-kept 0)
 (or	(goal saving 0)
 (or	(food-amount < 800)
 	(gold-amount < 200)))

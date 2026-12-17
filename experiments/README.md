@@ -102,4 +102,5 @@ Artemis defends; when one gets better, the other has to catch up.
 | [20](020-focus.md) | All on one target, or everyone the closest? | One target per seven archers. Attack-move loses more soldiers |
 | [21](021-feudal-food.md) | Enough food after the click | Failed: 2 more villagers, not 3, and 2 to 3 fewer soldiers. Off |
 | [22](022-later-click.md) | Does a later click pay off by 26 minutes? | Being played |
-| [23](023-count-their-army.md) | Should she only leave home with at least as many as they have? | Built, waiting for matches |
+| [23](023-count-their-army.md) | Should she only leave home with at least as many as they have? | Works as meant on two maps, but then she never leaves. Waits for 24 |
+| [24](024-upgrades-first.md) | Do upgrades before the next villager pay off? | Being checked |

@@ -116,6 +116,169 @@
 	(up-build place-point 0 c: siege-workshop)
 	(set-strategic-number sn-placement-zone-size 20))
 
+; --- Upgrades that pay for themselves come before the next villager ---------------------------------------------------
+; Waiting for food to be left over, they came minutes late or never: villagers eat every 50. From 18 minutes on ours brought in a fifth less
+; than the built-in AI's (experiment 24). No villager is trained while food for one of these is missing.
+(defrule
+	(goal tick 1)
+=>
+	(set-goal food-kept 0)
+	(set-goal range-kept 0))
+(defrule
+	(goal tick 1)
+	(goal upgrades-first 1)
+	(goal saving 0)
+	(current-age >= feudal-age)
+	(up-research-status c: ri-double-bit-axe == research-available)
+	(building-type-count lumber-camp >= 1)
+	(food-amount < 100)
+=>
+	(set-goal food-kept 1))
+(defrule
+	(goal upgrades-first 1)
+	(goal saving 0)
+	(current-age >= feudal-age)
+	(building-type-count lumber-camp >= 1)
+	(can-research ri-double-bit-axe)
+=>
+	(research ri-double-bit-axe))
+(defrule
+	(goal tick 1)
+	(goal upgrades-first 1)
+	(goal saving 0)
+	(current-age >= feudal-age)
+	(up-research-status c: ri-horse-collar == research-available)
+	(building-type-count mill >= 1)
+	(building-type-count-total farm >= 3)
+	(food-amount < 75)
+=>
+	(set-goal food-kept 1))
+(defrule
+	(goal upgrades-first 1)
+	(goal saving 0)
+	(current-age >= feudal-age)
+	(building-type-count mill >= 1)
+	(building-type-count-total farm >= 3)
+	(can-research ri-horse-collar)
+=>
+	(research ri-horse-collar))
+(defrule
+	(goal tick 1)
+	(goal upgrades-first 1)
+	(goal saving 0)
+	(current-age >= feudal-age)
+	(up-research-status c: ri-fletching == research-available)
+	(building-type-count blacksmith >= 1)
+	(up-compare-goal shooters >= 5)
+	(food-amount < 100)
+=>
+	(set-goal food-kept 1))
+(defrule
+	(goal upgrades-first 1)
+	(goal saving 0)
+	(current-age >= feudal-age)
+	(building-type-count blacksmith >= 1)
+	(up-compare-goal shooters >= 5)
+	(can-research ri-fletching)
+=>
+	(research ri-fletching))
+(defrule
+	(goal tick 1)
+	(goal upgrades-first 1)
+	(goal saving 0)
+	(current-age >= feudal-age)
+	(up-research-status c: ri-wheel-barrow == research-available)
+	(up-compare-goal villagers >= 29)
+	(food-amount < 175)
+=>
+	(set-goal food-kept 1))
+(defrule
+	(goal upgrades-first 1)
+	(goal saving 0)
+	(current-age >= feudal-age)
+	(up-compare-goal villagers >= 29)
+	(can-research ri-wheel-barrow)
+=>
+	(research ri-wheel-barrow))
+; A range that's always training never gets to its upgrade: no new archers until it has started.
+(defrule
+	(goal tick 1)
+	(goal upgrades-first 1)
+	(goal saving 0)
+	(current-age >= castle-age)
+	(up-research-status c: ri-crossbow == research-available)
+	(up-compare-goal shooters >= 6)
+	(food-amount >= 175)
+	(gold-amount >= 45)
+=>
+	(set-goal range-kept 1))
+(defrule
+	(goal tick 1)
+	(goal upgrades-first 1)
+	(goal saving 0)
+	(current-age >= castle-age)
+	(up-research-status c: ri-elite-skirmisher == research-available)
+	(unit-type-count skirmisher-line >= 6)
+	(wood-amount >= 130)
+	(gold-amount >= 100)
+=>
+	(set-goal range-kept 1))
+(defrule
+	(goal range-kept 1)
+	(up-compare-goal shooters >= 6)
+	(can-research ri-crossbow)
+=>
+	(research ri-crossbow))
+(defrule
+	(goal range-kept 1)
+	(unit-type-count skirmisher-line >= 6)
+	(can-research ri-elite-skirmisher)
+=>
+	(research ri-elite-skirmisher))
+; When each of them started, for the log.
+(defrule
+	(goal tick 1)
+	(goal axe-told 0)
+	(up-research-status c: ri-double-bit-axe >= research-pending)
+=>
+	(set-goal axe-told 1)
+	(up-chat-data-to-self "upgrade: axe with %d villagers" g: villagers))
+(defrule
+	(goal tick 1)
+	(goal collar-told 0)
+	(up-research-status c: ri-horse-collar >= research-pending)
+=>
+	(set-goal collar-told 1)
+	(up-chat-data-to-self "upgrade: horse collar with %d villagers" g: villagers))
+(defrule
+	(goal tick 1)
+	(goal barrow-told 0)
+	(up-research-status c: ri-wheel-barrow >= research-pending)
+=>
+	(set-goal barrow-told 1)
+	(up-chat-data-to-self "upgrade: wheelbarrow with %d villagers" g: villagers))
+(defrule
+	(goal tick 1)
+	(goal fletching-told 0)
+	(up-research-status c: ri-fletching >= research-pending)
+=>
+	(set-goal fletching-told 1)
+	(up-chat-data-to-self "upgrade: fletching with %d villagers" g: villagers))
+(defrule
+	(goal tick 1)
+	(goal crossbow-told 0)
+	(up-research-status c: ri-crossbow >= research-pending)
+=>
+	(set-goal crossbow-told 1)
+	(up-chat-data-to-self "upgrade: crossbow with %d villagers" g: villagers))
+(defrule
+	(goal tick 1)
+	(goal elite-told 0)
+	(up-research-status c: ri-elite-skirmisher >= research-pending)
+=>
+	(set-goal elite-told 1)
+	(up-chat-data-to-self "upgrade: elite skirmisher with %d villagers" g: villagers))
+
 ; --- Soldiers ---------------------------------------------------------------------------------------------------------
 ; While saving for the Castle Age, only with what is left over: 800 food and 200 gold.
 ; A few spearmen when raiders come, whatever the opening.
@@ -166,6 +329,7 @@
 	(unit-type-count-total archer-line g:< want-archers)
 	(or	(goal saving 0)
 	(gold-amount >= 245))
+	(goal range-kept 0)
 	(can-train archer-line)
 =>
 	(train archer-line))
@@ -173,6 +337,7 @@
 	(unit-type-count-total skirmisher-line g:< want-skirms)
 	(or	(goal saving 0)
 	(food-amount >= 825))
+	(goal range-kept 0)
 	(can-train skirmisher-line)
 =>
 	(train skirmisher-line))
