@@ -1604,6 +1604,7 @@ mounted-crossbowman-line
 muisca
 mule-cart
 my-unique-unit
+my-unique-unit-upgrade
 neutral
 nile-delta
 nomad

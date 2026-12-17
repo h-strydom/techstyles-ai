@@ -81,3 +81,5 @@
 (defconst lua-hands 0)              ; 1: a Lua program places houses, camps and the army's buildings (experiment 44). It only exists in our test harness
 (defconst lua-army 0)               ; 1: the same program leads the scout and the soldiers. Needs lua-hands 1 as well
 (defconst lua-walls 0)              ; 1: it also places every house after the first two, and all production, on the line of the wall. Needs lua-hands 1
+(defconst late-army 0)              ; 1: when the opening doesn't win: castle, Imperial Age, one unit paid in gold and two that aren't (late.per)
+(defconst late-unique 1)            ; 1: the unit paid in gold is the unique unit, 0: the archers or knights of the opening

@@ -1,0 +1,319 @@
+; The opening didn't win? Then an army to lean on (PLAN.md): one unit paid in gold, skirmishers always, and hussars when the civilization has everything
+; for them, else spearmen. Loaded after rush.per, so it has the last word on what is trained. Experiment 60.
+
+(defrule
+	(true)
+=>
+	(set-goal late 0)
+	(set-goal late-saving 0)
+	(set-goal late-gold late-unique)
+	(set-goal late-trash 0)
+	(disable-self))
+
+; Hussars only with every upgrade. The game says `disabled` for what the civilization never gets.
+
+(defrule
+	(goal tick 1)
+	(goal late 1)
+	(goal late-trash 0)
+	(up-research-status c: ri-hussar != research-disabled)
+	(up-research-status c: ri-bloodlines != research-disabled)
+	(up-research-status c: ri-husbandry != research-disabled)
+	(up-research-status c: ri-blast-furnace != research-disabled)
+	(up-research-status c: ri-plate-barding != research-disabled)
+=>
+	(set-goal late-trash 1)
+	(up-chat-data-to-self "late: hussars, with %d villagers" g: villagers))
+
+(defrule
+	(goal tick 1)
+	(goal late 1)
+	(goal late-trash 0)
+=>
+	(set-goal late-trash 2)
+	(up-chat-data-to-self "late: spearmen, with %d villagers" g: villagers))
+
+; It starts in the Castle Age with 45 villagers.
+
+(defrule
+	(goal tick 1)
+	(goal late 0)
+	(up-compare-const late-army == 1)
+	(up-compare-goal phase >= 5)
+	(up-compare-goal villagers >= 45)
+=>
+	(set-goal late 1))
+
+; A castle: 650 stone.
+
+(defrule
+	(goal tick 1)
+	(goal late 1)
+	(building-type-count-total castle < 1)
+=>
+	(set-goal want-castles 1)
+	(set-goal share-stone 10)
+	(set-goal count-stone 5))
+
+; The Imperial Age: 1000 food and 800 gold. Nothing that costs gold is trained from half of that on, unless their army is larger.
+
+(defrule
+	(goal tick 1)
+=>
+	(set-goal late-saving 0))
+
+(defrule
+	(goal tick 1)
+	(goal late 1)
+	(goal phase 5)
+	(goal pressed 0)
+	(up-compare-goal villagers >= 60)
+	(food-amount >= 500)
+	(gold-amount >= 350)
+=>
+	(set-goal late-saving 1))
+
+(defrule
+	(goal tick 1)
+	(goal late-saving 1)
+=>
+	(set-goal saving 1)
+	(set-goal want-archers 0)
+	(set-goal want-knights 0)
+	(set-goal want-cav-archers 0)
+	(set-goal want-unique 0))
+
+(defrule
+	(goal late 1)
+	(current-age == castle-age)
+	(up-compare-goal villagers >= 60)
+	(can-research imperial-age)
+=>
+	(research imperial-age)
+	(up-chat-data-to-self "late: imperial age with %d villagers" g: villagers))
+
+; The unit paid in gold.
+
+(defrule
+	(goal tick 1)
+	(goal late 1)
+	(goal late-gold 1)
+	(goal late-saving 0)
+	(building-type-count castle >= 1)
+=>
+	(set-goal want-unique 40))
+
+(defrule
+	(goal tick 1)
+	(goal late 1)
+	(goal late-gold 1)
+	(goal late-saving 0)
+	(building-type-count castle >= 1)
+	(up-compare-goal phase >= 6)
+=>
+	(up-modify-goal want-archers c:min 15)
+	(up-modify-goal want-knights c:min 10))
+
+; The two that aren't.
+
+(defrule
+	(goal tick 1)
+	(goal late 1)
+	(up-compare-goal phase >= 6)
+=>
+	(up-modify-goal want-skirms c:max 25))
+
+(defrule
+	(goal tick 1)
+	(goal late 1)
+	(up-compare-goal phase >= 6)
+	(goal late-trash 1)
+=>
+	(up-modify-goal want-scouts c:max 25)
+	(up-modify-goal want-stables c:max 2))
+
+(defrule
+	(goal tick 1)
+	(goal late 1)
+	(up-compare-goal phase >= 6)
+	(goal late-trash 2)
+=>
+	(up-modify-goal want-spears c:max 20)
+	(up-modify-goal want-barracks c:max 2))
+
+(defrule
+	(goal tick 1)
+	(goal late 1)
+	(up-compare-goal phase >= 6)
+=>
+	(up-modify-goal want-ranges c:max 3)
+	(set-goal want-workshops 1)
+	(up-modify-goal want-rams c:max 4))
+
+; Their upgrades, the moment there's a handful of them.
+
+(defrule
+	(goal late 1)
+	(goal late-saving 0)
+	(unit-type-count-total spearman-line >= 5)
+	(can-research ri-pikeman)
+=>
+	(research ri-pikeman))
+
+(defrule
+	(goal late 1)
+	(goal late-saving 0)
+	(unit-type-count-total spearman-line >= 5)
+	(can-research ri-halberdier)
+=>
+	(research ri-halberdier))
+
+(defrule
+	(goal late 1)
+	(goal late-saving 0)
+	(unit-type-count-total scout-cavalry-line >= 5)
+	(can-research ri-light-cavalry)
+=>
+	(research ri-light-cavalry))
+
+(defrule
+	(goal late 1)
+	(goal late-saving 0)
+	(unit-type-count-total scout-cavalry-line >= 5)
+	(can-research ri-hussar)
+=>
+	(research ri-hussar))
+
+(defrule
+	(goal late 1)
+	(goal late-saving 0)
+	(up-compare-goal phase >= 6)
+	(unit-type-count-total scout-cavalry-line >= 8)
+	(can-research ri-bloodlines)
+=>
+	(research ri-bloodlines))
+
+(defrule
+	(goal late 1)
+	(goal late-saving 0)
+	(up-compare-goal phase >= 6)
+	(unit-type-count-total scout-cavalry-line >= 8)
+	(can-research ri-husbandry)
+=>
+	(research ri-husbandry))
+
+(defrule
+	(goal late 1)
+	(goal late-saving 0)
+	(up-compare-goal phase >= 6)
+	(unit-type-count-total scout-cavalry-line >= 8)
+	(can-research ri-forging)
+=>
+	(research ri-forging))
+
+(defrule
+	(goal late 1)
+	(goal late-saving 0)
+	(up-compare-goal phase >= 6)
+	(unit-type-count-total scout-cavalry-line >= 8)
+	(can-research ri-iron-casting)
+=>
+	(research ri-iron-casting))
+
+(defrule
+	(goal late 1)
+	(goal late-saving 0)
+	(up-compare-goal phase >= 6)
+	(unit-type-count-total scout-cavalry-line >= 8)
+	(can-research ri-blast-furnace)
+=>
+	(research ri-blast-furnace))
+
+(defrule
+	(goal late 1)
+	(goal late-saving 0)
+	(up-compare-goal phase >= 6)
+	(unit-type-count-total scout-cavalry-line >= 8)
+	(can-research ri-scale-barding)
+=>
+	(research ri-scale-barding))
+
+(defrule
+	(goal late 1)
+	(goal late-saving 0)
+	(up-compare-goal phase >= 6)
+	(unit-type-count-total scout-cavalry-line >= 8)
+	(can-research ri-chain-barding)
+=>
+	(research ri-chain-barding))
+
+(defrule
+	(goal late 1)
+	(goal late-saving 0)
+	(up-compare-goal phase >= 6)
+	(unit-type-count-total scout-cavalry-line >= 8)
+	(can-research ri-plate-barding)
+=>
+	(research ri-plate-barding))
+
+(defrule
+	(goal late 1)
+	(goal late-saving 0)
+	(up-compare-goal phase >= 6)
+	(unit-type-count-total spearman-line >= 12)
+	(can-research ri-forging)
+=>
+	(research ri-forging))
+
+(defrule
+	(goal late 1)
+	(goal late-saving 0)
+	(up-compare-goal phase >= 6)
+	(unit-type-count-total spearman-line >= 12)
+	(can-research ri-iron-casting)
+=>
+	(research ri-iron-casting))
+
+(defrule
+	(goal late 1)
+	(goal late-saving 0)
+	(up-compare-goal phase >= 6)
+	(unit-type-count-total spearman-line >= 12)
+	(can-research ri-scale-mail)
+=>
+	(research ri-scale-mail))
+
+(defrule
+	(goal late 1)
+	(goal late-saving 0)
+	(up-compare-goal phase >= 6)
+	(unit-type-count-total spearman-line >= 12)
+	(can-research ri-chain-mail)
+=>
+	(research ri-chain-mail))
+
+(defrule
+	(goal late 1)
+	(goal late-saving 0)
+	(up-compare-goal phase >= 6)
+	(unit-type-count-total battering-ram-line >= 2)
+	(can-research ri-capped-ram)
+=>
+	(research ri-capped-ram))
+
+(defrule
+	(goal late 1)
+	(goal late-saving 0)
+	(up-compare-goal phase >= 6)
+	(up-compare-goal shooters >= 10)
+	(can-research ri-ring-archer-armor)
+=>
+	(research ri-ring-archer-armor))
+
+(defrule
+	(goal late 1)
+	(goal late-saving 0)
+	(unit-type-count-total my-unique-unit >= 5)
+	(can-research my-unique-unit-upgrade)
+=>
+	(research my-unique-unit-upgrade))
