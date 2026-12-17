@@ -1,0 +1,19 @@
+# 58. No long walks home
+
+**Seen** in `20261217-140333`, map 2005 (lost) and map 2004 (won):
+
+- Map 2005, 26:40 to 28:50: eighteen of ours stood still in a clearing with a narrow way out. The way is searched on tiles of two by two, and on that grid the clearing is closed. Meanwhile four others were killed alone near his town.
+- Map 2005, 22:20 to 24:09: twelve of ours against ten skirmishers, estimate 0.8 to 1. She walked home, 60 tiles, with the ten behind her, lost some seventeen and killed next to nobody. Skirmishers are as fast as we are.
+- Map 2004, 30:03: eleven walked off a lone mangonel, because the farmers next to it counted as its escort. A minute later two mangonels killed more than twenty.
+
+**Change:**
+
+- Where the grid has no way out, the game looks for it.
+- With archers or skirmishers close behind us, home more than 22 tiles away and the estimate at 0.6 or better, she turns round and fights. With them that close she only breaks off below 0.7 instead of 0.9.
+- Villagers aren't a mangonel's escort.
+
+**Pass mark** on maps 2004 to 2013: seven wins of ten, and no group standing still for a minute.
+
+## Result
+
+Without the game, 154 situations: 1977 lost and 2440 killed, against 2124 and 2468. In the game: not played yet.

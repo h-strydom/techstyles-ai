@@ -137,3 +137,4 @@ Artemis defends; when one gets better, the other has to catch up.
 | [55](055-fire-and-riders.md) | Standing in fire, and walking away from riders | Hardly anyone lost under his fire any more, but one win of five |
 | [56](056-range-first.md) | The range before the mine, and no gold that waits for wood | Range a minute sooner, fourth archer later; mine moved forward, ten maps next |
 | [57](057-from-outside.md) | Shooting into his town from outside it | Won at 32:06 on a map lost before; ten maps next |
+| [58](058-no-long-walks-home.md) | No long walks home | Fewer lost without the game; not played yet |
