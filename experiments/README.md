@@ -91,10 +91,10 @@ Artemis defends; when one gets better, the other has to catch up.
 | [9](009-first-boar.md) | When should the first boar be lured? | Void: the switch did nothing; asked again in 12 |
 | [10](010-hide-from-the-boar.md) | Does going inside save the villager a boar is after? | on hold: needs a drill |
 | [11](011-helpers-wait.md) | Should helpers stay at work until the boar has arrived? | Stopped; asked again in 12 |
-| [12](012-nineteen-villagers.md) | How close do we get to a 19-villager build order? | being checked |
+| [12](012-nineteen-villagers.md) | How close do we get to a 19-villager build order? | Click at 7:42 on average, 12 seconds short of the goal. Parts still to be switched off one by one |
 | [13](013-find-the-sheep.md) | Does scouting around home first find all the sheep? | planned |
 | [14](014-lumber-camp.md) | Can we keep the lumber camp on our side of the wood? | Yes, by choosing the spot ourselves |
-| [15](015-stuck-house.md) | Why did an AI stop at 14 villagers, and does clearing the order fix it? | being checked |
+| [15](015-stuck-house.md) | Why did an AI stop at 14 villagers, and does clearing the order fix it? | A house order got stuck. Yes: at most 8 seconds without room in 20 openings |
 | [16](016-which-opening.md) | Did the opening get slower since it passed its check? | Yes, by 12 seconds: more wood, less food. It stays, and we know where the time goes |
 | [17](017-kiting.md) | Do archers do better when they step back to reload? | No: half the kills against scouts, no difference against foot soldiers. Off, to be tried again at 2 times speed |
 | [18](018-split-and-group.md) | When should an army split up for kills, and when group up for a fight? | planned |

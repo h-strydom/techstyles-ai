@@ -20,3 +20,7 @@ so we can count how often.
 | `20261217-003344` | `4362bd8` | An older version, untouched by anyone, also stopped at 14 villagers on map 2005. So the bug was there all along. |
 
 ## Result
+
+Batch `20261217-004614`, 20 openings on the ten tuning maps. The longest any AI went without room was 8 seconds.
+
+**Verdict: passed.** Clearing the order after 20 seconds without room fixes it.
