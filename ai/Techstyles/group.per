@@ -156,6 +156,60 @@
 	(up-remove-objects search-local object-data-group-flag == front-group-2)
 	(up-get-search-state local-total)
 	(up-modify-goal waiting-archers g:= local-total))
+; How strong is their whole army? The game tells how many soldiers they have, seen or not. One is their scout, who doesn't fight, and the
+; skirmishers we've seen count for more. Who leaves with fewer dies on the way back (experiment 23), so stay until it's even.
+; Nobody to hold us back then: raiders don't look for a fight, so this isn't for them.
+(defrule
+	(goal tick 1)
+=>
+	(up-get-target-fact military-population 0 their-army)
+	(up-modify-goal their-army c:- 1)
+	(up-modify-goal their-army c:max 0)
+	(up-modify-goal sum g:= enemy-skirms)
+	(up-modify-goal sum g:min their-army)
+	(up-modify-goal half g:= skirm-weight)
+	(up-modify-goal half c:- 100)
+	(up-modify-goal half c:max 0)
+	(up-modify-goal sum g:* half)
+	(up-modify-goal their-army c:* 100)
+	(up-modify-goal their-army g:+ sum))
+(defrule
+	(goal tick 1)
+	(goal raiding 0)
+=>
+	(up-modify-goal sum g:= their-army)
+	(up-modify-goal sum c:* go-odds)
+	(up-modify-goal sum c:/ 10000)
+	(up-modify-goal sum c:min 60)
+	(up-modify-goal launch g:max sum))
+; Out there and they've grown too strong: home, before they meet. Those in a fight have their own rules (engage.per).
+(defrule
+	(goal tick 1)
+	(goal raiding 0)
+	(up-compare-goal front-size >= 1)
+	(up-compare-goal foes <= 0)
+=>
+	(up-modify-goal sum g:= front-size)
+	(up-modify-goal sum g:+ waiting-archers)
+	(up-modify-goal sum c:* 100)
+	(up-modify-goal half g:= their-army)
+	(up-modify-goal half c:* stay-odds)
+	(up-modify-goal half c:/ 100))
+(defrule
+	(goal tick 1)
+	(goal raiding 0)
+	(up-compare-goal front-size >= 1)
+	(up-compare-goal foes <= 0)
+	(up-compare-goal half g:> sum)
+=>
+	(up-full-reset-search)
+	(up-find-local g: front-a c: 120)
+	(up-find-local g: front-b c: 120)
+	(up-remove-objects search-local object-data-group-flag != front-group)
+	(up-create-group 0 0 c: front-group)
+	(up-modify-group-flag 0 c: front-group)
+	(up-modify-goal half c:/ 100)
+	(up-chat-data-to-self "front: home, their army counts for %d" g: half))
 (defrule
 	(goal tick 1)
 	(up-compare-goal waiting-archers g:>= launch)
