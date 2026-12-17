@@ -18,4 +18,6 @@
 
 ## Result
 
-Without the game, 154 situations: 1910 lost and 2425 killed, against 2124 and 2468. In the game: not played yet.
+Without the game, 154 situations: 1910 lost and 2425 killed, against 2124 and 2468. In the game:
+
+Checked on map 2005, `20261217-145731`: **won at 38:30**, lost in the three batches before. 23 of ours died, none in his fire, against 257 the last time. The first mine stood at 11:04 and the fourth archer at 13:47, against 12:10 and 14:36 (experiment 56). Ten maps next.
