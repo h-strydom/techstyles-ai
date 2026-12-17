@@ -319,12 +319,36 @@
 	(up-remove-objects search-remote object-data-index g:>= max-targets-2))
 (defrule
 	(goal tick 1)
+=>
+	(set-goal charged-2 0))
+(defrule
+	(goal tick 1)
+	(goal charging 1)
+	(goal raiding 0)
+	(up-compare-goal engaged-2 >= 1)
+	(up-compare-goal foes-2 >= 1)
+=>
+	(set-goal charged-2 1))
+(defrule
+	(goal tick 1)
+	(goal charged-2 1)
+	(up-timer-status charge-timer-2 != timer-running)
+	(up-set-target-object search-remote c: 0)
+=>
+	(up-get-point position-object foe-x-2)
+	(up-target-point foe-x-2 action-attack-move -1 stance-aggressive)
+	(disable-timer charge-timer-2)
+	(enable-timer charge-timer-2 5))
+(defrule
+	(goal tick 1)
+	(goal charged-2 0)
 	(up-compare-goal engaged-2 >= 1)
 	(goal refresh-2 0)
 =>
 	(up-remove-objects search-local object-data-target >= 0))
 (defrule
 	(goal tick 1)
+	(goal charged-2 0)
 	(up-compare-goal engaged-2 >= 1)
 	(goal refresh-2 1)
 =>
@@ -335,6 +359,7 @@
 	(up-remove-objects search-local object-data-target == cavalry-archer-class))
 (defrule
 	(goal tick 1)
+	(goal charged-2 0)
 	(up-compare-goal engaged-2 >= 1)
 	(goal refresh-2 1)
 (or	(up-compare-goal foes-2 <= 0)
@@ -344,17 +369,20 @@
 (defrule
 	(goal tick 1)
 	(goal kiting 1)
+	(goal charged-2 0)
 	(up-compare-goal engaged-2 >= 1)
 	(up-compare-goal melee-front-2 >= 1)
 =>
 	(up-remove-objects search-local object-data-next-attack > 300))
 (defrule
 	(goal tick 1)
+	(goal charged-2 0)
 	(up-compare-goal engaged-2 >= 1)
 =>
 	(up-get-search-state local-total))
 (defrule
 	(goal tick 1)
+	(goal charged-2 0)
 	(up-compare-goal engaged-2 >= 1)
 	(up-compare-goal local-total >= 1)
 =>

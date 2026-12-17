@@ -14,3 +14,18 @@ target should be left alone.
 soldiers lost, beyond luck.
 
 ## Result
+
+Batches `20261217-032125` (before) and `20261217-031635` (after), 3 minutes per drill.
+
+| Ten maps | Before | After | Difference, 95% range | Better / worse / same |
+|---|---|---|---|---|
+| Enemy villagers killed | 5.0 | 4.4 | -2.5 to +1.2 | 3 / 5 / 2 |
+| Enemy soldiers killed | 7.1 | 6.7 | -1.2 to +0.3 | 3 / 4 / 3 |
+| Own soldiers lost | 2.5 | 1.6 | -4.5 to +1.2 | 2 / 6 / 2 |
+
+**Verdict: didn't hold.** Repeating the order isn't what keeps them from shooting. The rule stays, because it does no harm and gives
+fewer orders.
+
+**What the recordings do show** (archers against targets without arrow armour, damage per second of aiming): our archers do about
+half of what the built-in AI's do at the same distance, 0.45 to 0.82 against 1.35 at 5 tiles. Most of the time there are five or more on
+one target, and then only the front row reaches it. That's [experiment 20](020-focus.md).

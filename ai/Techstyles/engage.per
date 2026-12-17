@@ -278,10 +278,35 @@
 	(up-set-target-point group-x)
 	(up-clean-search search-remote object-data-distance search-order-asc)
 	(up-remove-objects search-remote object-data-index g:>= max-targets))
+; Two ways to fight soldiers. Charge: everyone attacks towards the nearest enemy and picks whoever is closest. Or (charge 0) a few
+; targets for the whole group, nearest first (experiment 20).
+(defrule
+	(goal tick 1)
+=>
+	(set-goal charged 0))
+(defrule
+	(goal tick 1)
+	(goal charging 1)
+	(goal raiding 0)
+	(up-compare-goal engaged >= 1)
+	(up-compare-goal foes >= 1)
+=>
+	(set-goal charged 1))
+(defrule
+	(goal tick 1)
+	(goal charged 1)
+	(up-timer-status charge-timer != timer-running)
+	(up-set-target-object search-remote c: 0)
+=>
+	(up-get-point position-object foe-x)
+	(up-target-point foe-x action-attack-move -1 stance-aggressive)
+	(disable-timer charge-timer)
+	(enable-timer charge-timer 5))
 ; Whoever has a target keeps it. The same order again makes them start over: they stop, and never get in range. 14 archers
 ; stood one tile too far from two woodcutters for ten seconds, with the order to shoot them once a second.
 (defrule
 	(goal tick 1)
+	(goal charged 0)
 	(up-compare-goal engaged >= 1)
 	(goal refresh 0)
 =>
@@ -289,6 +314,7 @@
 ; At a refresh, whoever shoots at a building gets something better, and whoever shoots at a villager while soldiers are near.
 (defrule
 	(goal tick 1)
+	(goal charged 0)
 	(up-compare-goal engaged >= 1)
 	(goal refresh 1)
 =>
@@ -299,6 +325,7 @@
 	(up-remove-objects search-local object-data-target == cavalry-archer-class))
 (defrule
 	(goal tick 1)
+	(goal charged 0)
 	(up-compare-goal engaged >= 1)
 	(goal refresh 1)
 (or	(up-compare-goal foes <= 0)
@@ -309,17 +336,20 @@
 (defrule
 	(goal tick 1)
 	(goal kiting 1)
+	(goal charged 0)
 	(up-compare-goal engaged >= 1)
 	(up-compare-goal melee-front >= 1)
 =>
 	(up-remove-objects search-local object-data-next-attack > 300))
 (defrule
 	(goal tick 1)
+	(goal charged 0)
 	(up-compare-goal engaged >= 1)
 =>
 	(up-get-search-state local-total))
 (defrule
 	(goal tick 1)
+	(goal charged 0)
 	(up-compare-goal engaged >= 1)
 	(up-compare-goal local-total >= 1)
 =>

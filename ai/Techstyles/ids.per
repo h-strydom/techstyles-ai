@@ -182,6 +182,10 @@
 (defconst wood-x 223)
 (defconst wood-y 224)
 (defconst enemy-skirms 225)
+(defconst charging 226)
+(defconst charged 227)              ; 1: this second the group attacks as a whole
+(defconst foe-x 228)
+(defconst foe-y 229)
 (defconst building-due 183)         ; 1: the opening wants a building we haven't started yet
 (defconst fighters 172)             ; 1 archers, 2 scouts, 3 infantry, 4 knights
 
@@ -204,6 +208,8 @@
 (defconst gather-timer 16)
 (defconst assemble-timer 44)
 (defconst rest-timer 45)
+(defconst charge-timer 46)
+(defconst charge-timer-2 47)
 
 ; Group flags, kept on the units themselves
 (defconst front-group 1)
@@ -273,6 +279,9 @@
 (defconst tower-distance-2 383)
 (defconst camp-tower-2 384)
 (defconst tower-min-2 385)
+(defconst charged-2 386)
+(defconst foe-x-2 387)
+(defconst foe-y-2 388)
 
 ; Splitting up
 (defconst splitting 400)
@@ -329,6 +338,7 @@
 (defconst position-object 12)
 (defconst action-default 0)
 (defconst action-move 1)
+(defconst action-attack-move 19)
 (defconst action-garrison 7)
 (defconst stance-aggressive 0)
 (defconst stance-defensive 1)
