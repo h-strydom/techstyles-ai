@@ -82,3 +82,9 @@ his real gold. Two new faults, both about getting around:
   doesn't know about gates. Lua now places the siege workshop, the market and the university too, and six tiles on both sides of every gate stay free.
 
 Next: 2010 once more with both.
+
+**2010 once more** (20261217-184326): won at 32:06. Closed with no hole, the gates clear, no halves waiting for each other, no time under his town centre.
+What was left: with six to eight soldiers she walked to and fro between his gold and the wood camp behind his town from 15:11 to 20:33, as only twelve
+or more left a guard behind. His miners came back each time, and he reached the Castle Age. Now fewer than eight all stay at his working gold, and from
+eight on four stay there and the rest goes on. Villagers next to his gold count as his gold. In the simulator this makes no difference (45 lost and 162
+killed instead of 46 and 171, his gold work 12669 instead of 12232 seconds), so matches have to show it. Next: 2009 and 2011 to 2013.
