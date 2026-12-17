@@ -7,7 +7,7 @@
 | Artemis | 13.9 | 14.4 | 14.4 | 15.6 | 15.1 | 15.6 | 14.3 |
 | Built-in AI | 15.6 | 15.1 | 15.0 | 15.5 | 17.4 | 18.0 | 18.9 |
 
-Up to 18 minutes it's close, then we fall a fifth behind, with the same number of villagers. By 20 minutes they've spent 900 more.
+Up to 18 minutes it's close. Then we gather 13 to 24% less per villager. By 20 minutes they've spent 900 more.
 
 **Probable cause:** our upgrades waited for food to be left over (150 for the first axe, 225 for the wheelbarrow), and villagers eat every 50.
 In the Castle Age the crossbow never came on map 2006, with food and gold for it in the bank: the ranges were probably always training.
