@@ -21,3 +21,26 @@ pick berries when at least two people are missing there.
 range for villagers doesn't include 0.
 
 ## Result
+
+**Failed: none of the three reaches the pass mark.** Every one has about two more villagers at 16 minutes, not three, and every one has
+fewer soldiers. Ten maps each, AI version `c5a990b`, `*` where the 95% range of the difference with "neither" leaves out 0:
+
+| At 16 minutes | Neither | 7 on food | Click 3 later | Both |
+|---|---|---|---|---|
+| Click | 7:33 | 7:49 * | 8:48 * | 8:46 * |
+| Villagers | 30.7 | 32.8 * | 32.9 * | 32.9 * |
+| Soldiers | 11.8 | 8.8 * | 10.2 * | 9.1 * |
+| Town centre idle after 8:00, seconds | 75 | 19 * | 29 * | 21 * |
+| Resources spent | 4345 | 4282 | 4550 * | 4444 |
+| Batch | `20261217-050740` | `20261217-053129` | `20261217-055519` | `20261217-061910` |
+
+Every map: [data](data/021-feudal-food.csv).
+
+The built-in AI in the same matches: 33 villagers, 8 to 9 soldiers, 4600 to 4700 spent.
+
+- The town centre really did stand still for lack of food, and both changes fix that.
+- Seven on food doesn't earn more, it only moves soldiers into villagers. Clicking later does earn more: 205 resources (55 to 347).
+- The two-map look was too kind: there the version with both had more soldiers than neither. Two maps show whether something works
+  as meant, not whether it's better.
+- Both stay off. Whether the larger economy pays off after 16 minutes is a new question, with its own pass mark:
+  [experiment 22](022-later-click.md).
