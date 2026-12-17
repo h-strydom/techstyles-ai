@@ -578,14 +578,14 @@
 (defrule
 	(goal tick 1)
 	(goal phase 3)
-	(up-compare-goal enemy-skirms >= 5)
+	(up-compare-goal enemy-skirms >= skirms-matter)
 =>
 	(up-modify-goal sum g:= enemy-skirms)
 	(up-modify-goal sum c:* 2))
 (defrule
 	(goal tick 1)
 	(goal phase 3)
-	(up-compare-goal enemy-skirms >= 5)
+	(up-compare-goal enemy-skirms >= skirms-matter)
 	(up-compare-goal sum g:>= enemy-archers)
 	(up-compare-goal want-archers >= 1)
 =>
