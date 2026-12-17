@@ -278,13 +278,33 @@
 	(up-set-target-point group-x)
 	(up-clean-search search-remote object-data-distance search-order-asc)
 	(up-remove-objects search-remote object-data-index g:>= max-targets))
-; Soldiers already fighting finish what they're doing, except at a refresh.
+; Whoever has a target keeps it. The same order again makes them start over: they stop, and never get in range. 14 archers
+; stood one tile too far from two woodcutters for ten seconds, with the order to shoot them once a second.
 (defrule
 	(goal tick 1)
 	(up-compare-goal engaged >= 1)
 	(goal refresh 0)
 =>
-	(up-remove-objects search-local object-data-action == actionid-attack))
+	(up-remove-objects search-local object-data-target >= 0))
+; At a refresh, whoever shoots at a building gets something better, and whoever shoots at a villager while soldiers are near.
+(defrule
+	(goal tick 1)
+	(up-compare-goal engaged >= 1)
+	(goal refresh 1)
+=>
+	(up-remove-objects search-local object-data-target == archery-class)
+	(up-remove-objects search-local object-data-target == infantry-class)
+	(up-remove-objects search-local object-data-target == cavalry-class)
+	(up-remove-objects search-local object-data-target == scout-class)
+	(up-remove-objects search-local object-data-target == cavalry-archer-class))
+(defrule
+	(goal tick 1)
+	(up-compare-goal engaged >= 1)
+	(goal refresh 1)
+(or	(up-compare-goal foes <= 0)
+	(goal raiding 1))
+=>
+	(up-remove-objects search-local object-data-target == villager-class))
 ; With enemies close, whoever is reloading is busy stepping back.
 (defrule
 	(goal tick 1)

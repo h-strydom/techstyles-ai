@@ -30,6 +30,7 @@
 	(up-remove-objects search-local object-data-group-flag == front-group)
 	(up-remove-objects search-local object-data-group-flag == front-group-2)
 	(up-remove-objects search-local object-data-action == actionid-attack)
+	(up-remove-objects search-local object-data-target >= 0)
 	(up-get-search-state local-total))
 (defrule
 	(goal tick 1)

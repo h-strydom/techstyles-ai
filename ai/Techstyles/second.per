@@ -322,7 +322,25 @@
 	(up-compare-goal engaged-2 >= 1)
 	(goal refresh-2 0)
 =>
-	(up-remove-objects search-local object-data-action == actionid-attack))
+	(up-remove-objects search-local object-data-target >= 0))
+(defrule
+	(goal tick 1)
+	(up-compare-goal engaged-2 >= 1)
+	(goal refresh-2 1)
+=>
+	(up-remove-objects search-local object-data-target == archery-class)
+	(up-remove-objects search-local object-data-target == infantry-class)
+	(up-remove-objects search-local object-data-target == cavalry-class)
+	(up-remove-objects search-local object-data-target == scout-class)
+	(up-remove-objects search-local object-data-target == cavalry-archer-class))
+(defrule
+	(goal tick 1)
+	(up-compare-goal engaged-2 >= 1)
+	(goal refresh-2 1)
+(or	(up-compare-goal foes-2 <= 0)
+	(goal raiding 1))
+=>
+	(up-remove-objects search-local object-data-target == villager-class))
 (defrule
 	(goal tick 1)
 	(goal kiting 1)
