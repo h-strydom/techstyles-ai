@@ -180,6 +180,15 @@
 	(up-modify-goal sum g:= villagers)
 	(up-modify-goal sum c:/ 8)
 	(up-modify-goal wood-wanted g:+ sum))
+; Skirmishers cost no gold: three miners are enough for upgrades and the next age.
+(defrule
+	(goal tick 1)
+	(goal rush-on 1)
+	(goal their-ranges 1)
+	(goal phase 3)
+	(goal counter 1)
+=>
+	(up-modify-goal gold-wanted c:min 3))
 ; A rush spends everything: food in the bank means too many people farm. Archers want gold first, skirmishers wood.
 (defrule
 	(goal tick 1)

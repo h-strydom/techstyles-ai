@@ -75,3 +75,12 @@
 	(goal tick 1)
 =>
 	(up-modify-sn sn-number-tasked-units g:= shots))
+; Lua leads them: then no soldier here belongs to a group, so none of the rules about groups has anyone to order about.
+(defrule
+	(goal tick 1)
+	(goal soldiers-lua 1)
+=>
+	(set-goal front-a no-class)
+	(set-goal front-b no-class)
+	(set-goal launch 9999)
+	(set-goal holding 0))

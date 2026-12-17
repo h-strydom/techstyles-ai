@@ -78,6 +78,41 @@
 	(set-goal want-archers 80)
 	(set-goal want-skirms 0)
 	(set-goal want-spears 0))
+; He has an archery range? Then skirmishers are coming for our archers: four archers, and after those skirmishers of our own. No range: only archers.
+(defrule
+	(goal tick 1)
+	(goal rush-on 1)
+	(goal their-ranges 0)
+=>
+	(up-full-reset-search)
+	(up-find-remote c: archery-range c: 1)
+	(up-get-search-state local-total))
+(defrule
+	(goal tick 1)
+	(goal rush-on 1)
+	(goal their-ranges 0)
+	(up-compare-goal remote-total >= 1)
+=>
+	(set-goal their-ranges 1)
+	(up-chat-data-to-self "rush: he has an archery range, seen at %d" g: now))
+(defrule
+	(goal tick 1)
+	(goal rush-on 1)
+	(goal fighters 1)
+	(goal their-ranges 1)
+	(up-compare-goal phase >= 3)
+	(up-compare-goal enemy-knights <= 1)
+=>
+	(set-goal want-archers 4)
+	(up-modify-goal want-skirms c:max 40))
+(defrule
+	(goal tick 1)
+	(goal rush-on 1)
+	(goal their-ranges 1)
+	(unit-type-count-total archer-line >= 4)
+	(up-compare-goal enemy-knights <= 1)
+=>
+	(set-goal counter 1))
 ; Wood for another range, and the ranges she has can't spend it: one more, up to six.
 (defrule
 	(goal tick 1)
