@@ -789,7 +789,7 @@
 (defrule
 	(up-compare-goal walls >= 1)
 	(up-compare-goal now >= 60)
-	(housing-headroom < 6) ; one more than without walls: the walk is longer
+	(housing-headroom < 5)
 (or	(up-compare-goal phase != 2)
 	(building-type-count-total barracks >= 1))
 	(population-headroom > 0)
