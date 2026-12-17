@@ -16,3 +16,5 @@ around on average. She clicks for the Feudal Age around 7:20, a minute and a hal
 
 Checked on map 2006, `20261217-135830`, won at 32:06: the first range finished at 10:32 instead of 11:31, ordered the second she reached the Feudal Age. The fourth archer came at 14:27 instead of 13:53. The mine was only ordered at 11:10, because a second
 lumber camp took the wood at 10:48. Since then the first mine goes before the second lumber camp (that part is in the harness). Ten maps next.
+
+In the ten maps of `20261217-140333` (still without the rule that keeps wood for the mine): range between 10:18 and 11:05, mine between 10:46 and 13:27, fourth archer between 13:53 and 15:27. That's later than before the change, so this part of the pass mark **failed**. The rule that keeps the wood for the first mine plays next.
