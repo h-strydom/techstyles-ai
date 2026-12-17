@@ -108,3 +108,4 @@ Artemis defends; when one gets better, the other has to catch up.
 | [26](026-skirmishers-last.md) | Do archers win more when they leave skirmishers for last? | No difference. Off. They hardly shoot: see 28 |
 | [27](027-everything-together.md) | Do 23 to 25 together win more full matches? | Being played |
 | [28](028-no-pulling-back.md) | Should archers ever pull back from archers? | Planned |
+| [29](029-pivot.md) | Attacked by a larger army: should everything go into the right soldiers until it's pushed back? | Built, waiting for matches |

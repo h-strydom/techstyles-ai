@@ -1,0 +1,105 @@
+; Under pressure: the enemy's army is larger than ours. Then the army comes first: soldiers that beat theirs, more ranges to train them, and
+; people on wood to pay for it. No saving for the Castle Age, no second town centre, until they're pushed back (experiment 29).
+; Loaded after fighters.per, so it has the last word over openings.per.
+
+; Are skirmishers half of what they shoot with? Then archers are the wrong answer, whatever the opening.
+(defrule
+	(goal tick 1)
+=>
+	(set-goal counter 0)
+	(up-modify-goal sum g:= enemy-skirms)
+	(up-modify-goal sum c:* 2))
+(defrule
+	(goal tick 1)
+	(goal pivoting 1)
+	(up-compare-goal phase >= 3)
+	(up-compare-goal enemy-skirms >= skirms-matter)
+	(up-compare-goal sum g:>= enemy-archers)
+	(up-compare-goal want-archers >= 1)
+=>
+	(set-goal counter 1)
+	(set-goal want-archers 0)
+	(up-modify-goal want-skirms c:max 40))
+
+; Skirmishers hit archers hard, and other skirmishers hardly at all. So they count for more the more of ours are archers.
+(defrule
+	(goal tick 1)
+=>
+	(up-get-fact unit-type-count archer-line our-archers)
+	(up-get-fact military-population 0 our-army)
+	(up-modify-goal our-army c:- 1)
+	(up-modify-goal our-army c:max 0)
+	(up-modify-goal our-army c:* 100))
+(defrule
+	(goal tick 1)
+	(goal pivoting 1)
+	(goal fighters 1)
+	(up-compare-goal shooters >= 1)
+=>
+	(up-modify-goal skirm-weight c:- 100)
+	(up-modify-goal skirm-weight g:* our-archers)
+	(up-modify-goal skirm-weight g:/ shooters)
+	(up-modify-goal skirm-weight c:max 0)
+	(up-modify-goal skirm-weight c:min 80)
+	(up-modify-goal skirm-weight c:+ 100))
+
+; It starts when their army is larger, and it's over when ours is a third larger than theirs. their-army is in group.per.
+(defrule
+	(goal tick 1)
+	(goal pivoting 1)
+	(goal pressed 0)
+	(up-compare-goal phase >= 3)
+	(up-compare-goal their-army >= 500)
+	(up-compare-goal their-army g:> our-army)
+=>
+	(set-goal pressed 1)
+	(up-modify-goal sum g:= their-army)
+	(up-modify-goal sum c:/ 100)
+	(up-chat-data-to-self "pivot: army first, theirs counts for %d" g: sum))
+(defrule
+	(goal tick 1)
+=>
+	(up-modify-goal sum g:= their-army)
+	(up-modify-goal sum c:* 4)
+	(up-modify-goal sum c:/ 3))
+(defrule
+	(goal tick 1)
+	(goal pressed 1)
+	(up-compare-goal our-army g:>= sum)
+=>
+	(set-goal pressed 0)
+	(up-modify-goal sum g:= our-army)
+	(up-modify-goal sum c:/ 100)
+	(up-chat-data-to-self "pivot: over, we have %d" g: sum))
+
+; A third range at 28 villagers, a fourth at 36. The soldiers the ranges can already train come first, a range only waits for wood.
+(defrule
+	(goal tick 1)
+	(goal pressed 1)
+=>
+	(set-goal saving 0)
+	(set-goal want-town-centers 1)
+	(up-modify-goal want-farms c:min 24))
+(defrule
+	(goal tick 1)
+	(goal pressed 1)
+	(up-compare-goal want-ranges >= 1)
+	(up-compare-goal villagers >= 28)
+=>
+	(up-modify-goal want-ranges c:max 3))
+(defrule
+	(goal tick 1)
+	(goal pressed 1)
+	(up-compare-goal want-ranges >= 1)
+	(up-compare-goal villagers >= 36)
+=>
+	(up-modify-goal want-ranges c:max 4))
+; More in the bank than the army can use: the Castle Age after all. That doesn't take a soldier away.
+(defrule
+	(goal tick 1)
+	(goal pressed 1)
+	(goal phase 3)
+	(food-amount >= 900)
+	(gold-amount >= 250)
+=>
+	(set-goal saving 1))

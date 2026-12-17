@@ -137,6 +137,33 @@
 	(gold-amount < 300)
 =>
 	(up-modify-goal gold-wanted c:min 4))
+; Under pressure the army pays with wood: at least 42 in 100 cut it, and against skirmishers, whose answer costs no gold, only one in ten mines.
+(defrule
+	(goal tick 1)
+	(goal pressed 1)
+	(goal counter 1)
+=>
+	(up-modify-goal sum g:= villagers)
+	(up-modify-goal sum c:/ 10)
+	(up-modify-goal gold-wanted g:min sum))
+(defrule
+	(goal tick 1)
+	(goal pressed 1)
+=>
+	(up-modify-goal sum g:= villagers)
+	(up-modify-goal sum c:* 42)
+	(up-modify-goal sum c:/ 100)
+	(up-modify-goal wood-wanted g:max sum))
+; Food piling up while the wood is gone.
+(defrule
+	(goal tick 1)
+	(goal pressed 1)
+	(food-amount >= 300)
+	(wood-amount < 150)
+=>
+	(up-modify-goal sum g:= villagers)
+	(up-modify-goal sum c:/ 8)
+	(up-modify-goal wood-wanted g:+ sum))
 ; Gold lying around while the wood is gone: nobody gets an archer or a farm that way.
 (defrule
 	(goal tick 1)
