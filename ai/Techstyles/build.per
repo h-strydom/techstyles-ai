@@ -244,14 +244,16 @@
 	(can-research ri-wheel-barrow)
 =>
 	(research ri-wheel-barrow))
-; A range that's always training never gets to its upgrade: no new archers until it has started.
+; A range that's always training never gets to its upgrade: no new archers until it has started. It counted skirmishers as archers, so with six
+; skirmishers and no archer she bought the crossbow. And it waited for 130 wood, which 40 wanted skirmishers never left: the elite skirmisher
+; came ten minutes after theirs, or never (experiment 38).
 (defrule
 	(goal tick 1)
 	(goal upgrades-first 1)
 	(goal saving 0)
 	(current-age >= castle-age)
 	(up-research-status c: ri-crossbow == research-available)
-	(up-compare-goal shooters >= 6)
+	(unit-type-count archer-line >= 6)
 	(food-amount >= 175)
 	(gold-amount >= 45)
 =>
@@ -263,7 +265,6 @@
 	(current-age >= castle-age)
 	(up-research-status c: ri-elite-skirmisher == research-available)
 	(unit-type-count skirmisher-line >= 6)
-	(wood-amount >= 130)
 	(gold-amount >= 100)
 =>
 	(set-goal range-kept 1))
@@ -278,7 +279,7 @@
 	(set-goal range-kept 2))
 (defrule
 	(goal range-kept 1)
-	(up-compare-goal shooters >= 6)
+	(unit-type-count archer-line >= 6)
 	(can-research ri-crossbow)
 =>
 	(research ri-crossbow))
@@ -488,7 +489,7 @@
 (defrule
 	(goal saving 0)
 	(current-age >= castle-age)
-	(up-compare-goal shooters >= 6)
+	(unit-type-count archer-line >= 6)
 	(can-research ri-crossbow)
 =>
 	(research ri-crossbow))

@@ -209,8 +209,23 @@
 	(up-modify-group-flag 0 c: front-group)
 	(up-modify-goal half c:/ 100)
 	(up-chat-data-to-self "front: home, their army counts for %d" g: half))
+; An age behind: home, and nobody leaves (experiment 38).
 (defrule
 	(goal tick 1)
+	(goal behind 1)
+	(up-compare-goal front-size >= 1)
+	(up-compare-goal foes <= 0)
+=>
+	(up-full-reset-search)
+	(up-find-local g: front-a c: 120)
+	(up-find-local g: front-b c: 120)
+	(up-remove-objects search-local object-data-group-flag != front-group)
+	(up-create-group 0 0 c: front-group)
+	(up-modify-group-flag 0 c: front-group)
+	(up-chat-data-to-self "front: home, an age behind, with %d" g: front-size))
+(defrule
+	(goal tick 1)
+	(goal behind 0)
 	(up-compare-goal waiting-archers g:>= launch)
 	(up-compare-goal raiders <= 0)
 =>

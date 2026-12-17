@@ -117,3 +117,4 @@ Artemis defends; when one gets better, the other has to catch up.
 | [35](035-mangonels.md) | Can archers step aside from a mangonel's shot? | First drill: she sees the shot, but stepping aside didn't help |
 | [36](036-escort.md) | Spearmen as bodyguards for the archers? | Built, drill first |
 | [37](037-easy-kills.md) | Villagers in the open: shoot them in passing? | Built, waiting for matches |
+| [38](038-catch-up.md) | He is an age ahead: stay home and catch up? | Being checked |

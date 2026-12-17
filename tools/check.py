@@ -106,6 +106,14 @@ def check(main: Path) -> list[str]:
                         problems.append(f"{path.name}:{line}: {word} isn't defined")
                     elif (word.startswith(OWN) or word.endswith("-class")) and word not in defined:
                         problems.append(f"{path.name}:{line}: {word} needs a defconst")
+    owners = {}
+    for path, forms in files.items():
+        for part in (n for form in forms if isinstance(form, list) for n in walk(form)):
+            if part[1:2] in (["set-goal"], ["up-modify-goal"]) and isinstance(part[2], str):
+                number = defined.get(part[2], part[2])
+                if owners.setdefault(number, part[2]) != part[2]:
+                    problems.append(f"{path.name}:{part[0]}: {part[2]} and {owners[number]} are both goal {number}")
+                    owners[number] = part[2]
     return problems
 
 

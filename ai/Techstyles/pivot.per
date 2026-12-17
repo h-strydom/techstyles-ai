@@ -219,3 +219,43 @@
 	(goal finishing 1)))
 =>
 	(set-goal gold-only 1))
+
+; --- They're in the Castle Age and we aren't: their soldiers are upgraded, so nobody leaves home until we are too. Gold that skirmishers have no
+; use for pays for it (experiment 38) ----------------------------------------------------------------------------------
+(defrule
+	(goal tick 1)
+=>
+	(set-goal behind 0))
+(defrule
+	(goal tick 1)
+	(goal catching 1)
+	(current-age == feudal-age)
+	(players-current-age any-enemy >= castle-age)
+=>
+	(set-goal behind 1)
+	(set-goal want-town-centers 1))
+(defrule
+	(goal tick 1)
+	(goal behind 1)
+	(goal phase 3)
+	(up-compare-goal raiders < 4)
+=>
+	(set-goal saving 1))
+(defrule
+	(goal tick 1)
+	(goal catching 1)
+	(goal pressed 1)
+	(goal counter 1)
+	(goal phase 3)
+	(gold-amount >= 300)
+	(up-compare-goal villagers g:>= castle-at)
+	(up-compare-goal raiders <= 2)
+=>
+	(set-goal saving 1))
+(defrule
+	(goal tick 1)
+	(goal behind 1)
+	(goal behind-told 0)
+=>
+	(set-goal behind-told 1)
+	(up-chat-data-to-self "behind: they're in the Castle Age, stay home with %d villagers" g: villagers))

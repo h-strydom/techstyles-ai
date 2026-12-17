@@ -19,3 +19,6 @@ or a tower or town centre within 16. With nobody out there, five or more archers
 No more soldiers lost under a town centre or tower.
 
 ## Result
+
+**First look: little chance to.** Version `09a310a`, villagers killed 3 and 2. On map 2009 the largest clump had free villagers in reach for 49 seconds and aimed at nobody for 12 of them. On map
+2013 that was 302 seconds and 156, so there it still happens half of the time. To look into.

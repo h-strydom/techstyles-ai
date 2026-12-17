@@ -13,3 +13,5 @@ town centre, not to his wood and mills. Never in reach of a town centre or tower
 trained. Ten maps.
 
 ## Result
+
+**First look: she never got there.** Version `09a310a`: on map 2009 at most 3 soldiers near his gold, on map 2013 none, because the group kept losing on the way. Says nothing about the rule.
