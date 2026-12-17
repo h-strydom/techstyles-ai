@@ -43,6 +43,14 @@
 	(up-modify-goal stone-wanted g:= villagers)
 	(up-modify-goal stone-wanted g:* share-stone)
 	(up-modify-goal stone-wanted c:/ 100))
+; The three who build the barracks come back to the wood by themselves. Nobody takes their place there.
+(defrule
+	(goal tick 1)
+	(goal phase 2)
+	(building-type-count barracks < 1)
+=>
+	(up-modify-goal wood-wanted c:- 3)
+	(up-modify-goal wood-wanted c:max 4))
 ; Until the first Feudal building stands, as many on wood as during the click.
 (defrule
 	(goal tick 1)
