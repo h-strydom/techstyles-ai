@@ -101,6 +101,24 @@
 	(up-modify-goal gold-wanted c:min 1))
 (defrule
 	(goal tick 1)
+	(goal phase 3)
+	(goal saving 1)
+	(gold-amount >= 200)
+	(gold-amount < 300)
+=>
+	(up-modify-goal gold-wanted c:min 4))
+; Gold lying around while the wood is gone: nobody gets an archer or a farm that way.
+(defrule
+	(goal tick 1)
+	(up-compare-goal phase >= 3)
+	(wood-amount < 60)
+	(gold-amount >= 150)
+	(up-compare-goal gold-wanted >= 6)
+=>
+	(up-modify-goal gold-wanted c:- 4)
+	(up-modify-goal wood-wanted c:+ 4))
+(defrule
+	(goal tick 1)
 	(up-compare-goal phase >= 3)
 	(gold-amount >= 700)
 =>

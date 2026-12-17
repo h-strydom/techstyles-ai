@@ -522,11 +522,13 @@
 	(set-goal fighters 1))
 
 ; --- Saving up --------------------------------------------------------------------------------------------------------
+; A raid stops it, but not halfway: otherwise an enemy who stays around keeps her in the Feudal Age, with 1500 food in the bank.
 (defrule
 	(goal tick 1)
 	(goal phase 3)
 	(up-compare-goal villagers g:>= castle-at)
-	(up-compare-goal raiders < 4)
+(or	(up-compare-goal raiders < 4)
+	(food-amount >= 400))
 =>
 	(set-goal saving 1))
 
