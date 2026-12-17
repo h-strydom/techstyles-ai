@@ -27,4 +27,15 @@ Without the game, 90 situations with the map's real hills (`army_sweep.py`), hal
 | hills and retreats | 556 | 1626 | 864 | 93 |
 | **and gathering at home** | 560 | 1669 | 804 | 84 |
 
-Small gains. With archers only, as the simulation did first, gathering at home made no difference. In the game: not played yet.
+Small gains. With archers only, as the simulation did first, gathering at home made no difference. 
+
+In the game, `20261217-120843`: **won, by the user's verdict; the file says otherwise.** The match ended at 39:12 without a declared winner, probably because it was quit, and the runner then writes player 2. At that moment we had 129
+population and 61 shooters, he had 21 villagers and no soldiers. This doesn't count as an official win.
+
+| Pass mark | |
+|---|---|
+| Second boar before 5:15 | Failed: the lure only began around 5:18 |
+| No more than two on the barracks | Passed: one |
+| No retreat through his group, no fight from lower ground | Not measured |
+
+Two rams brought his town centre down at 34:11, the first time in a match. 30 soldiers lost, 14 of them in reach of a town centre or tower; eight in half a minute (experiment 52).
