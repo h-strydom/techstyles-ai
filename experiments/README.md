@@ -115,3 +115,4 @@ Artemis defends; when one gets better, the other has to catch up.
 | [33](033-finish.md) | His army is gone: how does she end it? | Being checked |
 | [34](034-deny-gold.md) | Does standing on his gold stop the knights and archers? | Built, waiting for matches |
 | [35](035-mangonels.md) | Can archers step aside from a mangonel's shot? | Planned, drill first |
+| [36](036-escort.md) | Spearmen as bodyguards for the archers? | Built, drill first |

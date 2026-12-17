@@ -1,0 +1,78 @@
+; Spearmen are bodyguards: whoever rides up to us is theirs, wherever that is, and with nobody riding up they walk along with the archers.
+; They only used to defend the surroundings of the town centre, and stood six tiles from knights who cut down the archers (experiment 36).
+; Loaded after engage.per, so these orders win. A party that consists of foot soldiers itself doesn't need them.
+(defrule
+	(true)
+=>
+	(set-goal spears 0)
+	(set-goal riders 0))
+(defrule
+	(goal tick 1)
+	(goal escorting 1)
+	(goal fighters 1)
+	(unit-type-count spearman-line >= 1)
+=>
+	(up-full-reset-search)
+	(up-set-target-point army-x)
+	(up-find-local c: spearman-line c: 40)
+	(up-clean-search search-local object-data-distance search-order-asc)
+	(up-get-search-state local-total)
+	(up-modify-goal spears g:= local-total)
+	(up-modify-goal half g:= local-total)
+	(up-modify-goal half c:/ 2))
+(defrule
+	(goal tick 1)
+	(up-compare-goal spears >= 1)
+	(up-set-target-object search-local g: half)
+=>
+	(up-get-point position-object spear-x)
+	(up-find-remote c: cavalry-class c: 40)
+	(up-find-remote c: scout-class c: 40)
+	(up-set-target-point enemy-x)
+	(up-remove-objects search-remote object-data-distance < 12)
+	(up-set-target-point spear-x)
+	(up-remove-objects search-remote object-data-distance > 16)
+	(up-clean-search search-remote object-data-distance search-order-asc)
+	(up-remove-objects search-remote object-data-index >= 3)
+	(up-get-search-state local-total)
+	(up-modify-goal riders g:= remote-total))
+; Riders close by: at them, three at most at a time. Whoever already has one keeps them.
+(defrule
+	(goal tick 1)
+	(up-compare-goal spears >= 1)
+	(up-compare-goal riders >= 1)
+=>
+	(up-remove-objects search-local object-data-target == cavalry-class)
+	(up-remove-objects search-local object-data-target == scout-class)
+	(up-get-search-state local-total))
+(defrule
+	(goal tick 1)
+	(up-compare-goal spears >= 1)
+	(up-compare-goal riders >= 1)
+	(up-compare-goal local-total >= 1)
+=>
+	(up-target-objects 0 action-default -1 stance-aggressive))
+; Nobody riding up, but he has riders: along with the group, so they're there when it happens.
+(defrule
+	(goal tick 1)
+	(up-compare-goal spears >= 1)
+	(up-compare-goal riders <= 0)
+	(up-compare-goal front-size >= 4)
+	(up-compare-goal raiders <= 0)
+(or	(up-compare-goal enemy-knights >= 1)
+	(up-compare-goal enemy-scouts >= 3))
+=>
+	(up-set-target-point group-x)
+	(up-remove-objects search-local object-data-distance <= 4)
+	(up-get-search-state local-total))
+(defrule
+	(goal tick 1)
+	(up-compare-goal spears >= 1)
+	(up-compare-goal riders <= 0)
+	(up-compare-goal front-size >= 4)
+	(up-compare-goal raiders <= 0)
+(or	(up-compare-goal enemy-knights >= 1)
+	(up-compare-goal enemy-scouts >= 3))
+	(up-compare-goal local-total >= 1)
+=>
+	(up-target-point group-x action-move -1 stance-defensive))
