@@ -89,6 +89,10 @@ gold is short the trash carries the army, and what the enemy makes shifts the mi
 Done when, from 30:00 on, less than 500 of each resource lies around on average, the Imperial Age comes before 42:00 in a long game, and she
 doesn't lose a long game against PromiDE with more villagers than he has.
 
+**2026-12-17, on to the others.** The user, after watching her win map after map: the archer rush is consistent enough to build the other openings, as the
+games she loses are lost because she has nothing after the rush. So the 9 of 10 marks are measured for all ten openings at the end, not before the next
+one begins. Each new opening still gets its one or two matches to look at first.
+
 **Then a person tries to break them.** When the ten are done, the user plays against them, looking for ways to abuse
 them. Each way becomes a test first. Then we tweak until it passes, and it stays in the suite.
 
