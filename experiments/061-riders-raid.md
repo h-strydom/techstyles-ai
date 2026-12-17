@@ -94,7 +94,7 @@ they arrive before he has an answer.
 ## Match 7: won at 37:54
 
 Map 2013, 20261217-195851. The same raid, and the archer rush's army after it: the first range at 17:21, thirteen shooters out at 22:31, his first army beaten at 24:46, the Castle Age around
-29:00, rams at 31:43. At the end 69 villagers and 54 soldiers against 50 and 2. From 21:00 on she lost 31 soldiers or so and killed more than a hundred soldiers and
+29:00, rams at 31:43. At the end 69 villagers and 54 soldiers against 50 and 2. From 21:00 on she lost 26 soldiers and killed more than a hundred soldiers and
 villagers.
 
 The raid itself is still weak: four scouts died for five villagers by 20:00, below the mark of two for one. It's one win on the map all of this was tuned on. Next: maps it has never seen.
