@@ -14,11 +14,15 @@
 =>
 	(build farm))
 ; The berries are nearly gone: farms first, one at a time while there are bushes left, three at a time after that, until everyone
-; who should gather food has one. Otherwise the town centre stands still from the moment the last bush is empty.
+; who should gather food has one. But not before the first range or stable, nor while gold for archers is waiting for wood. Otherwise the town centre stands still from the moment the last bush is empty.
 (defrule
 	(goal phase 3)
 	(up-compare-goal food-min >= 1)
 	(up-compare-goal bushes <= 4)
+(or	(building-type-count-total archery-range >= 1)
+	(building-type-count-total stable >= 1))
+(or	(gold-amount < 150)
+	(food-amount < 60))
 	(idle-farm-count < 2)
 (or	(up-pending-objects c: farm < 1)
 (and	(up-compare-goal bushes <= 1)
