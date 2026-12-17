@@ -21,3 +21,16 @@
 Without the game, 154 situations: 1910 lost and 2425 killed, against 2124 and 2468. In the game:
 
 Checked on map 2005, `20261217-145731`: **won at 38:30**, lost in the three batches before. 23 of ours died, none in his fire, against 257 the last time. The first mine stood at 11:04 and the fourth archer at 13:47, against 12:10 and 14:36 (experiment 56). Ten maps next.
+
+Ten maps, `20261217-150236`, stopped after five: **failed.** Two wins (2006 at 42:25, 2008 at 46:05), one loss (2004 at 52:00) and two matches without a winner after 60 minutes. The version before won four of the same five, and faster.
+
+| Until 23:00, average of the five maps | Version before (`140333`) | This one |
+|---|---|---|
+| Soldiers made | 29.0 | 32.2 |
+| Soldiers lost | 7.2 | 18.0 |
+| His soldiers killed | 13.6 | 16.8 |
+
+The economy got a little better, the fights worse. On map 2004, 21:46, seven of ours turned round on ten skirmishers while four others stood ten tiles further on. First the seven lost, then the four. The simulation preferred this rule, but nobody waits further on in it: for this
+question it's no use.
+
+**Changed:** breaking off is at 0.9 again. She only turns round at 0.85 or better, and with fewer than three of ours within 30 tiles outside the group. Everything else of this experiment stays. The simulation calls this worse (2144 lost against 1910), so the ten maps decide.
