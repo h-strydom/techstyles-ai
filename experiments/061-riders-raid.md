@@ -98,3 +98,17 @@ Map 2013, 20261217-195851. The same raid, and the archer rush's army after it: t
 villagers.
 
 The raid itself is still weak: four scouts died for five villagers by 20:00, below the mark of two for one. It's one win on the map all of this was tuned on. Next: maps it has never seen.
+
+## Match 8: two maps it has never seen, no wins
+
+20261217-200817, AI 245b0ea, without the late army.
+
+- **2014: undecided at 60:00.** 100 villagers and 59 soldiers against 111 and 9. Ahead from 25:00 on, and never a ram before 57:26: the rule waited until he had next to no army, and his
+  skirmishers kept coming. At 58:00 there were 7,800 wood and 5,100 food in the bank, and she was training archers into his skirmishers. No Imperial Age.
+- **2015: lost at 49:02.** No mining camp until 28:54, because none was built while two or more of his soldiers were in our base, and they were there from 14:00 on. So no more than
+  a handful of archers, no upgrades, and skirmishers that died at home a few at a time.
+
+Neither has to do with the raid, so the changes hold for every opening: a mining camp at another gold when his soldiers stand on the first; rams once her army is half as large again as
+his; skirmishers from wood and food that nobody asks for; the late army on (experiment 60). The same two maps play again.
+
+**The win on 2013 was partly luck of the map.** One map is for looking, not for judging.

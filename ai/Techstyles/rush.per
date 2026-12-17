@@ -171,6 +171,35 @@
 	(up-modify-goal sum c:min 6)
 	(up-modify-goal want-ranges g:max sum))
 
+; Ahead by half is enough for rams. They waited until he had no army at all: on map 2014 she was ahead from 25:00 to 60:00, and his skirmishers
+; kept coming (experiment 61).
+(defrule
+	(goal tick 1)
+=>
+	(up-modify-goal sum g:= their-army)
+	(up-modify-goal sum c:* 3)
+	(up-modify-goal sum c:/ 2))
+(defrule
+	(goal tick 1)
+	(goal rush-on 1)
+	(up-compare-goal phase >= 5)
+	(up-compare-goal our-army >= 2000)
+	(up-compare-goal sum g:<= our-army)
+	(up-compare-goal raiders <= 2)
+=>
+	(set-goal want-workshops 1)
+	(up-modify-goal want-rams c:max 4))
+; Food and wood nobody asks for: skirmishers. There were 7,800 wood and 5,000 food at 58:00 on that map.
+(defrule
+	(goal tick 1)
+	(goal rush-on 1)
+	(up-compare-goal phase >= 5)
+	(wood-amount >= 900)
+	(food-amount >= 700)
+=>
+	(up-modify-goal want-skirms c:max 40)
+	(up-modify-goal want-ranges c:max 4))
+
 ; --- The moment he's in the Castle Age: two minutes in which everybody goes ---------------------------------------------
 (defrule
 	(goal tick 1)

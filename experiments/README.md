@@ -140,6 +140,6 @@ Artemis defends; when one gets better, the other has to catch up.
 | [58](058-no-long-walks-home.md) | No long walks home | **Failed**: two wins of five. Turning round too early lost twice as many soldiers; the stricter rule: one of three. Taken out again |
 | [59](059-houses-are-the-wall.md) | Houses and production are the wall | On recordings: 32 palisades left to close at 18:00 instead of 52. Plays next |
 | [60](060-an-army-to-lean-on.md) | An army to lean on when the opening does not win: one unit paid in gold, two that cost none | Written, plays after 59 |
-| [61](061-riders-raid.md) | Scout rush: can a few riders live off villagers? | Being checked |
-| [62](062-men-at-arms.md) | Do three men-at-arms buy time for the archers? | Written, plays after 61 |
+| [61](061-riders-raid.md) | Scout rush: riders that raid | Won 1 of 3 with the archer rush's army behind it; mining and rams fixed since, 2014 and 2015 play again |
+| [62](062-men-at-arms.md) | Men-at-arms into archers | Won its first match, 2014 and 2015 next |
 | [63](063-fast-castle.md) | Fast castle: into a boom, and into knights | Written, plays next |
