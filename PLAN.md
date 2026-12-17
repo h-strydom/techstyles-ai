@@ -119,6 +119,8 @@ noted here, and a match lost to it alone doesn't hold up an opening. What every 
 out of town centre fire, going to the right place.
 
 - Mangonels: dodge the shot, spread out, or run right up to them (34 skirmishers lost in one minute on map 2004).
+- Mangonels with villagers repairing them: running up to one works, but not while it's being repaired (the user, watching). She runs up with seven shooters to each mangonel and only counts his
+  soldiers, not the villagers next to it. To try: kill the repairers first, they have 25 to 40 hit points and no armour against arrows, or stay away when there are too many of them.
 - Siege again: a group of 26 shooters shrank to eight in 25 seconds against eleven soldiers at 37:00 on map 2013 (20261217-211331); he had two siege weapons then.
 - Knights against archers: 12 to 16 of them beat her shooters on map 2008, and 24 archers died to eleven in one minute on map 2014 (20261217-204815): she had counted six.
 
