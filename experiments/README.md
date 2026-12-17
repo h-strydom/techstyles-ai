@@ -132,3 +132,4 @@ Artemis defends; when one gets better, the other has to catch up.
 | [50](050-hills-and-retreats.md) | Hills, retreats, and the boar nobody fetched | Small gains without the game; not played yet |
 | [51](051-six-on-the-berries.md) | Six on the berries after the click | Not played yet |
 | [52](052-chasing-and-animals.md) | Chasing into his town centre, and wild animals | Fewer losses without the game; not played yet |
+| [53](053-heatmap.md) | Where the army stands: a heatmap | He works less without the game, not less at gold; not played yet |
