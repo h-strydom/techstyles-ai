@@ -3,7 +3,7 @@
 **Question.** Does she use her resources in a long game when there's a fixed army to aim for?
 
 **Idea.** One unit paid in gold, the unique unit by default, and two that cost none: skirmishers always, and beside them hussars when the
-civilization has every upgrade for them, spearmen up to halberdiers otherwise. `late.per`, switched on by `late-army 1`. It starts in the Castle Age
+civilization has every upgrade for them (19 do), spearmen up to halberdiers otherwise. `late.per`, switched on by `late-army 1`. It starts in the Castle Age
 with 45 villagers: a castle first, then food and gold are kept for the Imperial Age from 60 villagers on, unless the enemy's army is larger.
 
 **Passes when**, in games that go past 30:00:

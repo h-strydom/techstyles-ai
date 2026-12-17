@@ -10,17 +10,164 @@
 	(set-goal late-trash 0)
 	(disable-self))
 
-; Hussars only with every upgrade. The game says `disabled` for what the civilization never gets.
-
+; Hussars only for a civilization that gets every upgrade for them: hussar, bloodlines, husbandry, blast furnace and plate barding. Read from the
+; game's data by tools outside this repository; the script can't ask, because `unavailable` also means not yet.
 (defrule
 	(goal tick 1)
 	(goal late 1)
 	(goal late-trash 0)
-	(up-research-status c: ri-hussar != research-disabled)
-	(up-research-status c: ri-bloodlines != research-disabled)
-	(up-research-status c: ri-husbandry != research-disabled)
-	(up-research-status c: ri-blast-furnace != research-disabled)
-	(up-research-status c: ri-plate-barding != research-disabled)
+=>
+	(up-get-fact fact-civilization 0 sum))
+
+(defrule ; Persians
+	(goal tick 1)
+	(goal late 1)
+	(goal late-trash 0)
+	(goal sum 8)
+=>
+	(set-goal late-trash 1)
+	(up-chat-data-to-self "late: hussars, with %d villagers" g: villagers))
+(defrule ; Saracens
+	(goal tick 1)
+	(goal late 1)
+	(goal late-trash 0)
+	(goal sum 9)
+=>
+	(set-goal late-trash 1)
+	(up-chat-data-to-self "late: hussars, with %d villagers" g: villagers))
+(defrule ; Turks
+	(goal tick 1)
+	(goal late 1)
+	(goal late-trash 0)
+	(goal sum 10)
+=>
+	(set-goal late-trash 1)
+	(up-chat-data-to-self "late: hussars, with %d villagers" g: villagers))
+(defrule ; Spanish
+	(goal tick 1)
+	(goal late 1)
+	(goal late-trash 0)
+	(goal sum 14)
+=>
+	(set-goal late-trash 1)
+	(up-chat-data-to-self "late: hussars, with %d villagers" g: villagers))
+(defrule ; Huns
+	(goal tick 1)
+	(goal late 1)
+	(goal late-trash 0)
+	(goal sum 17)
+=>
+	(set-goal late-trash 1)
+	(up-chat-data-to-self "late: hussars, with %d villagers" g: villagers))
+(defrule ; Italians
+	(goal tick 1)
+	(goal late 1)
+	(goal late-trash 0)
+	(goal sum 19)
+=>
+	(set-goal late-trash 1)
+	(up-chat-data-to-self "late: hussars, with %d villagers" g: villagers))
+(defrule ; Hindustanis
+	(goal tick 1)
+	(goal late 1)
+	(goal late-trash 0)
+	(goal sum 20)
+=>
+	(set-goal late-trash 1)
+	(up-chat-data-to-self "late: hussars, with %d villagers" g: villagers))
+(defrule ; Magyars
+	(goal tick 1)
+	(goal late 1)
+	(goal late-trash 0)
+	(goal sum 22)
+=>
+	(set-goal late-trash 1)
+	(up-chat-data-to-self "late: hussars, with %d villagers" g: villagers))
+(defrule ; Slavs
+	(goal tick 1)
+	(goal late 1)
+	(goal late-trash 0)
+	(goal sum 23)
+=>
+	(set-goal late-trash 1)
+	(up-chat-data-to-self "late: hussars, with %d villagers" g: villagers))
+(defrule ; Berbers
+	(goal tick 1)
+	(goal late 1)
+	(goal late-trash 0)
+	(goal sum 27)
+=>
+	(set-goal late-trash 1)
+	(up-chat-data-to-self "late: hussars, with %d villagers" g: villagers))
+(defrule ; Khmer
+	(goal tick 1)
+	(goal late 1)
+	(goal late-trash 0)
+	(goal sum 28)
+=>
+	(set-goal late-trash 1)
+	(up-chat-data-to-self "late: hussars, with %d villagers" g: villagers))
+(defrule ; Burmese
+	(goal tick 1)
+	(goal late 1)
+	(goal late-trash 0)
+	(goal sum 30)
+=>
+	(set-goal late-trash 1)
+	(up-chat-data-to-self "late: hussars, with %d villagers" g: villagers))
+(defrule ; Bulgarians
+	(goal tick 1)
+	(goal late 1)
+	(goal late-trash 0)
+	(goal sum 32)
+=>
+	(set-goal late-trash 1)
+	(up-chat-data-to-self "late: hussars, with %d villagers" g: villagers))
+(defrule ; Tatars
+	(goal tick 1)
+	(goal late 1)
+	(goal late-trash 0)
+	(goal sum 33)
+=>
+	(set-goal late-trash 1)
+	(up-chat-data-to-self "late: hussars, with %d villagers" g: villagers))
+(defrule ; Georgians
+	(goal tick 1)
+	(goal late 1)
+	(goal late-trash 0)
+	(goal sum 45)
+=>
+	(set-goal late-trash 1)
+	(up-chat-data-to-self "late: hussars, with %d villagers" g: villagers))
+(defrule ; Achaemenids
+	(goal tick 1)
+	(goal late 1)
+	(goal late-trash 0)
+	(goal sum 46)
+=>
+	(set-goal late-trash 1)
+	(up-chat-data-to-self "late: hussars, with %d villagers" g: villagers))
+(defrule ; Wu
+	(goal tick 1)
+	(goal late 1)
+	(goal late-trash 0)
+	(goal sum 50)
+=>
+	(set-goal late-trash 1)
+	(up-chat-data-to-self "late: hussars, with %d villagers" g: villagers))
+(defrule ; Jurchens
+	(goal tick 1)
+	(goal late 1)
+	(goal late-trash 0)
+	(goal sum 52)
+=>
+	(set-goal late-trash 1)
+	(up-chat-data-to-self "late: hussars, with %d villagers" g: villagers))
+(defrule ; Varangians
+	(goal tick 1)
+	(goal late 1)
+	(goal late-trash 0)
+	(goal sum 61)
 =>
 	(set-goal late-trash 1)
 	(up-chat-data-to-self "late: hussars, with %d villagers" g: villagers))

@@ -1,4 +1,4 @@
-# Every name the game knows, from https://airef.github.io (ri-crossbow is missing there, but the game has it).
+# Every name the game knows, from https://airef.github.io (ri-crossbow is missing there, but the game has it. research-disabled is listed there, but the game doesn't have it).
 [commands]
 #else
 #end-if
@@ -1841,7 +1841,6 @@ real-world-west-africa
 regicide
 relic-class
 research-complete
-research-disabled
 research-pending
 research-queued
 research-unavailable
