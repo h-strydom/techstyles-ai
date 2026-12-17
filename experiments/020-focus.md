@@ -12,3 +12,17 @@ maps, 2 minutes, three ways: `charge 1`, `focus 7`, `focus 3`.
 by at least 2, and its 95% range doesn't include 0. If both pass, the best one wins.
 
 ## Result
+
+Version `fddab46`, batches `20261217-033226` (`focus 7`), `20261217-032853` (`charge 1`, [data](data/020-charge.csv)) and
+`20261217-033604` (`focus 3`, [data](data/020-focus-3.csv)).
+
+| Ten maps | `focus 7` | `charge 1` | `focus 3` |
+|---|---|---|---|
+| Enemy soldiers killed | 14.3 | 14.1 | 12.7 |
+| Own soldiers lost | 4.7 | 7.2, **+0.5 to +4.2** | 4.8, -3.3 to +3.3 |
+| Killed minus lost | 9.6 | 6.9, -5.5 to +1.4 | 7.9, -5.5 to +2.0 |
+| In range while aiming | 74% | 82% | 53% |
+| Damage per second of aiming | 1.08 | 1.10 | 0.75 |
+
+**Verdict: didn't hold.** Attack-move gets archers in range more often, but two or three more of them die: nobody finishes off an
+enemy quickly, so more of them keep shooting. One target per seven archers stays.

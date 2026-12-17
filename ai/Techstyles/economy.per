@@ -81,6 +81,16 @@
 	(up-modify-goal gold-wanted g:= villagers)
 	(up-modify-goal gold-wanted c:/ 5)
 	(up-modify-goal gold-wanted g:min count-gold))
+; Saving up, and the food is as good as there: gold now, and nobody new on the farms.
+(defrule
+	(goal tick 1)
+	(goal phase 3)
+	(goal saving 1)
+	(food-amount >= 550)
+	(gold-amount < 200)
+	(up-compare-goal raiders <= 0)
+=>
+	(up-modify-goal gold-wanted c:+ 5))
 ; More in the bank than she can spend: those people go to food, which everything needs.
 (defrule
 	(goal tick 1)
