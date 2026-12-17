@@ -154,13 +154,21 @@
 	(sell-commodity food))
 
 ; --- Their army is gone: end it. On map 2009 they had fewer than five soldiers for twelve minutes, and nobody brought a ram (experiment 33) ---
+; A knight counts for two here. The first version started with ten skirmishers against four soldiers, and saved for the Castle Age while seven
+; knights were trained.
+(defrule
+	(goal tick 1)
+=>
+	(up-modify-goal sum g:= enemy-knights)
+	(up-modify-goal sum c:* 100)
+	(up-modify-goal sum g:+ their-army))
 (defrule
 	(goal tick 1)
 	(goal finish-on 1)
 	(goal finishing 0)
 	(up-compare-goal phase >= 3)
-	(up-compare-goal their-army <= 400)
-	(up-compare-goal our-army >= 1000)
+	(up-compare-goal sum <= 400)
+	(up-compare-goal our-army >= 1500)
 	(up-compare-goal raiders <= 2)
 	(up-compare-goal villagers >= 28)
 =>
@@ -169,8 +177,7 @@
 (defrule
 	(goal tick 1)
 	(goal finishing 1)
-	(up-compare-goal their-army >= 700)
-	(up-compare-goal their-army g:> our-army)
+	(up-compare-goal sum >= 600)
 =>
 	(set-goal finishing 0)
 	(up-chat-data-to-self "finish: off, theirs counts for %d" g: their-army))

@@ -23,3 +23,19 @@ three minutes later she'd lost 29: 25 to a town centre, 26 in reach of one or of
 2013, to see whether it behaves.
 
 ## Result
+
+**First look: out of the fire, but no win.** Version `26f32fe`, one match on each map, against version `392d782` on the same map:
+
+| | 2009 before | 2009 now | 2013 before | 2013 now |
+|---|---|---|---|---|
+| Our soldiers lost under a town centre or tower | 47 | 6 | 16 | 0 |
+| Our soldiers lost | 76 | 54 | 79 | 61 |
+| His soldiers killed | 44 | 16 | 48 | 33 |
+| Our villagers lost | 1 | 7 | 0 | 9 |
+| His villagers killed | 18 | 0 | 2 | 2 |
+
+Matches differ a lot by chance, so only the first row is clear. Neither match was won.
+
+- Finishing started too early: at 20:27 on map 2009 with about ten skirmishers. Then she saved, he trained seven knights, and she had 10 soldiers. It stayed on until 30:59, because
+  a knight counted for no more than a skirmisher. No ram on map 2009, two on map 2013, both lost.
+- Now: it starts with 15 soldiers, a knight counts for two, and it's off as soon as his army counts for 6. Not played yet.
