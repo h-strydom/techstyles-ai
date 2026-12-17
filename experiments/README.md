@@ -126,3 +126,4 @@ Artemis defends; when one gets better, the other has to catch up.
 | [44](044-lua-buildings.md) | Can Lua place buildings better than the script? | Yes: nine to eleven tiles from home instead of 23 to 29 aside |
 | [45](045-lua-army.md) | Can Lua lead the army? | Better: his army gone by 22:45, but too many lost and nothing done with it |
 | [46](046-stay-on-his-gold.md) | Win the first fight, then stay on his gold | His army: 36 killed for 14 lost by 26:00. His economy survived. Third version being played |
+| [47](047-scouting.md) | Where should the scout ride? | Built and tested without the game; not played yet |

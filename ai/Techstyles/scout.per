@@ -12,15 +12,16 @@
 =>
 	(set-strategic-number sn-number-explore-groups 0)
 	(set-strategic-number sn-total-number-explorers 0))
-; A rush has to know where his woodcutters and miners are: once around his town centre now, and again in the Feudal Age, when his mine is up.
+; Lua rides it from the start: to wherever it sees most new ground for the way. The circles saw two thirds of our side (experiment 47).
 (defrule
 	(goal soldiers-lua 1)
-	(goal scout-home 1)
-	(up-compare-goal scout-step >= 16)
+	(goal scout-lua 0)
 =>
-	(up-chat-data-to-self "scout: done at home after %d seconds" g: now)
+	(set-strategic-number sn-number-explore-groups 0)
+	(set-strategic-number sn-total-number-explorers 0)
 	(set-goal scout-home 0)
 	(set-goal scout-lua 1))
+; A rush has to know where his woodcutters and miners are: once around his town centre now, and again in the Feudal Age, when his mine is up.
 (defrule
 	(goal soldiers-lua 0)
 	(goal scout-home 1)
