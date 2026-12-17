@@ -73,11 +73,23 @@
 	(up-modify-goal foe-power g:+ spearmen)
 	(up-modify-goal my-power g:= party-size)
 	(up-modify-goal my-power c:* 100))
+; How much stronger may they be? Whoever turns their back on archers gets shot all the way home, so a group only leaves a fight
+; it clearly loses. Riders get away, so they leave as soon as it's not in their favour.
+(defrule
+	(goal tick 1)
+=>
+	(up-modify-goal limit g:= my-power))
+(defrule
+	(goal tick 1)
+	(goal raiding 0)
+=>
+	(up-modify-goal limit c:* stand-ground)
+	(up-modify-goal limit c:/ 100))
 ; A lost fight: step back towards home.
 (defrule
 	(goal tick 1)
 	(up-compare-goal front-size >= 1)
-	(up-compare-goal foe-power g:> my-power)
+	(up-compare-goal foe-power g:> limit)
 	(up-timer-status retreat-timer != timer-running)
 =>
 	(disable-timer retreat-timer)
@@ -88,7 +100,7 @@
 	(goal tick 1)
 	(goal raiding 0)
 	(up-compare-goal front-size >= 1)
-	(up-compare-goal foe-power g:> my-power)
+	(up-compare-goal foe-power g:> limit)
 =>
 	(up-modify-goal sum g:= foe-power)
 	(up-modify-goal sum c:/ 80)
