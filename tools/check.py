@@ -2,7 +2,7 @@
 
     python tools/check.py
 
-Checks brackets, command and constant names, goals used twice, and rules that are too long.
+Checks brackets, command and constant names, goals used twice, and facts and actions on the wrong side, and rules that are too long.
 """
 import re
 import subprocess
@@ -93,6 +93,11 @@ def check(main: Path) -> list[str]:
             if form.count("=>") != 1:
                 problems.append(f"{path.name}:{form[0]}: a rule needs one =>")
             parts = [n for n in walk(form) if n is not form]
+            for wrong, side in (("only actions", form[:form.index("=>")] if "=>" in form else []),
+                                ("only facts", form[form.index("=>"):] if "=>" in form else [])):
+                for part in walk(side):
+                    if part is not side and part[1] in names[wrong]:
+                        problems.append(f"{path.name}:{part[0]}: {part[1]} is on the wrong side of =>")
             if len(parts) > MAX_PARTS:
                 problems.append(f"{path.name}:{form[0]}: {len(parts)} facts and actions, the most is {MAX_PARTS}")
             for part in parts:

@@ -35,7 +35,11 @@
 (defrule
 	(goal tick 1)
 	(goal rush-on 1)
-	(up-get-point-distance old-trail-x home-x fall-near)
+=>
+	(up-get-point-distance old-trail-x home-x fall-near))
+(defrule
+	(goal tick 1)
+	(goal rush-on 1)
 	(up-compare-goal fall-near <= 10)
 =>
 	(up-modify-goal old-trail-x g:= post-x)
