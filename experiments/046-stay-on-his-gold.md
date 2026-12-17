@@ -32,10 +32,10 @@ Match `20261217-112652`, stopped at 31:45.
 
 | | First version, at 26:00 | Second version, at 26:00 |
 |---|---|---|
-| His soldiers killed | 13 | 40 |
-| Own soldiers lost | 49 | 15 |
+| His soldiers killed | 11 | 36 |
+| Own soldiers lost | 58 | 14 |
 | His villagers killed | 0 | 5 |
-| Villagers, ours and his | 44 and 49 | 43 and 39 (at 25:00) |
+| Villagers, ours and his | 44 and 49 (at 27:00) | 43 and 39 (at 25:00) |
 
 He had no soldiers at 20:00 and at 22:00. He still reached the Castle Age at about 24:00, had 16 soldiers again at 31:00, and we had lost 53 for 63 by then. What was missing:
 
