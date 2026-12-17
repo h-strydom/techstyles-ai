@@ -116,7 +116,13 @@
 	(goal pressed 1)
 =>
 	(set-goal saving 0)
-	(set-goal want-town-centers 1)
+	(set-goal want-town-centers 1))
+; Not with sixty villagers or more: 22 farms fed ninety of them, with 6,800 wood and 1,500 gold lying around (experiment 61, match 5).
+(defrule
+	(goal tick 1)
+	(goal pressed 1)
+	(up-compare-goal villagers < 60)
+=>
 	(up-modify-goal want-farms c:min 24))
 (defrule
 	(goal tick 1)
@@ -152,8 +158,11 @@
 	(up-compare-goal phase >= 3)
 	(up-compare-goal villagers g:>= castle-at)
 (or	(food-amount >= 900)
-	(wood-amount >= 600))
-	(gold-amount < 250)
+(or	(wood-amount >= 600)
+(and	(gold-amount >= 700)
+	(food-amount < 200))))
+(or	(gold-amount < 250)
+	(wood-amount >= 1200))
 =>
 	(set-goal want-market 1))
 (defrule
@@ -181,6 +190,27 @@
 	(can-sell-commodity wood)
 =>
 	(sell-commodity wood))
+; No food, and the others lie around: wood into gold, gold into food.
+(defrule
+	(goal tick 1)
+	(goal pivoting 1)
+	(up-compare-goal phase >= 5)
+	(building-type-count market >= 1)
+	(wood-amount >= 1200)
+	(gold-amount < 1000)
+	(can-sell-commodity wood)
+=>
+	(sell-commodity wood))
+(defrule
+	(goal tick 1)
+	(goal pivoting 1)
+	(up-compare-goal phase >= 5)
+	(building-type-count market >= 1)
+	(food-amount < 200)
+	(gold-amount >= 600)
+	(can-buy-commodity food)
+=>
+	(buy-commodity food))
 
 ; --- Their army is gone: end it. On map 2009 they had fewer than five soldiers for twelve minutes, and nobody brought a ram (experiment 33) ---
 ; A knight counts for two here. The first version started with ten skirmishers against four soldiers, and saved for the Castle Age while seven

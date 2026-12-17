@@ -212,6 +212,14 @@
 	(up-modify-goal sum g:= villagers)
 	(up-modify-goal sum c:/ 8)
 	(up-modify-goal wood-wanted g:+ sum))
+; The other way round: a thousand wood in the bank and nothing to eat, so half the lumberjacks farm (experiment 61, match 5).
+(defrule
+	(goal tick 1)
+	(up-compare-goal phase >= 3)
+	(wood-amount >= 1000)
+	(food-amount < 250)
+=>
+	(up-modify-goal wood-wanted c:/ 2))
 ; Enemies at our mine: everyone else has work, so no gold for a while.
 (defrule
 	(goal tick 1)

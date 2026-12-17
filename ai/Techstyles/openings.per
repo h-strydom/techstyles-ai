@@ -130,6 +130,13 @@
 	(goal tick 1)
 	(goal plan 1)
 	(up-compare-goal phase >= 3)
+	(up-compare-goal villagers >= 27)
+=>
+	(set-goal count-gold 2)) ; 819 food at 20:00 waited six minutes for 200 gold (match 5)
+(defrule
+	(goal tick 1)
+	(goal plan 1)
+	(up-compare-goal phase >= 3)
 	(up-compare-goal villagers >= 30) ; with five on gold from 26 on: 571 gold and 15 food at 20:00 (experiment 61)
 =>
 	(set-goal count-gold 3)

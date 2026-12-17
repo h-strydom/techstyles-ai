@@ -63,3 +63,19 @@ her way when it was stopped at 36:00, with skirmishers from three ranges.
   soldiers on our gold are all killed for at most one scout.
 
 Still open: a second mining camp elsewhere when the first gold is taken.
+
+## Match 5: ahead until 40:00, then 25 knights in three minutes
+
+Map 2013, 20261217-193730, to the end, lost at 59:48. Three scouts lost by 25:05, and riders that came home. From 19:00 to 39:00 the trades were far in her favour. Then, from
+39:00 to 42:00, 25 knights died in and around his base, in one minute 17 of them for four of his.
+
+- **Attack, flee, attack:** at odds around 1 the decision turned every few seconds, and two or three Varangian Guards killed knights that were walking away. Now a
+  decision holds: who fights goes on until the odds are half, who runs keeps running until there's distance, and who can't get away fights.
+- **His army judged wrongly:** Varangian Guards (70 hit points, 13 attack) counted as men-at-arms. They, pikemen, halberdiers, long swordsmen, champions,
+  cataphracts and light cavalry now have their own values from the game's data. Mangonels no longer scare riders, they're ridden down.
+- **Starving with a full bank:** at 54:00 10 food, 6,594 wood and 1,496 gold, with 22 farms for some 90 villagers. "Army first" capped the farms at 24: now only below 60
+  villagers. Half the lumberjacks go farming at 1,000 wood without food, and the market buys food with spare gold.
+- **The Castle Age six minutes late:** 819 food at 20:00, but 145 gold. Two go on gold at 27 villagers.
+
+Simulator, 14 knights: the same as before against 6, 12 and 18 defenders; against 24 they kill 46 for one knight instead of 31 for two. That scene is too easy to show the
+massacre itself, so the match has to. Match 6 also plays with the late army of experiment 60, as he reaches the Imperial Age and she didn't.
