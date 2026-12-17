@@ -38,7 +38,7 @@ The formula names the same winner as simulated fights in 64 of 66 pairings. It d
 
 ## Match 3: the militia in time, the rest late (into archers)
 
-Map 2013, 20261217-223642, AI 9673a8f, won at 34:42 with 63 villagers and 37 soldiers against 12 and 1. 17 archers, three militia and two skirmishers lost.
+Map 2013, 20261217-223642, AI 9673a8f, won at 34:42 with 63 villagers and 37 soldiers against 12 and 1. 16 archers, three militia and two skirmishers lost.
 
 - The barracks at 6:58 instead of 8:44 and the third militia at 8:31 instead of 9:48: one second late.
 - They killed one villager and one of them died by 12:00. So as many as were lost, which passes, but it's no success. At 10:29 they ran into six of his, and from then on they were on the run.
