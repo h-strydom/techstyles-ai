@@ -88,3 +88,6 @@ What was left: with six to eight soldiers she walked to and fro between his gold
 or more left a guard behind. His miners came back each time, and he reached the Castle Age. Now fewer than eight all stay at his working gold, and from
 eight on four stay there and the rest goes on. Villagers next to his gold count as his gold. In the simulator this makes no difference (45 lost and 162
 killed instead of 46 and 171, his gold work 12669 instead of 12232 seconds), so matches have to show it. Next: 2009 and 2011 to 2013.
+
+**Where this stands** (2026-12-17): with walls she won 2004 to 2007, 2008, 2009 (35:12) and 2010, each with the version of that moment, after faults found on
+the way were fixed. The run of one version over ten maps, and the same without walls, wait until the other openings are built.
