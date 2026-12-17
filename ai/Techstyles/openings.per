@@ -217,8 +217,7 @@
 	(up-compare-goal phase == 1)
 	(up-compare-goal villagers >= 15)
 =>
-	(set-goal want-barracks 1)
-	(set-goal want-militia 3))
+	(set-goal want-barracks 1)) ; the militia after the click: their 150 food would delay it
 (defrule
 	(goal tick 1)
 	(goal plan 3)
