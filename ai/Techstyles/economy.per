@@ -220,6 +220,30 @@
 =>
 	(up-modify-goal wood-wanted g:+ gold-wanted)
 	(set-goal gold-wanted 0))
+; A rush: the first range before the first miner. The 100 gold she starts with pays for two archers, and a mining camp costs as much wood as
+; half a range (experiment 56).
+(defrule
+	(goal tick 1)
+	(goal rush-on 1)
+	(up-compare-goal phase >= 2)
+	(up-compare-goal phase <= 3)
+	(building-type-count-total archery-range < 1)
+=>
+	(up-modify-goal wood-wanted g:+ gold-wanted)
+	(set-goal gold-wanted 0))
+; And gold she can't spend for want of wood: one miner stays, the others cut. From 11:00 to 18:00 there were 100 to 220 gold and 45 wood.
+(defrule
+	(goal tick 1)
+	(goal rush-on 1)
+	(goal phase 3)
+	(goal saving 0)
+	(wood-amount < 100)
+	(gold-amount >= 120)
+	(up-compare-goal gold-wanted >= 2)
+=>
+	(up-modify-goal wood-wanted g:+ gold-wanted)
+	(up-modify-goal wood-wanted c:- 1)
+	(set-goal gold-wanted 1))
 ; Gold lying around while the wood is gone: nobody gets an archer or a farm that way.
 (defrule
 	(goal tick 1)
