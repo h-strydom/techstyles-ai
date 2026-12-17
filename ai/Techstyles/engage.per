@@ -129,6 +129,48 @@
 =>
 	(up-modify-goal limit c:* start-odds)
 	(up-modify-goal limit c:/ 100))
+; Uphill we do a quarter less damage and they a quarter more, so the higher side wins with fewer (experiment 32).
+(defrule
+	(goal tick 1)
+	(goal hilly 1)
+	(up-compare-goal front-size >= 1)
+	(up-compare-goal foes >= 1)
+=>
+	(up-reset-search 0 0 1 1)
+	(up-reset-filters)
+	(up-set-target-point group-x)
+	(up-filter-distance c: -1 g: threat-radius)
+	(up-filter-include cmdid-military -1 -1 -1)
+	(up-find-remote c: all-units-class c: 40)
+	(up-clean-search search-remote object-data-distance search-order-asc)
+	(set-goal our-ground 0)
+	(set-goal their-ground 0))
+(defrule
+	(goal tick 1)
+	(goal hilly 1)
+	(up-compare-goal front-size >= 1)
+	(up-compare-goal foes >= 1)
+	(up-set-target-object search-remote c: 0)
+=>
+	(up-get-point position-object hill-x)
+	(up-get-point-elevation group-x our-ground)
+	(up-get-point-elevation hill-x their-ground))
+(defrule
+	(goal tick 1)
+	(goal hilly 1)
+	(up-compare-goal foes >= 1)
+	(up-compare-goal their-ground g:> our-ground)
+=>
+	(up-modify-goal limit c:* 67)
+	(up-modify-goal limit c:/ 100))
+(defrule
+	(goal tick 1)
+	(goal hilly 1)
+	(up-compare-goal foes >= 1)
+	(up-compare-goal their-ground g:< our-ground)
+=>
+	(up-modify-goal limit c:* 133)
+	(up-modify-goal limit c:/ 100))
 ; A tower takes about twelve seconds per archer. A big group with nobody to stop it doesn't go out of its way for one,
 ; unless people are inside: each of them adds an arrow.
 (defrule

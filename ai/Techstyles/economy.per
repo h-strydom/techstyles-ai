@@ -164,6 +164,14 @@
 	(up-modify-goal sum g:= villagers)
 	(up-modify-goal sum c:/ 8)
 	(up-modify-goal wood-wanted g:+ sum))
+; Enemies at our mine: everyone else has work, so no gold for a while.
+(defrule
+	(goal tick 1)
+	(goal working-on 1)
+	(up-timer-status gold-timer == timer-running)
+=>
+	(up-modify-goal wood-wanted g:+ gold-wanted)
+	(set-goal gold-wanted 0))
 ; Gold lying around while the wood is gone: nobody gets an archer or a farm that way.
 (defrule
 	(goal tick 1)

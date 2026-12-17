@@ -109,3 +109,6 @@ Artemis defends; when one gets better, the other has to catch up.
 | [27](027-everything-together.md) | Do 23 to 25 together win more full matches? | Being played |
 | [28](028-no-pulling-back.md) | Should archers ever pull back from archers? | Planned |
 | [29](029-pivot.md) | Attacked by a larger army: should everything go into the right soldiers until it's pushed back? | Built, waiting for matches |
+| [30](030-near-ranges.md) | Ranges in reach of the town centre? | Built, waiting for matches |
+| [31](031-work-on.md) | Villagers chased off: work elsewhere instead of hiding? | Built, waiting for matches |
+| [32](032-high-ground.md) | Does she know when she's fighting uphill? | Built, waiting for matches |

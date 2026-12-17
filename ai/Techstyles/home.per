@@ -178,6 +178,68 @@
 =>
 	(up-target-objects 0 action-default -1 stance-defensive))
 
+; With work-on 1: a lumber camp at least 14 tiles from the raider closest to home, and is our mine in their reach? (experiment 31)
+(defrule
+	(goal tick 1)
+=>
+	(set-goal safe-camp 0))
+(defrule
+	(goal tick 1)
+	(goal working-on 1)
+	(up-compare-goal raiders >= 2)
+=>
+	(up-full-reset-search)
+	(up-set-target-point home-x)
+	(up-filter-distance c: -1 c: home-radius)
+	(up-filter-include cmdid-military -1 -1 -1)
+	(up-find-remote c: all-units-class c: 40)
+	(up-clean-search search-remote object-data-distance search-order-asc))
+(defrule
+	(goal tick 1)
+	(goal working-on 1)
+	(up-compare-goal raiders >= 2)
+	(up-set-target-object search-remote c: 0)
+=>
+	(up-get-point position-object raid-x)
+	(up-full-reset-search)
+	(up-set-target-point raid-x)
+	(up-find-local c: mining-camp c: 5)
+	(up-remove-objects search-local object-data-distance > 14)
+	(up-get-search-state local-total)
+	(up-modify-goal sum g:= local-total)
+	(up-full-reset-search)
+	(up-set-target-point raid-x)
+	(up-find-local c: lumber-camp c: 10)
+	(up-remove-objects search-local object-data-distance < 14)
+	(up-set-target-point home-x)
+	(up-clean-search search-local object-data-distance search-order-asc)
+	(up-get-search-state local-total))
+(defrule
+	(goal tick 1)
+	(goal working-on 1)
+	(up-compare-goal raiders >= 2)
+	(up-compare-goal sum >= 1)
+	(up-timer-status gold-timer != timer-running)
+=>
+	(up-chat-data-to-self "eco: enemies at our mine, %d raiders" g: raiders))
+(defrule
+	(goal tick 1)
+	(goal working-on 1)
+	(up-compare-goal raiders >= 2)
+	(up-compare-goal sum >= 1)
+=>
+	(disable-timer gold-timer)
+	(enable-timer gold-timer 45))
+(defrule
+	(goal tick 1)
+	(goal working-on 1)
+	(up-compare-goal raiders >= 2)
+	(up-compare-goal local-total >= 1)
+	(up-set-target-object search-local c: 0)
+=>
+	(up-get-point position-object refuge-x)
+	(set-goal safe-camp 1))
+
 ; Villagers near the raiders closest to the town centre. One lone scout is left to the soldiers.
 (defrule
 	(goal tick 1)
@@ -254,6 +316,23 @@
 	(up-target-objects 1 action-garrison -1 -1)
 	(disable-timer flee-timer)
 	(enable-timer flee-timer flee-seconds))
+; Whoever is away from the town centre goes on working instead, at the camp without enemies. This order comes last, so it counts.
+(defrule
+	(goal tick 1)
+	(goal safe-camp 1)
+	(up-compare-goal raiders >= 2)
+	(up-compare-goal local-total >= 1)
+=>
+	(up-set-target-point home-x)
+	(up-remove-objects search-local object-data-distance <= 8)
+	(up-reset-search 0 0 1 1)
+	(up-reset-filters)
+	(set-strategic-number sn-focus-player-number 0)
+	(up-set-target-point refuge-x)
+	(up-filter-distance c: -1 c: 8)
+	(up-find-remote c: tree-class c: 20)
+	(up-target-objects 0 action-default -1 -1)
+	(up-modify-sn sn-focus-player-number g:= enemy-number))
 
 ; Holding: whoever is outside goes into the town centre.
 (defrule

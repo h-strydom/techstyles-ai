@@ -103,3 +103,24 @@
 	(gold-amount >= 250)
 =>
 	(set-goal saving 1))
+
+; Pushed off the gold, or never enough of it, and food to spare: sell some, so the Castle Age doesn't wait for gold.
+(defrule
+	(goal tick 1)
+	(goal pivoting 1)
+	(goal phase 3)
+	(up-compare-goal villagers g:>= castle-at)
+	(food-amount >= 1000)
+	(gold-amount < 250)
+=>
+	(set-goal want-market 1))
+(defrule
+	(goal tick 1)
+	(goal pivoting 1)
+	(goal phase 3)
+	(building-type-count market >= 1)
+	(food-amount >= 1000)
+	(gold-amount < 250)
+	(can-sell-commodity food)
+=>
+	(sell-commodity food))

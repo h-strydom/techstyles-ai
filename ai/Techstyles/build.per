@@ -34,6 +34,35 @@
 ; Where the army is trained goes on the enemy's side of the town centre, so soldiers are on their way sooner.
 (defrule
 	(goal tick 1)
+	(up-compare-goal near-most >= 1)
+=>
+	(up-modify-goal forward g:min near-most))
+; While a building waits to be placed, the game looks further away every moment: ranges asked for at 14 tiles ended up at 22 to 42, up to 29
+; to the side (experiment 30). So the order is taken back every three seconds, and given again close by.
+(defrule
+	(goal tick 1)
+	(up-compare-goal near-most >= 1)
+(or	(up-pending-placement c: archery-range)
+	(up-pending-placement c: stable))
+	(up-timer-status place-timer == timer-disabled)
+=>
+	(enable-timer place-timer 3))
+(defrule
+	(timer-triggered place-timer)
+	(up-pending-placement c: archery-range)
+=>
+	(up-reset-placement c: archery-range))
+(defrule
+	(timer-triggered place-timer)
+	(up-pending-placement c: stable)
+=>
+	(up-reset-placement c: stable))
+(defrule
+	(timer-triggered place-timer)
+=>
+	(disable-timer place-timer))
+(defrule
+	(goal tick 1)
 =>
 	(up-modify-goal army-x g:= home-x)
 	(up-modify-goal army-y g:= home-y)
