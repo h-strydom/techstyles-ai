@@ -94,6 +94,15 @@ them. Each way becomes a test first. Then we tweak until it passes, and it stays
 
 After that: tower rush, castle drop, fast imperial.
 
+### After the ten: unit by unit
+
+Until all ten openings work, no work on handling single unit types: mangonels, kiting, knights against archers, crowds. What comes up in matches gets
+noted here, and a match lost to it alone doesn't hold up an opening. What every army needs stays in scope: getting its orders, finding its way, keeping
+out of town centre fire, going to the right place.
+
+- Mangonels: dodge the shot, spread out, or run right up to them (34 skirmishers lost in one minute on map 2004).
+- Knights against archers: 12 to 16 of them beat her shooters on map 2008.
+
 ## Stage 3: they play each other
 
 Strategies against each other, old versions included, to find patterns no one thought of
