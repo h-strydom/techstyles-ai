@@ -74,14 +74,17 @@ An opening is done when:
 
 A rush that is survived ends in a long game, and there the AIs have no plan. In three long matches of the archer rush she held 1,300 to 2,900
 food she couldn't spend at 45 minutes, once 8,150 at 55 minutes, and never reached the Imperial Age: archers and crossbowmen cost only wood and
-gold. So every AI gets a generic army for the Castle and Imperial Age, shared rules with its own units filled in. Every army has a main unit that
-costs gold, a partner that costs only food and wood (it spends the food, and still comes when the gold runs out), and siege against buildings.
+gold. So every AI gets an army for the end of the game: **one main unit that costs gold, two trash units for when the gold runs low**.
 
-| AI | Main unit | Partner without gold | Siege | When he has mostly... |
-|---|---|---|---|---|
-| Artemis | arbalesters (cavalry archers where they're better) | halberdiers in front | trebuchets, rams | skirmishers: hussars or champions, then onagers |
-| Athena | champions, or the infantry unique unit | skirmishers behind, halberdiers | rams, trebuchets | archers: skirmishers and rams; champions stay |
-| Poseidon | cavaliers, paladins | hussars, skirmishers | trebuchets, rams | halberdiers: champions or skirmishers |
+- **Main unit:** the civilization's unique unit, unless it has something better. Every AI goes for it, Artemis too; she takes the arbalester where
+  the unique unit isn't a ranged one worth having.
+- **Skirmishers** are the constant: the first trash unit of all three AIs.
+- **Hussars or halberdiers** as the second, by civilization. Hussars where they get all their upgrades: they can raid, which makes them worth far
+  more. Halberdiers otherwise: they win head to head.
+- **Siege** against buildings: rams, then trebuchets.
+
+Which hussars are complete gets read from the game's data (hussar, bloodlines, husbandry, plate barding, blast furnace), not from memory. When
+gold is short the trash carries the army, and what the enemy makes shifts the mix between the two.
 
 Done when, from 30:00 on, less than 500 of each resource lies around on average, the Imperial Age comes before 42:00 in a long game, and she
 doesn't lose a long game against PromiDE with more villagers than he has.
