@@ -104,6 +104,19 @@ If Lua wins by a lot, there are three ways on: play in Lua, let Lua do the sums 
 know the maps beforehand, do the sums outside the game and write them into the AI for that map. The last one needs no
 extra software while playing.
 
+**What the Lua reference says** (read 17 December 2026, AoE2Control 1.1.3, nothing tried yet):
+
+- Lua can write goals into a running AI script (`SetGoal`, `SetGoals`), so "Lua does the sums, the script plays" is possible as it is.
+  It needs a computer player and single player: it does nothing in multiplayer, not even with cheats.
+- It has what the script lacks: the whole map tile by tile, paths (`CalculatePath`), a check whether a building fits (`CheckPlacement`),
+  orders for single units, and waypoints.
+- It isn't called every frame: at most every 0.1 second of game time, 1 second by default. And by default it gives one order per call,
+  so kiting needs `Sequential Actions` off and a short `Update Interval`.
+- It respects the fog of war, unless `Modules See Everything` is on.
+- A path doesn't say whether the base is closed until the walls are explored and seen, and gates have to be counted as closed. To be checked.
+
+Order of trying: camps and walls first, as goals for the script. Kiting after that.
+
 ## Parked until stage 2
 
 A first version of the fighting rules exists and beats what we compared it with (experiments 1 to 4). It works, but
